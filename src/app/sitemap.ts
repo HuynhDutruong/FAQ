@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { GET as layBai } from '@/app/api/facebook/posts/route';
 import { PRAYERS } from '@/lib/prayersData';
 import { BIBLE_BOOKS } from '@/lib/bible';
 import { getParishIdIndex } from '@/lib/massTimes';
@@ -18,12 +19,11 @@ export const revalidate = 86400;
  * Trang chi tiết từng giáo xứ — nguồn traffic tự nhiên lớn nhất của site
  * ("giờ lễ nhà thờ X"). Lỗi Firestore không được làm hỏng cả sitemap.
  */
-async function parishRoutes(currentDate: Date): Promise<MetadataRoute.Sitemap> {
+async function parishRoutes(): Promise<MetadataRoute.Sitemap> {
   try {
     const ids = await getParishIdIndex();
     return ids.map((id) => ({
       url: `${BASE_URL}/gio-le/${id}`,
-      lastModified: currentDate,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     }));
@@ -33,26 +33,31 @@ async function parishRoutes(currentDate: Date): Promise<MetadataRoute.Sitemap> {
   }
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const currentDate = new Date();
+/** Bài viết lấy từ Facebook, có ngày đăng thật nên khai được lastModified. */
+async function baiViet(): Promise<MetadataRoute.Sitemap> {
+  try {
+    const { posts = [] } = await (await layBai()).json();
+    return (posts as { id: string; created_time: string }[]).map((p) => ({ url: `${BASE_URL}/bai-viet/${encodeURIComponent(p.id)}`, lastModified: new Date(p.created_time), priority: 0.6 }));
+  } catch {
+    return [];
+  }
+}
 
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Core Static Pages
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: BASE_URL,
-      lastModified: currentDate,
       changeFrequency: 'daily',
       priority: 1.0,
     },
     {
       url: `${BASE_URL}/kinh-thanh`,
-      lastModified: currentDate,
       changeFrequency: 'daily',
       priority: 0.98,
     },
     {
       url: `${BASE_URL}/gioi-thieu`,
-      lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
@@ -60,34 +65,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // một nhóm từ khoá riêng thay vì một trang gánh tất cả.
     ...['giao-hoi', 'giao-phan', 'giao-xu', 'xu-doan', 'tu-lieu'].map((slug) => ({
       url: `${BASE_URL}/gioi-thieu/${slug}`,
-      lastModified: currentDate,
       changeFrequency: 'weekly' as const,
       priority: slug === 'tu-lieu' ? 0.7 : 0.88,
     })),
     {
       url: `${BASE_URL}/gio-le`,
-      lastModified: currentDate,
       changeFrequency: 'daily',
       priority: 0.95,
     },
     {
       url: `${BASE_URL}/kinh-nguyen`,
-      lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    { url: `${BASE_URL}/kinh-thanh/nhan-vat`, changeFrequency: 'monthly', priority: 0.7 },
     {
       url: `${BASE_URL}/van-dap`,
-      lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.85,
     }
   ];
 
   // 73 Bible Books Routes
-  const bibleRoutes: MetadataRoute.Sitemap = BIBLE_BOOKS.map(b => ({
-    url: `${BASE_URL}/kinh-thanh/${b.id}/1`,
-    lastModified: currentDate,
+  const bibleRoutes: MetadataRoute.Sitemap = BIBLE_BOOKS.flatMap(b => [b.id, `${b.id}/1`]).map(d => ({
+    url: `${BASE_URL}/kinh-thanh/${d}`,
     changeFrequency: 'weekly' as const,
     priority: 0.9,
   }));
@@ -95,10 +96,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Trang riêng của từng bản kinh (URL tĩnh, thay cho ?id= mà Google index rất kém)
   const prayerRoutes: MetadataRoute.Sitemap = PRAYERS.map(p => ({
     url: `${BASE_URL}/kinh-nguyen/${p.id}`,
-    lastModified: currentDate,
     changeFrequency: 'monthly' as const,
     priority: p.isPopular ? 0.8 : 0.7,
   }));
 
-  return [...staticRoutes, ...bibleRoutes, ...prayerRoutes, ...(await parishRoutes(currentDate))];
+  return [...staticRoutes, ...bibleRoutes, ...prayerRoutes, ...(await baiViet()), ...(await parishRoutes())];
 }

@@ -2,6 +2,8 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { fetchPostDetail, getLastPostFailure } from '@/lib/fetchPostDetail';
+import { gon, trang } from '@/lib/seo';
+import { tuKhoa } from '@/lib/tuKhoa';
 import ArticleDetailView from '@/components/ArticleDetailView';
 
 export const dynamic = 'force-dynamic';
@@ -16,8 +18,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await fetchPostDetail(id);
 
   const baseUrl = 'https://chanhtoa.tnttgiaophanmytho.online';
-  const postUrl = `${baseUrl}/bai-viet/${encodeURIComponent(id)}`;
-
   if (!post) {
     return {
       title: 'Bài Viết | Xứ Đoàn Các Thánh Tử Đạo Việt Nam — Chánh Tòa Mỹ Tho',
@@ -38,50 +38,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const ogImageUrl = `${baseUrl}/api/article-image?id=${encodeURIComponent(id)}`;
 
-  return {
-    title: `${title} | Xứ Đoàn Các Thánh Tử Đạo Việt Nam`,
-    description,
-    keywords: [
-      "Xứ Đoàn Các Thánh Tử Đạo Việt Nam - Giáo Xứ Chánh toà Mỹ Tho",
-      "giáo xứ chánh toà mỹ tho",
-      "nhà thờ lớn mỹ tho",
-      "giáo phận mỹ tho",
-      "thiếu nhi thánh thể mỹ tho",
-      "tntt mỹ tho",
-      "giờ lễ mỹ tho",
-      "tin tức xứ đoàn mỹ tho",
-      "sinh hoạt thiếu nhi thánh thể chánh tòa"
-    ],
-    alternates: {
-      canonical: postUrl
-    },
-    openGraph: {
-      type: 'article',
-      locale: 'vi_VN',
-      url: postUrl,
-      siteName: 'Xứ Đoàn Các Thánh Tử Đạo Việt Nam — Giáo Xứ Chánh Tòa Mỹ Tho',
-      title: `${title} — Xứ Đoàn Chánh Tòa Mỹ Tho`,
-      description,
-      publishedTime: post.created_time,
-      authors: ['Xứ Đoàn Các Thánh Tử Đạo Việt Nam — Giáo Xứ Chánh Tòa Mỹ Tho'],
-      images: [
-        {
-          url: ogImageUrl,
-          secureUrl: ogImageUrl,
-          alt: title,
-          width: 1200,
-          height: 630,
-          type: 'image/jpeg'
-        }
-      ]
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${title} — Xứ Đoàn Chánh Tòa Mỹ Tho`,
-      description,
-      images: [ogImageUrl]
-    }
-  };
+  const meta = trang({
+    duong: `/bai-viet/${encodeURIComponent(id)}`,
+    ten: gon(title, 65),
+    moTa: gon(`${description} Tin Xứ Đoàn, Giáo xứ Chánh Tòa Mỹ Tho.`, 180),
+    anh: ogImageUrl,
+    loai: 'article',
+    tuKhoa: tuKhoa('chu')
+  });
+  return { ...meta, openGraph: { ...meta.openGraph, type: 'article', publishedTime: post.created_time } };
 }
 
 export default async function BaiVietPage({ params }: Props) {

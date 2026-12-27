@@ -1,18 +1,15 @@
-import type { Metadata } from 'next';
+import { trang, LdBai } from '@/lib/seo';
+import { tuKhoa } from '@/lib/tuKhoa';
 
-export const metadata: Metadata = {
-  title: 'Xứ Đoàn Các Thánh Tử Đạo Việt Nam — Thiếu Nhi Thánh Thể Chánh Tòa Mỹ Tho',
-  description:
-    'Xứ Đoàn Các Thánh Tử Đạo Việt Nam, Giáo xứ Chánh Tòa Mỹ Tho: bản chất và tôn chỉ Phong trào Thiếu Nhi Thánh Thể, hệ thống khăn quàng các ngành, mười đời cha tuyên uý và ngày tái lập năm 2005.',
-  alternates: { canonical: 'https://chanhtoa.tnttgiaophanmytho.online/gioi-thieu/xu-doan' },
-  openGraph: {
-    title: 'Xứ Đoàn Các Thánh Tử Đạo Việt Nam — Thiếu Nhi Thánh Thể Chánh Tòa Mỹ Tho',
-    description: 'Xứ Đoàn Các Thánh Tử Đạo Việt Nam, Giáo xứ Chánh Tòa Mỹ Tho: bản chất và tôn chỉ Phong trào Thiếu Nhi Thánh Thể, hệ thống khăn quàng các ngành, mười đời cha tuyên uý và ngày tái lập năm 2005.',
-    url: 'https://chanhtoa.tnttgiaophanmytho.online/gioi-thieu/xu-doan',
-    type: 'article'
-  }
+const TRANG = {
+  duong: '/gioi-thieu/xu-doan',
+  ten: 'Xứ Đoàn TNTT Các Thánh Tử Đạo Việt Nam, Chánh Tòa Mỹ Tho',
+  moTa: 'Xứ Đoàn Thiếu Nhi Thánh Thể Chánh Tòa Mỹ Tho: tôn chỉ TNTT, khăn quàng các ngành, cha tuyên úy, ban điều hành và ngày tái lập năm 2005.',
+  anh: '/images/tntt2005_doan_sinh_trong_nha_tho.jpg'
 };
 
+export const metadata = trang({ ...TRANG, tuKhoa: tuKhoa('xuDoan'), loai: 'article' });
+
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return <><LdBai {...TRANG} ngan="Xứ Đoàn" />{children}</>;
 }

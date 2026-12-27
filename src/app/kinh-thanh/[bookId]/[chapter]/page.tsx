@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getBibleBook, getLiveBibleChapter, BIBLE_BOOKS } from '@/lib/bible';
+import { getBibleBook, getBibleBookArtwork, getLiveBibleChapter, BIBLE_BOOKS } from '@/lib/bible';
+import { trang } from '@/lib/seo';
+import { tuKhoa } from '@/lib/tuKhoa';
 import BibleReader from '@/components/BibleReader';
 
 interface Props {
@@ -24,40 +26,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: 'Không tìm thấy sách Kinh Thánh' };
   }
 
-  const title = `${book.name} - Chương ${chapterNumber} | Kinh Thánh Trọn Bộ (KTCGKPV)`;
-  const description = `Đọc toàn văn ${book.name} Chương ${chapterNumber} (Bản dịch của Nhóm Các Giờ Kinh Phụng Vụ & HĐGMVN) tại Cổng thông tin Giáo xứ Chánh Tòa Mỹ Tho.`;
-  const pageUrl = `https://chanhtoa.tnttgiaophanmytho.online/kinh-thanh/${book.id}/${chapterNumber}`;
-  const imageUrl = `https://chanhtoa.tnttgiaophanmytho.online/images/bible/book_${book.id}.jpg`;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: pageUrl
-    },
-    openGraph: {
-      type: 'article',
-      locale: 'vi_VN',
-      url: pageUrl,
-      siteName: 'Kinh Thánh Công Giáo • Giáo Xứ Chánh Tòa Mỹ Tho',
-      title,
-      description,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 675,
-          alt: `${book.name} - Chương ${chapterNumber}`
-        }
-      ]
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [imageUrl]
-    }
-  };
+  return trang({
+    duong: `/kinh-thanh/${book.id}/${chapterNumber}`,
+    ten: `${book.name} chương ${chapterNumber} | Kinh Thánh Công giáo`,
+    moTa: `Đọc ${book.name} chương ${chapterNumber}, Kinh Thánh Công giáo, bản dịch Nhóm Phiên Dịch Các Giờ Kinh Phụng Vụ, chữ to dễ đọc.`,
+    anh: getBibleBookArtwork(book.id, book.group).imageUrl,
+    loai: 'article',
+    tuKhoa: tuKhoa('kinhThanh', [`${book.name} ${chapterNumber}`, `${book.name} chương ${chapterNumber}`, book.name])
+  });
 }
 
 export default async function BibleChapterPage({ params }: Props) {

@@ -1,34 +1,15 @@
-import type { Metadata } from 'next';
+import { trang } from '@/lib/seo';
+import { tuKhoa } from '@/lib/tuKhoa';
 
-export const metadata: Metadata = {
-  title: '39 Bản Kinh Công Giáo & Mân Côi | Đầy Đủ Chữ To Sốt Sắng',
-  description: 'Kho tàng 39 kinh nguyện Công giáo chuẩn phụng vụ: Kinh Lạy Cha, Kính Mừng, Sáng Danh, Chuỗi Mân Côi, Lòng Thương Xót, 14 Đàng Thánh Giá, Kinh Thánh Giuse, Các Thánh Tử Đạo Việt Nam, chế độ đọc kinh to rõ.',
-  keywords: [
-    'kinh cong giao day du', 'kinh nguyen cong giao', 'kinh lay cha', 'kinh kinh mung',
-    'kinh sang danh', 'chuoi man coi', 'long thuong xot', '14 dang thanh gia',
-    'kinh thanh giuse', 'cac thanh tu dao viet nam', 'kinh hang ngay'
-  ],
-  alternates: {
-    canonical: 'https://chanhtoa.tnttgiaophanmytho.online/kinh-nguyen',
-  },
-  openGraph: {
-    title: 'Kho Tàng 39 Bản Kinh Công Giáo & Mân Côi',
-    description: 'Tổng hợp 39 bản kinh nguyện Công giáo đầy đủ chuẩn phụng vụ, chế độ đọc kinh sốt sắng, lưu kinh yêu thích và đếm hạt mân côi.',
-    url: 'https://chanhtoa.tnttgiaophanmytho.online/kinh-nguyen',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Kho Tàng 39 Bản Kinh Công Giáo & Mân Côi',
-    description: 'Tổng hợp 39 bản kinh nguyện Công giáo đầy đủ chuẩn phụng vụ, chữ to rõ ràng, chế độ đọc kinh sốt sắng.',
-    images: ['/images/jesus_antique_banner.jpg'],
-  },
+const TRANG = {
+  duong: '/kinh-nguyen',
+  ten: 'Kinh Công giáo và cách lần chuỗi Mân Côi, chữ to dễ đọc',
+  moTa: '39 bản kinh đọc hằng ngày: Lạy Cha, Kính Mừng, Tin Kính, chuỗi Mân Côi, Lòng Chúa Thương Xót, 14 Đàng Thánh Giá, kinh Các Thánh Tử Đạo Việt Nam.',
+  anh: '/images/jesus_antique_banner.jpg'
 };
 
-export default function KinhNguyenLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const metadata = trang({ ...TRANG, tuKhoa: tuKhoa('kinhNguyen') });
+
+export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

@@ -1,31 +1,16 @@
-import type { Metadata } from 'next';
+import { GOC, trang } from '@/lib/seo';
+import { tuKhoa } from '@/lib/tuKhoa';
 import { FAITH_FAQS } from '@/lib/faithFAQs';
 
-export const metadata: Metadata = {
-  title: 'Vấn Đáp Giáo Lý Hội Thánh Công Giáo & 7 Bí Tích (GLHTCG & Youcat)',
-  description: 'Giải đáp thắc mắc Giáo Lý Công Giáo, 7 Bí Tích, Phụng Vụ, Luân Lý, Hôn Nhân Gia Đình và Giới Trẻ dựa trên Giáo Lý Hội Thánh Công Giáo & Toát Yếu CCC. Gửi câu hỏi thắc mắc đức tin trực tuyến.',
-  keywords: [
-    'van dap giao ly', 'hoi dap cong giao', 'giao ly hoi thanh cong giao', '7 bi tich',
-    'youcat', 'glhtcg', 'bi tich giai toi', 'bi tich rua toi', 'bi tich thanh the',
-    'hon nhan cong giao', 'thac mac duc tin'
-  ],
-  alternates: {
-    canonical: 'https://chanhtoa.tnttgiaophanmytho.online/van-dap',
-  },
-  openGraph: {
-    title: 'Vấn Đáp Giáo Lý Hội Thánh Công Giáo & 7 Bí Tích',
-    description: 'Giải đáp mọi thắc mắc về Giáo Lý, 7 Bí Tích, Phụng Vụ, Luân Lý, Hôn Nhân và Đời Sống Đức Tin dựa trên Sách Giáo Lý Hội Thánh Công Giáo.',
-    url: 'https://chanhtoa.tnttgiaophanmytho.online/van-dap',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Vấn Đáp Giáo Lý Hội Thánh Công Giáo & 7 Bí Tích',
-    description: 'Giải đáp thắc mắc Giáo Lý Công Giáo, 7 Bí Tích, Phụng Vụ và Luân Lý.',
-  },
-};
+export const metadata = trang({
+  duong: '/van-dap',
+  ten: 'Hỏi đáp giáo lý Công giáo, 7 bí tích và hôn nhân',
+  moTa: 'Trả lời ngắn, dễ hiểu các câu hỏi về giáo lý Công giáo, 7 bí tích, xưng tội, hôn nhân khác đạo, phụng vụ và luân lý, dựa trên Giáo lý Hội Thánh Công giáo.',
+  anh: '/images/jesus_antique_banner.jpg',
+  tuKhoa: tuKhoa('vanDap')
+});
 
-const BASE_URL = 'https://chanhtoa.tnttgiaophanmytho.online';
+const BASE_URL = GOC;
 
 export default function VanDapLayout({
   children,

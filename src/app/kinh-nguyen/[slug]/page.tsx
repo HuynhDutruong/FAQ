@@ -6,6 +6,8 @@ import LoiKinh from '@/components/LoiKinh';
 import { DauMuc } from '@/components/Muc';
 import NutKinh from '@/components/NutKinh';
 import { TRANH, TenTranh } from '@/lib/tranh';
+import { gon, trang } from '@/lib/seo';
+import { tuKhoa } from '@/lib/tuKhoa';
 import { PRAYERS, PRAYER_CATEGORIES } from '@/lib/prayersData';
 
 const BASE_URL = 'https://chanhtoa.tnttgiaophanmytho.online';
@@ -29,20 +31,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!prayer) return {};
 
   const cat = PRAYER_CATEGORIES.find((c) => c.id === prayer.category);
-  const excerpt = prayer.content.replace(/\s+/g, ' ').trim().slice(0, 155);
+  const anh = TRANH[(prayer.id in TRANH ? prayer.id : prayer.category) as TenTranh]?.anh;
 
-  return {
-    title: `${prayer.title}${prayer.latinTitle ? ` (${prayer.latinTitle})` : ''} — Bản Kinh Công Giáo Đầy Đủ`,
-    description: `Toàn văn ${prayer.title} theo bản kinh Công giáo Việt Nam${cat ? `, thuộc nhóm ${cat.label}` : ''}. ${excerpt}`,
-    keywords: [prayer.title, prayer.latinTitle, 'kinh nguyện công giáo', cat?.label].filter(Boolean) as string[],
-    alternates: { canonical: `${BASE_URL}/kinh-nguyen/${prayer.id}` },
-    openGraph: {
-      type: 'article',
-      title: `${prayer.title} — Bản Kinh Công Giáo Đầy Đủ`,
-      description: excerpt,
-      url: `${BASE_URL}/kinh-nguyen/${prayer.id}`
-    }
-  };
+  return trang({
+    duong: `/kinh-nguyen/${prayer.id}`,
+    ten: `${prayer.title}: bản kinh Công giáo đầy đủ`,
+    moTa: gon(`${prayer.title}, toàn văn, chữ to dễ đọc. ${prayer.content}`),
+    anh,
+    loai: 'article',
+    tuKhoa: tuKhoa('kinhNguyen', [prayer.title, prayer.latinTitle ?? '', `lời ${prayer.title}`, cat?.label ?? ''].filter(Boolean))
+  });
 }
 
 export default async function PrayerPage({ params }: Params) {

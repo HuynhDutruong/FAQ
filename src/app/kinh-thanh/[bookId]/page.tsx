@@ -2,6 +2,8 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BIBLE_BOOKS, getBibleBookArtwork } from '@/lib/bible';
 import { getCatholicBookIntro } from '@/lib/bible/bibleIntroductions';
+import { gon, trang } from '@/lib/seo';
+import { tuKhoa } from '@/lib/tuKhoa';
 import BookDetailClient from './BookDetailClient';
 
 interface Props {
@@ -28,40 +30,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const artwork = getBibleBookArtwork(book.id, book.group);
   const intro = getCatholicBookIntro(book.id, book.name, book.groupLabel, book.totalChapters);
 
-  const title = `Sách ${book.name} (${book.code}) • Bộ Sưu Tập Nghệ Thuật Thánh Công Giáo`;
-  const description = `"${intro.keyVerse}" — Tác phẩm: ${artwork.title} (Họa sĩ ${artwork.artist}). Dẫn nhập thần học & trọn bộ ${book.totalChapters} chương tại Chánh Tòa Mỹ Tho.`;
-  const pageUrl = `https://chanhtoa.tnttgiaophanmytho.online/kinh-thanh/${book.id}`;
-  const imageUrl = `https://chanhtoa.tnttgiaophanmytho.online${artwork.imageUrl}`;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: pageUrl
-    },
-    openGraph: {
-      type: 'article',
-      locale: 'vi_VN',
-      url: pageUrl,
-      siteName: 'Bộ Sưu Tập Lời Chúa & Nghệ Thuật Thánh • Chánh Tòa Mỹ Tho',
-      title,
-      description,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 675,
-          alt: `${artwork.title} - ${book.name}`
-        }
-      ]
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description: `"${intro.keyVerse}"`,
-      images: [imageUrl]
-    }
-  };
+  return trang({
+    duong: `/kinh-thanh/${book.id}`,
+    ten: `${book.name}: dẫn nhập và ${book.totalChapters} chương`,
+    moTa: gon(`${book.name} trong Kinh Thánh Công giáo, ${book.totalChapters} chương, kèm dẫn nhập. "${intro.keyVerse}"`),
+    anh: artwork.imageUrl,
+    loai: 'article',
+    tuKhoa: tuKhoa('kinhThanh', [book.name, `đọc ${book.name}`, `Kinh Thánh ${book.name}`, book.code])
+  });
 }
 
 export default async function BookDetailPage({ params }: Props) {

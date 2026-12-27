@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import FacebookFeed, { TinDau } from '@/components/FacebookFeed';
+import HoiNhanh from '@/components/HoiNhanh';
 import MoDau from '@/components/MoDau';
 import dynamic from 'next/dynamic';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
@@ -24,7 +25,7 @@ export default function Home() {
   return (
     <main style={{ flex: 1 }}>
       <h1 className="sr-only">
-        Xứ Đoàn Các Thánh Tử Đạo Việt Nam — Giáo Xứ Chánh Tòa Giáo Phận Mỹ Tho
+        Nhà thờ Chánh Tòa Mỹ Tho và Xứ Đoàn TNTT Các Thánh Tử Đạo Việt Nam
       </h1>
 
       <MoDau />
@@ -38,6 +39,8 @@ export default function Home() {
 
         <SidebarWidgets verseText={verseText} />
       </div>
+
+      <HoiNhanh />
     </main>
   );
 }

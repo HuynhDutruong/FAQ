@@ -1,18 +1,15 @@
-import type { Metadata } from 'next';
+import { trang, LdBai } from '@/lib/seo';
+import { tuKhoa } from '@/lib/tuKhoa';
 
-export const metadata: Metadata = {
-  title: 'Giáo Xứ Chánh Tòa Mỹ Tho — Lịch Sử Từ Năm 1861',
-  description:
-    'Lịch sử Giáo xứ Chánh Tòa Mỹ Tho từ năm 1861: ba lần dựng nhà thờ, niên biểu các đời linh mục chánh sở, ảnh tư liệu qua các thời kỳ và giờ thánh lễ.',
-  alternates: { canonical: 'https://chanhtoa.tnttgiaophanmytho.online/gioi-thieu/giao-xu' },
-  openGraph: {
-    title: 'Giáo Xứ Chánh Tòa Mỹ Tho — Lịch Sử Từ Năm 1861',
-    description: 'Lịch sử Giáo xứ Chánh Tòa Mỹ Tho từ năm 1861: ba lần dựng nhà thờ, niên biểu các đời linh mục chánh sở, ảnh tư liệu qua các thời kỳ và giờ thánh lễ.',
-    url: 'https://chanhtoa.tnttgiaophanmytho.online/gioi-thieu/giao-xu',
-    type: 'article'
-  }
+const TRANG = {
+  duong: '/gioi-thieu/giao-xu',
+  ten: 'Lịch sử nhà thờ Chánh Tòa Mỹ Tho từ năm 1861',
+  moTa: 'Nhà thờ Mỹ Tho qua ba lần xây dựng, ngôi hiện nay khởi công năm 1906; các đời cha sở Giáo xứ Chánh Tòa Mỹ Tho, ảnh xưa và giờ thánh lễ.',
+  anh: '/images/nhatho1.jpg'
 };
 
+export const metadata = trang({ ...TRANG, tuKhoa: tuKhoa('giaoXu'), loai: 'article' });
+
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return <><LdBai {...TRANG} ngan="Giáo xứ Chánh Tòa" />{children}</>;
 }
