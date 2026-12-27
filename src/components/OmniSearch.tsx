@@ -618,8 +618,6 @@ export default function OmniSearch() {
           padding: '6px 12px',
           borderRadius: '9999px',
           background: 'rgba(255, 255, 255, 0.18)',
-          backdropFilter: 'blur(16px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(16px) saturate(180%)',
           border: '1px solid rgba(255, 255, 255, 0.35)',
           color: '#FFFFFF',
           fontSize: '0.82rem',

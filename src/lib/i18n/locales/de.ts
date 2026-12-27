@@ -84,6 +84,7 @@ const de = {
   feedbackSuccessMessage: 'Vielen Dank! Ihre Angaben wurden zur Überprüfung an die Administration gesendet.',
   feedbackErrorSubmit: 'Fehler beim Senden, bitte erneut versuchen.',
   navHome: 'Startseite',
+  navBible: 'Bibel',
   navMassTimes: 'Gottesdienste',
   navFAQ: 'Katechismus',
   navPrayers: 'Gebete',

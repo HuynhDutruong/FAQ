@@ -1,6 +1,6 @@
 import { db } from './firebase';
 import {
-  collection, doc, getDocs, query, where, addDoc, updateDoc, deleteDoc, getDoc, setDoc, serverTimestamp, Timestamp
+  collection, doc, getDocs, query, where, addDoc, updateDoc, deleteDoc, getDoc, setDoc, serverTimestamp, Timestamp, type DocumentSnapshot
 } from 'firebase/firestore';
 
 export interface MassTime {
@@ -62,10 +62,19 @@ export const DEFAULT_CHANH_TOA_INFO: MassTime = {
   deanery: 'Mỹ Tho',
   province: 'Tiền Giang',
   address: '32 Hùng Vương, Phường 7, TP. Mỹ Tho, Tiền Giang',
+  lat: 10.361482, // OpenStreetMap, 27/12/2026
+  lng: 106.364973,
   weekdayMass: ['05:15', '17:45'],
   saturdayMass: ['05:15', '17:45'],
   sundayMass: ['05:15', '07:30', '16:30', '18:30'],
   source: 'GP Mỹ Tho'
+};
+
+/** Bản ghi Chánh Tòa trong Firestore chưa có toạ độ, thiếu thì "Gần tôi" bỏ sót chính nhà thờ này. */
+const docNha = (d: DocumentSnapshot): MassTime => {
+  const nha = { ...(d.data() as Omit<MassTime, 'id'>), id: d.id };
+  const { id, lat, lng } = DEFAULT_CHANH_TOA_INFO;
+  return nha.id === id && !nha.lat ? { ...nha, lat, lng } : nha;
 };
 
 /**
@@ -75,7 +84,7 @@ export async function getChanhToaMassInfo(): Promise<MassTime> {
   try {
     const snap = await getDoc(doc(massCol, 'mt-my-tho-chanh-toa'));
     if (snap.exists()) {
-      return { ...(snap.data() as Omit<MassTime, 'id'>), id: snap.id };
+      return docNha(snap);
     }
     const qSnap = await getDocs(query(massCol, where('parish', '==', 'Giáo xứ Chánh Tòa'), where('diocese', '==', 'Mỹ Tho')));
     if (!qSnap.empty) {
@@ -109,7 +118,7 @@ export async function getFacets(): Promise<{ provinces: Bucket[]; dioceses: Buck
 export async function getByProvince(province: string): Promise<MassTime[]> {
   const snap = await getDocs(query(massCol, where('province', '==', province)));
   return snap.docs
-    .map(d => ({ ...(d.data() as Omit<MassTime, 'id'>), id: d.id }))
+    .map(docNha)
     .sort((a, b) => a.parish.localeCompare(b.parish, 'vi'));
 }
 
@@ -117,7 +126,7 @@ export async function getByProvince(province: string): Promise<MassTime[]> {
 export async function getByDiocese(diocese: string): Promise<MassTime[]> {
   const snap = await getDocs(query(massCol, where('diocese', '==', diocese)));
   return snap.docs
-    .map(d => ({ ...(d.data() as Omit<MassTime, 'id'>), id: d.id }))
+    .map(docNha)
     .sort((a, b) => a.parish.localeCompare(b.parish, 'vi'));
 }
 
@@ -140,7 +149,7 @@ export async function getMassTimeById(id: string): Promise<MassTime | null> {
   try {
     const snap = await getDoc(doc(massCol, id));
     if (!snap.exists()) return null;
-    return { ...(snap.data() as Omit<MassTime, 'id'>), id: snap.id };
+    return docNha(snap);
   } catch (err) {
     console.error('Error fetching mass time by id:', err);
     return null;

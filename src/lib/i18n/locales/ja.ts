@@ -84,6 +84,7 @@ const ja = {
   feedbackSuccessMessage: '情報のご提供ありがとうございます。管理者が確認の上反映いたします。',
   feedbackErrorSubmit: '送信中にエラーが発生しました。再度お試しください。',
   navHome: 'ホーム',
+  navBible: '聖書',
   navMassTimes: 'ミサの時間',
   navFAQ: 'カトリックQ&A',
   navPrayers: '祈りの文',

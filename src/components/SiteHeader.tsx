@@ -22,8 +22,7 @@ export default function SiteHeader() {
   if (pathname.startsWith('/admin')) return null;
 
   const NAV = [
-    { href: '/', label: t.navHome || 'Trang Chủ' },
-    { href: '/kinh-thanh', label: 'Kinh Thánh' },
+    { href: '/kinh-thanh', label: t.navBible },
     { href: '/gioi-thieu', label: t.navIntro || 'Giới Thiệu' },
     { href: '/gio-le', label: t.navMassTimes || 'Giờ Lễ' },
     { href: '/kinh-nguyen', label: t.navPrayers || 'Kinh Nguyện' },
@@ -32,38 +31,28 @@ export default function SiteHeader() {
 
   return (
     <header className="dau-trang">
-      <div className="dau-trang-tren">
-        <div className="dau-trang-khung">
-          <Link href="/" className="dau-trang-ten">
-            <span className="dau-trang-logo">
-              <Image src="/logo.jpg" alt="Logo TNTT" fill sizes="48px" style={{ objectFit: 'contain' }} priority />
-            </span>
-            <span style={{ minWidth: 0 }}>
-              <b>{t.headerChapter || 'Xứ Đoàn TNTT Chánh Tòa'}</b>
-              <small>{t.headerCathedral || 'Giáo Xứ Chánh Tòa, Giáo phận Mỹ Tho'}</small>
-            </span>
-          </Link>
-          <div className="dau-trang-nut">
-            <OmniSearch />
-            <NutSangToi />
-            <LanguageSwitcher />
-          </div>
+      <div className="dau-trang-khung">
+        <Link href="/" className="dau-trang-ten">
+          <span className="dau-trang-logo">
+            <Image src="/logo.jpg" alt="Trang chủ" fill sizes="52px" style={{ objectFit: 'contain' }} priority />
+          </span>
+          <span>
+            <b>{t.headerChapter || 'Xứ Đoàn TNTT Chánh Tòa'}</b>
+            <small>{t.headerCathedral || 'Giáo Xứ Chánh Tòa, Giáo phận Mỹ Tho'}</small>
+          </span>
+        </Link>
+        {/* Trên điện thoại MobileBottomNav thay thanh này (ẩn theo class site-header-nav-bar) */}
+        <nav translate="no" className="site-header-nav-bar" aria-label="Điều hướng chính">
+          {NAV.map(item => (
+            <Link key={item.href} href={item.href} aria-current={pathname.startsWith(item.href) ? 'page' : undefined}>{item.label}</Link>
+          ))}
+        </nav>
+        <div className="dau-trang-nut">
+          <OmniSearch />
+          <NutSangToi />
+          <LanguageSwitcher />
         </div>
       </div>
-
-      {/* Trên điện thoại MobileBottomNav thay thanh này (ẩn theo class site-header-nav-bar) */}
-      <nav translate="no" className="site-header-nav-bar" aria-label="Điều hướng chính">
-        <div>
-          {NAV.map(item => {
-            const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
-            return (
-              <Link key={item.href} href={item.href} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined}>
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
     </header>
   );
 }

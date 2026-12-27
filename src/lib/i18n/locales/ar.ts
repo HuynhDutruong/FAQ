@@ -84,6 +84,7 @@ const ar = {
   feedbackSuccessMessage: 'شكراً لك! تم إرسال المعلومات للمراجعة.',
   feedbackErrorSubmit: 'حدث خطأ أثناء الإرسال، يرجى المحاولة لاحقاً.',
   navHome: 'الرئيسية',
+  navBible: 'الكتاب المقدس',
   navMassTimes: 'مواعيد القداس',
   navFAQ: 'التعليم المسيحي',
   navPrayers: 'الصلوات',

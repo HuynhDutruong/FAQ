@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ChiRho, LaTuDao } from '@/components/HoaTiet';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { useChanhToaMassTimes } from '@/lib/useChanhToaMassTimes';
 
@@ -53,9 +52,7 @@ export default function MoDau() {
 
   return (
     <section translate="no" className="mo-dau" aria-label={c.ten}>
-      <LaTuDao className="mo-dau-la" />
       <div className="mo-dau-khung">
-        <ChiRho className="mo-dau-dau" />
         <figure>
           <blockquote>{c.loi}</blockquote>
           <figcaption>{c.nguon}</figcaption>

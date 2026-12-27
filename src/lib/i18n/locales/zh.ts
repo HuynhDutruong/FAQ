@@ -84,6 +84,7 @@ const zh = {
   feedbackSuccessMessage: '感谢您的贡献！信息已提交给管理员审核。',
   feedbackErrorSubmit: '提交时出错，请重试。',
   navHome: '首页',
+  navBible: '圣经',
   navMassTimes: '弥撒时间',
   navFAQ: '教理问答',
   navPrayers: '经文祈祷',

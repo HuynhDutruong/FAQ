@@ -84,6 +84,7 @@ const ru = {
   feedbackSuccessMessage: 'Спасибо! Информация передана администраторам на проверку.',
   feedbackErrorSubmit: 'Ошибка при отправке, попробуйте снова.',
   navHome: 'Главная',
+  navBible: 'Библия',
   navMassTimes: 'Расписание Месс',
   navFAQ: 'Катехизис',
   navPrayers: 'Молитвы',

@@ -84,6 +84,7 @@ const fr = {
   feedbackSuccessMessage: 'Merci ! Votre contribution a été transmise aux administrateurs pour validation.',
   feedbackErrorSubmit: 'Une erreur est survenue lors de l\'envoi, veuillez réessayer.',
   navHome: 'Accueil',
+  navBible: 'Bible',
   navMassTimes: 'Horaires des Messes',
   navFAQ: 'Catéchisme',
   navPrayers: 'Prières',

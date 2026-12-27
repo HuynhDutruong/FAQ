@@ -84,6 +84,7 @@ const ko = {
   feedbackSuccessMessage: '소중한 정보 감사합니다. 관리자 검토 후 반영하겠습니다.',
   feedbackErrorSubmit: '제출 중 오류가 발생했습니다. 다시 시도해 주세요.',
   navHome: '홈',
+  navBible: '성경',
   navMassTimes: '미사 시간',
   navFAQ: '교리 문답',
   navPrayers: '기도문',

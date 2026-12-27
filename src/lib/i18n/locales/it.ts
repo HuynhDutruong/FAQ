@@ -84,6 +84,7 @@ const it = {
   feedbackSuccessMessage: 'Grazie! Il tuo contributo è stato inviato per la revisione.',
   feedbackErrorSubmit: 'Errore durante l\'invio, riprova.',
   navHome: 'Home',
+  navBible: 'Bibbia',
   navMassTimes: 'Orari Messe',
   navFAQ: 'Catechismo',
   navPrayers: 'Preghiere',

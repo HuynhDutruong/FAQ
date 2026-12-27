@@ -92,6 +92,7 @@ export const vi = {
   feedbackSuccessMessage: 'Cảm ơn bạn! Thông tin đóng góp đã được gửi đến ban quản trị để kiểm tra và áp dụng.',
   feedbackErrorSubmit: 'Có lỗi xảy ra khi gửi thông tin, vui lòng thử lại.',
   navHome: 'Trang Chủ',
+  navBible: 'Kinh Thánh',
   navMassTimes: 'Giờ Lễ',
   navFAQ: 'Vấn Đáp',
   navPrayers: 'Kinh Nguyện',

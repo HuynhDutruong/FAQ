@@ -84,6 +84,7 @@ const hi = {
   feedbackSuccessMessage: 'धन्यवाद! आपकी जानकारी समीक्षा के लिए भेज दी गई है।',
   feedbackErrorSubmit: 'भेजने में त्रुटि हुई, कृपया पुनः प्रयास करें।',
   navHome: 'मुख्य पृष्ठ',
+  navBible: 'बाइबिल',
   navMassTimes: 'मिस्सा का समय',
   navFAQ: 'धर्मशिक्षा प्रश्नोत्तर',
   navPrayers: 'प्रार्थनाएँ',

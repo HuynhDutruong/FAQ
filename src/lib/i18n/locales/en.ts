@@ -92,6 +92,7 @@ const en = {
   feedbackSuccessMessage: 'Thank you! Your contribution has been submitted to the admin for review and approval.',
   feedbackErrorSubmit: 'An error occurred while submitting, please try again.',
   navHome: 'Home',
+  navBible: 'Bible',
   navMassTimes: 'Mass Times',
   navFAQ: 'Faith FAQ',
   navPrayers: 'Prayers',

@@ -1,3 +1,4 @@
+import { gioTheoThu } from '@/lib/lichLe';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getMassTimeById } from '@/lib/massTimes';
@@ -93,9 +94,7 @@ export default async function ChurchDetailPage({ params }: Props) {
     containedInPlace: { '@type': 'AdministrativeArea', name: `Giáo phận ${dioceseName}` },
     isPartOf: { '@id': `${BASE_URL}/#website` },
     openingHoursSpecification: [
-      ...massSlots(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], item.weekdayMass),
-      ...massSlots(['Saturday'], item.saturdayMass),
-      ...massSlots(['Sunday'], item.sundayMass)
+      ...['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].flatMap((ngay, thu) => massSlots([ngay], gioTheoThu(item, thu)))
     ]
   };
 

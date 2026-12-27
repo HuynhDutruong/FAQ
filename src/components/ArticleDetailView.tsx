@@ -1,5 +1,6 @@
 'use client';
 
+import CoChu from '@/components/CoChu';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { Check, ChevronLeft, ChevronRight, Clock, Copy, Heart, MessageCircle, Share2, X } from 'lucide-react';
@@ -86,13 +87,6 @@ export default function ArticleDetailView({ post, postUrl }: { post: PostDetail;
   const gon = !moHet && album.length > 9;
   const hienAnh = gon ? album.slice(0, 8) : album;
 
-  // Cỡ chữ nằm ở biến CSS --co-chu (layout đọc lại lựa chọn cũ), nên bài nào cũng giữ cỡ đã chọn
-  const doiCo = (d: number) => {
-    const goc = document.documentElement;
-    const moi = Math.min(1.6, Math.max(0.9, (parseFloat(goc.style.getPropertyValue('--co-chu')) || 1) + d));
-    goc.style.setProperty('--co-chu', moi.toFixed(1));
-    try { localStorage.setItem('co-chu', moi.toFixed(1)); } catch { /* chế độ riêng tư */ }
-  };
   const moAnh = (i: number) => { setAnh(i); hop.current?.showModal(); };
   const doiAnh = (d: number) => setAnh(a => (a + d + post.images.length) % post.images.length);
 
@@ -142,10 +136,7 @@ export default function ArticleDetailView({ post, postUrl }: { post: PostDetail;
             <button type="button" onClick={chiaSe}><Share2 size={16} aria-hidden /> {c.chiaSe}</button>
             <a href={`https://sp.zalo.me/plugins/share?url=${encodeURIComponent(postUrl)}`} target="_blank" rel="noopener noreferrer">Zalo</a>
             <button type="button" className="chep" onClick={chep} aria-label={daChep ? c.daChep : c.chep}>{daChep ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {daChep ? c.daChep : c.chep}</button>
-            <span role="group" aria-label={c.coChu}>
-              <button type="button" onClick={() => doiCo(-0.1)} aria-label={`${c.coChu} −`}>A−</button>
-              <button type="button" onClick={() => doiCo(0.1)} aria-label={`${c.coChu} +`}>A+</button>
-            </span>
+            <CoChu nhan={c.coChu} />
           </div>
 
           <div className="bai-than">

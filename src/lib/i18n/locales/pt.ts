@@ -84,6 +84,7 @@ const pt = {
   feedbackSuccessMessage: 'Obrigado! Sua contribuição foi enviada para aprovação.',
   feedbackErrorSubmit: 'Erro ao enviar, tente novamente.',
   navHome: 'Início',
+  navBible: 'Bíblia',
   navMassTimes: 'Horários de Missa',
   navFAQ: 'Catecismo',
   navPrayers: 'Orações',
