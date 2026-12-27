@@ -60,7 +60,7 @@ const INTRO_STATIC_ITEMS: SearchResultItem[] = [
     category: 'intro',
     categoryLabel: 'Giáo Hội Việt Nam',
     categoryIcon: <Landmark size={15} />,
-    badgeColor: { bg: 'rgba(220, 38, 38, 0.12)', text: '#DC2626', border: 'rgba(220, 38, 38, 0.3)' },
+    badgeColor: { bg: 'rgba(161, 18, 32, 0.12)', text: '#A11220', border: 'rgba(161, 18, 32, 0.3)' },
     title: 'Giáo Hội Công Giáo Việt Nam & Hội Đồng Giám Mục (HĐGMVN)',
     subtitle: 'Lịch sử 400 năm Tin Mừng, 3 Giáo tỉnh (Hà Nội, Huế, Sài Gòn), 27 Giáo phận',
     snippet: 'Cơ quan lãnh đạo mục vụ của Giáo Hội Việt Nam, 117 Thánh Tử Đạo, Đức Mẹ La Vang, các giáo phận toàn quốc.',
@@ -124,7 +124,7 @@ const QUICK_LINK_ITEMS: SearchResultItem[] = [
     category: 'links',
     categoryLabel: 'Thiếu Nhi Thánh Thể',
     categoryIcon: <LinkIcon size={15} />,
-    badgeColor: { bg: 'rgba(220, 38, 38, 0.12)', text: '#DC2626', border: 'rgba(220, 38, 38, 0.3)' },
+    badgeColor: { bg: 'rgba(161, 18, 32, 0.12)', text: '#A11220', border: 'rgba(161, 18, 32, 0.3)' },
     title: 'TNTT Giáo Phận Mỹ Tho (tnttgioitremytho.com)',
     subtitle: 'Trang thông tin & sinh hoạt Thiếu Nhi Thánh Thể và Giới Trẻ Giáo Phận Mỹ Tho',
     snippet: 'Tài liệu sinh hoạt, khóa huấn luyện Huynh Trưởng, phong trào TNTT Giáo phận.',
@@ -395,7 +395,7 @@ export default function OmniSearch() {
         category: 'mass',
         categoryLabel: 'Giáo Xứ Chánh Tòa',
         categoryIcon: <Clock size={15} />,
-        badgeColor: { bg: 'rgba(220, 38, 38, 0.12)', text: '#DC2626', border: 'rgba(220, 38, 38, 0.3)' },
+        badgeColor: { bg: 'rgba(161, 18, 32, 0.12)', text: '#A11220', border: 'rgba(161, 18, 32, 0.3)' },
         title: 'Giáo Xứ Chánh Tòa Mỹ Tho — Giờ Thánh Lễ',
         subtitle: '32 Hùng Vương, Phường 7, TP. Mỹ Tho',
         snippet: 'Ngày thường: 05:00 | 17:30. Chúa Nhật: 05:30 | 07:00 | 16:00 | 18:00. Giải tội: trước và sau các thánh lễ.',
@@ -704,7 +704,7 @@ export default function OmniSearch() {
               display: 'flex',
               flexDirection: 'column',
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '18px',
+              borderRadius: '3px',
               border: '1px solid var(--color-border-subtle)',
               boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 1px 0 rgba(255, 255, 255, 0.4)',
               overflow: 'hidden',
@@ -811,7 +811,7 @@ export default function OmniSearch() {
                       background: isActive ? 'var(--color-red)' : 'var(--color-card-bg)',
                       color: isActive ? '#FFFFFF' : 'var(--color-muted)',
                       border: isActive ? '1px solid var(--color-red)' : '1px solid var(--color-border-subtle)',
-                      boxShadow: isActive ? '0 2px 6px rgba(211, 47, 47, 0.3)' : 'none',
+                      boxShadow: isActive ? '0 2px 6px rgba(161, 18, 32, 0.3)' : 'none',
                       cursor: 'pointer',
                       transition: 'all 0.12s ease'
                     }}
@@ -877,7 +877,7 @@ export default function OmniSearch() {
                             onClick={() => setQuery(s)}
                             style={{
                               padding: '5px 12px',
-                              borderRadius: '8px',
+                              borderRadius: '3px',
                               fontSize: '0.82rem',
                               fontWeight: 600,
                               background: 'var(--color-btn-subtle-bg)',
@@ -920,7 +920,7 @@ export default function OmniSearch() {
                           onClick={() => setQuery(k)}
                           style={{
                             padding: '6px 12px',
-                            borderRadius: '8px',
+                            borderRadius: '3px',
                             fontSize: '0.82rem',
                             fontWeight: 600,
                             background: 'var(--color-btn-subtle-bg)',
@@ -964,7 +964,7 @@ export default function OmniSearch() {
                           onClick={() => handleSelect(item)}
                           style={{
                             padding: '10px 12px',
-                            borderRadius: '10px',
+                            borderRadius: '3px',
                             background: 'var(--color-card-bg)',
                             border: '1px solid var(--color-border-subtle)',
                             cursor: 'pointer',
@@ -1039,7 +1039,7 @@ export default function OmniSearch() {
                         onMouseEnter={() => setSelectedIndex(idx)}
                         style={{
                           padding: '10px 14px',
-                          borderRadius: '12px',
+                          borderRadius: '3px',
                           background: isSelected ? 'var(--color-btn-subtle-bg)' : 'transparent',
                           border: isSelected ? '1px solid var(--color-red)' : '1px solid transparent',
                           cursor: 'pointer',

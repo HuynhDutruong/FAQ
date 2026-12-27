@@ -146,9 +146,9 @@ export default function KinhNguyenPage() {
           name: 'NĂM SỰ THƯƠNG',
           sub: 'Mùa Thương (Thứ Ba & Thứ Sáu)',
           id: 'ngam-5-su-thuong',
-          color: '#DC2626',
-          badgeBg: 'rgba(220, 38, 38, 0.12)',
-          badgeText: '#DC2626',
+          color: 'var(--color-red)',
+          badgeBg: 'rgba(161, 18, 32, 0.12)',
+          badgeText: '#A11220',
           icon: Heart
         };
       case 4:
@@ -316,7 +316,7 @@ export default function KinhNguyenPage() {
             backgroundColor: 'rgba(15, 23, 42, 0.95)',
             color: '#FFFFFF',
             padding: '10px 20px',
-            borderRadius: '24px',
+            borderRadius: '3px',
             fontSize: '0.86rem',
             fontWeight: 700,
             boxShadow: '0 8px 24px rgba(0,0,0,0.3)',
@@ -338,7 +338,7 @@ export default function KinhNguyenPage() {
         style={{
           position: 'relative',
           backgroundImage:
-            'linear-gradient(180deg, rgba(15, 8, 8, 0.82) 0%, rgba(45, 15, 15, 0.70) 50%, rgba(15, 8, 8, 0.92) 100%), url("/images/bible/david_psalms.jpg")',
+            'linear-gradient(180deg, rgba(63, 6, 13, 0.82) 0%, rgba(107, 10, 21, 0.70) 50%, rgba(63, 6, 13, 0.92) 100%), url("/images/bible/david_psalms.jpg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center 20%',
           color: '#FFFFFF',
@@ -440,7 +440,7 @@ export default function KinhNguyenPage() {
                 alignItems: 'center',
                 gap: '5px',
                 padding: '6px 12px',
-                borderRadius: '16px',
+                borderRadius: '3px',
                 background: selectedCategory === 'favorites' ? 'var(--color-red)' : 'rgba(0, 0, 0, 0.55)',
                 color: '#FFFFFF',
                 fontWeight: 700,
@@ -475,7 +475,7 @@ export default function KinhNguyenPage() {
               style={{
                 width: '100%',
                 padding: '9px 34px 9px 34px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 border: '1px solid rgba(255, 255, 255, 0.25)',
                 fontSize: '0.85rem',
                 backgroundColor: 'rgba(255, 255, 255, 0.12)',
@@ -538,7 +538,7 @@ export default function KinhNguyenPage() {
             onClick={() => setSelectedCategory('favorites')}
             style={{
               padding: '6px 12px',
-              borderRadius: '16px',
+              borderRadius: '3px',
               fontSize: '0.78rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -567,7 +567,7 @@ export default function KinhNguyenPage() {
                 onClick={() => setSelectedCategory(cat.id)}
                 style={{
                   padding: '6px 12px',
-                  borderRadius: '16px',
+                  borderRadius: '3px',
                   fontSize: '0.78rem',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -579,7 +579,7 @@ export default function KinhNguyenPage() {
                   backgroundColor: active ? 'var(--color-red)' : 'var(--color-btn-subtle-bg)',
                   color: active ? '#FFFFFF' : 'var(--color-dark)',
                   border: `1px solid ${active ? 'var(--color-red)' : 'var(--color-border-subtle)'}`,
-                  boxShadow: active ? '0 2px 6px rgba(183, 28, 28, 0.25)' : 'none',
+                  boxShadow: active ? '0 2px 6px rgba(161, 18, 32, 0.25)' : 'none',
                   transition: 'all 0.15s ease'
                 }}
               >
@@ -588,7 +588,7 @@ export default function KinhNguyenPage() {
                   style={{
                     fontSize: '0.68rem',
                     padding: '1px 5px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     backgroundColor: active ? 'rgba(255,255,255,0.25)' : 'var(--color-card-bg)',
                     color: 'inherit'
                   }}
@@ -620,7 +620,7 @@ export default function KinhNguyenPage() {
         <div
           style={{
             backgroundColor: 'var(--color-card-bg)',
-            borderRadius: '14px',
+            borderRadius: '3px',
             padding: '12px 14px',
             border: '1px solid var(--color-border-subtle)',
             boxShadow: '0 2px 6px rgba(0,0,0,0.03)',
@@ -635,8 +635,8 @@ export default function KinhNguyenPage() {
                 style={{
                   width: '32px',
                   height: '32px',
-                  borderRadius: '8px',
-                  backgroundColor: 'rgba(183, 28, 28, 0.1)',
+                  borderRadius: '3px',
+                  backgroundColor: 'rgba(161, 18, 32, 0.1)',
                   color: 'var(--color-red)',
                   display: 'flex',
                   alignItems: 'center',
@@ -662,7 +662,7 @@ export default function KinhNguyenPage() {
               onClick={() => openRosaryMystery(todayMysteryInfo.id)}
               style={{
                 padding: '5px 10px',
-                borderRadius: '8px',
+                borderRadius: '3px',
                 backgroundColor: todayMysteryInfo.badgeBg,
                 color: todayMysteryInfo.badgeText,
                 border: `1px solid ${todayMysteryInfo.badgeText}30`,
@@ -690,7 +690,7 @@ export default function KinhNguyenPage() {
             {[
               { id: 'ngam-5-su-vui', name: 'Năm Sự Vui', sub: 'Thứ 2 & Thứ 7', color: '#BE185D', icon: Sparkles },
               { id: 'ngam-5-su-sang', name: 'Năm Sự Sáng', sub: 'Thứ 5', color: '#B45309', icon: Sun },
-              { id: 'ngam-5-su-thuong', name: 'Năm Sự Thương', sub: 'Thứ 3 & Thứ 6', color: '#DC2626', icon: Heart },
+              { id: 'ngam-5-su-thuong', name: 'Năm Sự Thương', sub: 'Thứ 3 & Thứ 6', color: 'var(--color-red)', icon: Heart },
               { id: 'ngam-5-su-mung', name: 'Năm Sự Mừng', sub: 'Thứ 4 & Chúa Nhật', color: '#1D4ED8', icon: Award }
             ].map((m) => {
               const MIcon = m.icon;
@@ -701,7 +701,7 @@ export default function KinhNguyenPage() {
                   onClick={() => openRosaryMystery(m.id)}
                   style={{
                     padding: '8px 10px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     backgroundColor: 'var(--color-btn-subtle-bg)',
                     border: '1px solid var(--color-border-subtle)',
                     textAlign: 'left',
@@ -725,7 +725,7 @@ export default function KinhNguyenPage() {
           <div
             style={{
               padding: '10px 12px',
-              borderRadius: '10px',
+              borderRadius: '3px',
               backgroundColor: 'var(--color-btn-subtle-bg)',
               border: '1px solid var(--color-border-subtle)',
               display: 'flex',
@@ -807,7 +807,7 @@ export default function KinhNguyenPage() {
               textAlign: 'center',
               padding: '36px 16px',
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '14px',
+              borderRadius: '3px',
               border: '1px solid var(--color-border-subtle)'
             }}
           >
@@ -826,7 +826,7 @@ export default function KinhNguyenPage() {
               }}
               style={{
                 padding: '6px 14px',
-                borderRadius: '8px',
+                borderRadius: '3px',
                 backgroundColor: 'var(--color-red)',
                 color: '#FFFFFF',
                 border: 'none',
@@ -850,9 +850,9 @@ export default function KinhNguyenPage() {
                   id={prayer.id}
                   style={{
                     backgroundColor: 'var(--color-card-bg)',
-                    borderRadius: '14px',
-                    border: `1px solid ${isExpanded ? 'rgba(183, 28, 28, 0.35)' : 'var(--color-border-subtle)'}`,
-                    boxShadow: isExpanded ? '0 4px 12px rgba(183, 28, 28, 0.08)' : '0 1px 3px rgba(0,0,0,0.02)',
+                    borderRadius: '3px',
+                    border: `1px solid ${isExpanded ? 'rgba(161, 18, 32, 0.35)' : 'var(--color-border-subtle)'}`,
+                    boxShadow: isExpanded ? '0 4px 12px rgba(161, 18, 32, 0.08)' : '0 1px 3px rgba(0,0,0,0.02)',
                     overflow: 'hidden',
                     transition: 'border-color 0.15s ease'
                   }}
@@ -880,7 +880,7 @@ export default function KinhNguyenPage() {
                               textTransform: 'uppercase',
                               padding: '1px 5px',
                               borderRadius: '4px',
-                              backgroundColor: 'rgba(183, 28, 28, 0.1)',
+                              backgroundColor: 'rgba(161, 18, 32, 0.1)',
                               color: 'var(--color-red)'
                             }}
                           >
@@ -1111,7 +1111,7 @@ export default function KinhNguyenPage() {
               width: '100%',
               margin: 'auto',
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '16px',
+              borderRadius: '3px',
               border: '1px solid var(--color-border-subtle)',
               display: 'flex',
               flexDirection: 'column',

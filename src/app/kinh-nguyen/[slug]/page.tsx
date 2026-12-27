@@ -92,7 +92,7 @@ export default async function PrayerPage({ params }: Params) {
 
         <header style={{ marginBottom: '20px' }}>
           {cat && (
-            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#B71C1C', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-red)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>
               {cat.label}
             </div>
           )}
@@ -115,7 +115,7 @@ export default async function PrayerPage({ params }: Params) {
             backgroundColor: 'var(--color-card-bg)',
             border: '1px solid var(--color-border-subtle)',
             borderLeft: '4px solid var(--color-red)',
-            borderRadius: '10px',
+            borderRadius: '3px',
             padding: '20px 22px'
           }}
         >
@@ -139,7 +139,7 @@ export default async function PrayerPage({ params }: Params) {
                   <Link
                     href={`/kinh-nguyen/${p.id}`}
                     style={{
-                      display: 'block', padding: '11px 14px', borderRadius: '8px',
+                      display: 'block', padding: '11px 14px', borderRadius: '3px',
                       border: '1px solid var(--color-border-subtle)', backgroundColor: 'var(--color-card-bg)',
                       color: 'var(--color-dark)', textDecoration: 'none', fontWeight: 600, fontSize: '0.94rem'
                     }}

@@ -62,9 +62,9 @@ export const DEFAULT_CHANH_TOA_INFO: MassTime = {
   deanery: 'Mỹ Tho',
   province: 'Tiền Giang',
   address: '32 Hùng Vương, Phường 7, TP. Mỹ Tho, Tiền Giang',
-  weekdayMass: ['05:00', '17:30'],
-  saturdayMass: [],
-  sundayMass: ['05:30', '07:00', '16:00', '18:00'],
+  weekdayMass: ['05:15', '17:45'],
+  saturdayMass: ['05:15', '17:45'],
+  sundayMass: ['05:15', '07:30', '16:30', '18:30'],
   source: 'GP Mỹ Tho'
 };
 

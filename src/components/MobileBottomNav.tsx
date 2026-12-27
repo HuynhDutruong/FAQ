@@ -75,7 +75,7 @@ export default function MobileBottomNav() {
                   justifyContent: 'center',
                   gap: '2px',
                   padding: '4px 2px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   textDecoration: 'none',
                   color: isActive ? 'var(--color-red)' : 'var(--color-subtle)',
                   transition: 'all 0.15s ease',
@@ -90,7 +90,7 @@ export default function MobileBottomNav() {
                     width: '40px',
                     height: '26px',
                     borderRadius: '13px',
-                    backgroundColor: isActive ? 'rgba(211, 47, 47, 0.12)' : 'transparent',
+                    backgroundColor: isActive ? 'rgba(161, 18, 32, 0.12)' : 'transparent',
                     transition: 'all 0.15s ease'
                   }}
                 >
@@ -132,7 +132,7 @@ export default function MobileBottomNav() {
               justifyContent: 'center',
               gap: '2px',
               padding: '4px 2px',
-              borderRadius: '8px',
+              borderRadius: '3px',
               border: 'none',
               background: 'transparent',
               cursor: 'pointer',
@@ -150,7 +150,7 @@ export default function MobileBottomNav() {
                   height: '3px',
                   borderRadius: '99px',
                   backgroundColor: 'var(--color-red)',
-                  boxShadow: '0 1px 4px rgba(211, 47, 47, 0.5)'
+                  boxShadow: '0 1px 4px rgba(161, 18, 32, 0.5)'
                 }}
               />
             )}
@@ -162,8 +162,8 @@ export default function MobileBottomNav() {
                 justifyContent: 'center',
                 width: '28px',
                 height: '24px',
-                borderRadius: '12px',
-                backgroundColor: bentoOpen ? 'rgba(211, 47, 47, 0.12)' : 'transparent',
+                borderRadius: '3px',
+                backgroundColor: bentoOpen ? 'rgba(161, 18, 32, 0.12)' : 'transparent',
                 transition: 'all 0.15s ease'
               }}
             >

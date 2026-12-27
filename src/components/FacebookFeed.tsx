@@ -224,7 +224,7 @@ export default function FacebookFeed({
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
         {/* Hero Card Skeleton */}
         {!isNoticeOnly && <div style={{
-          borderRadius: '12px',
+          borderRadius: '3px',
           overflow: 'hidden',
           backgroundColor: 'var(--color-card-bg)',
           border: '1px solid var(--color-border-subtle)',
@@ -246,7 +246,7 @@ export default function FacebookFeed({
         {!isNoticeOnly && <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
           {[1, 2].map(i => (
             <div key={i} style={{
-              borderRadius: '10px',
+              borderRadius: '3px',
               overflow: 'hidden',
               backgroundColor: 'var(--color-card-bg)',
               border: '1px solid var(--color-border-subtle)'
@@ -269,11 +269,11 @@ export default function FacebookFeed({
               alignItems: 'center',
               gap: '14px',
               padding: '12px',
-              borderRadius: '10px',
+              borderRadius: '3px',
               backgroundColor: 'var(--color-card-bg)',
               border: '1px solid var(--color-border-subtle)'
             }}>
-              <div className="skeleton" style={{ width: '120px', height: '84px', borderRadius: '8px', flexShrink: 0 }} />
+              <div className="skeleton" style={{ width: '120px', height: '84px', borderRadius: '3px', flexShrink: 0 }} />
               <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div className="skeleton" style={{ width: '80%', height: '18px' }} />
                 <div className="skeleton" style={{ width: '95%', height: '12px' }} />
@@ -306,7 +306,7 @@ export default function FacebookFeed({
         onClick={() => handleTabChange('all')}
         style={{
           padding: '6px 12px',
-          borderRadius: '16px',
+          borderRadius: '3px',
           fontSize: '0.8rem',
           fontWeight: 700,
           cursor: 'pointer',
@@ -326,7 +326,7 @@ export default function FacebookFeed({
         <span style={{
           fontSize: '0.68rem',
           padding: '1px 5px',
-          borderRadius: '8px',
+          borderRadius: '3px',
           backgroundColor: filterTab === 'all' ? 'rgba(255,255,255,0.25)' : 'var(--color-btn-subtle-bg)',
           color: 'inherit'
         }}>
@@ -339,15 +339,15 @@ export default function FacebookFeed({
         onClick={() => handleTabChange('notice')}
         style={{
           padding: '6px 12px',
-          borderRadius: '16px',
+          borderRadius: '3px',
           fontSize: '0.8rem',
           fontWeight: 700,
           cursor: 'pointer',
           whiteSpace: 'nowrap',
           flexShrink: 0,
-          border: `1px solid ${filterTab === 'notice' ? '#DC2626' : 'rgba(220, 38, 38, 0.35)'}`,
-          backgroundColor: filterTab === 'notice' ? '#DC2626' : 'rgba(220, 38, 38, 0.06)',
-          color: filterTab === 'notice' ? '#FFFFFF' : '#DC2626',
+          border: `1px solid ${filterTab === 'notice' ? '#A11220' : 'rgba(161, 18, 32, 0.35)'}`,
+          backgroundColor: filterTab === 'notice' ? '#A11220' : 'rgba(161, 18, 32, 0.06)',
+          color: filterTab === 'notice' ? '#FFFFFF' : 'var(--color-red)',
           display: 'inline-flex',
           alignItems: 'center',
           gap: '5px',
@@ -360,8 +360,8 @@ export default function FacebookFeed({
         <span style={{
           fontSize: '0.68rem',
           padding: '1px 5px',
-          borderRadius: '8px',
-          backgroundColor: filterTab === 'notice' ? 'rgba(255,255,255,0.25)' : 'rgba(220, 38, 38, 0.15)',
+          borderRadius: '3px',
+          backgroundColor: filterTab === 'notice' ? 'rgba(255,255,255,0.25)' : 'rgba(161, 18, 32, 0.15)',
           color: 'inherit'
         }}>
           {noticeCount}
@@ -373,7 +373,7 @@ export default function FacebookFeed({
         onClick={() => handleTabChange('news')}
         style={{
           padding: '6px 12px',
-          borderRadius: '16px',
+          borderRadius: '3px',
           fontSize: '0.8rem',
           fontWeight: 700,
           cursor: 'pointer',
@@ -394,7 +394,7 @@ export default function FacebookFeed({
         <span style={{
           fontSize: '0.68rem',
           padding: '1px 5px',
-          borderRadius: '8px',
+          borderRadius: '3px',
           backgroundColor: filterTab === 'news' ? 'rgba(255,255,255,0.25)' : 'var(--color-btn-subtle-bg)',
           color: 'inherit'
         }}>
@@ -408,14 +408,14 @@ export default function FacebookFeed({
         style={{
           marginLeft: 'auto',
           padding: '5px 10px',
-          borderRadius: '16px',
+          borderRadius: '3px',
           fontSize: '0.76rem',
           fontWeight: 700,
           cursor: 'pointer',
           whiteSpace: 'nowrap',
           flexShrink: 0,
           border: '1px dashed var(--color-red)',
-          backgroundColor: 'rgba(211, 47, 47, 0.08)',
+          backgroundColor: 'rgba(161, 18, 32, 0.08)',
           color: 'var(--color-red)',
           display: 'inline-flex',
           alignItems: 'center',
@@ -437,7 +437,7 @@ export default function FacebookFeed({
           textAlign: 'center',
           padding: '40px 20px',
           backgroundColor: 'var(--color-card-bg)',
-          borderRadius: '12px',
+          borderRadius: '3px',
           border: '1px solid var(--color-border-subtle)'
         }}>
           {isNoticeOnly
@@ -464,7 +464,7 @@ export default function FacebookFeed({
           onTouchEnd={() => setTimeout(() => setIsPaused(false), 3000)}
           style={{
             position: 'relative',
-            borderRadius: '12px',
+            borderRadius: '3px',
             overflow: 'hidden',
             backgroundColor: 'var(--color-card-bg)',
             border: '1px solid var(--color-border-subtle)',
@@ -514,7 +514,7 @@ export default function FacebookFeed({
                       </div>
 
                       {/* Content Info */}
-                      <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      <div className="news-lead-panel" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                         {/* Meta row: Date + Likes + Comments + Badges */}
                         <div style={{
                           display: 'flex',
@@ -531,7 +531,7 @@ export default function FacebookFeed({
                               {formatDate(post.created_time)}
                             </span>
                             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', color: '#E11D48', fontWeight: 600 }}>
-                              <Heart size={12} fill="#E11D48" />
+                              <Heart size={12} fill="currentColor" />
                               {post.likesCount}
                             </span>
                             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
@@ -619,14 +619,14 @@ export default function FacebookFeed({
             pointerEvents: 'none'
           }}>
             <div style={{
-              backgroundColor: 'rgba(183, 28, 28, 0.92)',
+              backgroundColor: 'rgba(161, 18, 32, 0.92)',
               backdropFilter: 'blur(4px)',
               WebkitBackdropFilter: 'blur(4px)',
               color: '#FFFFFF',
               fontSize: '0.68rem',
               fontWeight: 800,
               padding: '3px 8px',
-              borderRadius: '20px',
+              borderRadius: '3px',
               letterSpacing: '0.03em',
               textTransform: 'uppercase',
               display: 'flex',
@@ -647,7 +647,7 @@ export default function FacebookFeed({
                 fontSize: '0.66rem',
                 fontWeight: 700,
                 padding: '2px 7px',
-                borderRadius: '12px'
+                borderRadius: '3px'
               }}>
                 {slideIndex + 1}/{featuredPosts.length}
               </div>
@@ -738,7 +738,7 @@ export default function FacebookFeed({
                   display: 'flex',
                   flexDirection: 'column',
                   textDecoration: 'none',
-                  borderRadius: '10px',
+                  borderRadius: '3px',
                   overflow: 'hidden',
                   backgroundColor: 'var(--color-card-bg)',
                   border: '1px solid var(--color-border-subtle)',
@@ -757,7 +757,7 @@ export default function FacebookFeed({
                         gap: '3px',
                         padding: '1px 6px',
                         borderRadius: '4px',
-                        backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                        backgroundColor: 'rgba(161, 18, 32, 0.1)',
                         color: 'var(--color-red)',
                         fontSize: '0.66rem',
                         fontWeight: 800,
@@ -810,7 +810,7 @@ export default function FacebookFeed({
                 alignItems: 'center',
                 gap: '10px',
                 padding: '8px 10px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 textDecoration: 'none',
                 backgroundColor: 'var(--color-card-bg)',
                 border: '1px solid var(--color-border-subtle)',
@@ -834,7 +834,7 @@ export default function FacebookFeed({
                       gap: '3px',
                       padding: '1px 5px',
                       borderRadius: '4px',
-                      backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                      backgroundColor: 'rgba(161, 18, 32, 0.1)',
                       color: 'var(--color-red)',
                       fontSize: '0.64rem',
                       fontWeight: 800,
@@ -865,7 +865,7 @@ export default function FacebookFeed({
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.7rem', color: 'var(--color-subtle)', marginTop: '2px' }}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', color: '#E11D48', fontWeight: 600 }}>
-                    <Heart size={11} fill="#E11D48" /> {post.likesCount}
+                    <Heart size={11} fill="currentColor" /> {post.likesCount}
                   </span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                     <MessageCircle size={11} /> {post.commentsCount}
@@ -934,12 +934,12 @@ export default function FacebookFeed({
                 height: '28px',
                 borderRadius: '6px',
                 border: currentPage === num ? 'none' : '1px solid var(--color-border-subtle)',
-                backgroundColor: currentPage === num ? '#B71C1C' : 'var(--color-card-bg)',
+                backgroundColor: currentPage === num ? '#A11220' : 'var(--color-card-bg)',
                 color: currentPage === num ? '#FFFFFF' : 'var(--color-dark)',
                 fontSize: '0.76rem',
                 fontWeight: 800,
                 cursor: 'pointer',
-                boxShadow: currentPage === num ? '0 1px 4px rgba(183, 28, 28, 0.3)' : 'none',
+                boxShadow: currentPage === num ? '0 1px 4px rgba(161, 18, 32, 0.3)' : 'none',
                 transition: 'all 0.15s ease'
               }}
             >

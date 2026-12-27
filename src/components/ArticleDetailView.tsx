@@ -228,9 +228,9 @@ export default function ArticleDetailView({
                 alignItems: 'center',
                 gap: '5px',
                 padding: '4px 12px',
-                backgroundColor: 'rgba(211, 47, 47, 0.12)',
+                backgroundColor: 'rgba(161, 18, 32, 0.12)',
                 color: 'var(--color-primary)',
-                border: '1px solid rgba(211, 47, 47, 0.3)',
+                border: '1px solid rgba(161, 18, 32, 0.3)',
                 borderRadius: '999px',
                 fontSize: '0.8rem',
                 fontWeight: 700
@@ -264,7 +264,7 @@ export default function ArticleDetailView({
         style={{
           backgroundColor: 'var(--color-surface)',
           border: '1px solid var(--color-border)',
-          borderRadius: '16px',
+          borderRadius: '3px',
           overflow: 'hidden',
           boxShadow: '0 4px 20px rgba(0, 0, 0, 0.04)'
         }}
@@ -335,7 +335,7 @@ export default function ArticleDetailView({
                   alignItems: 'center',
                   gap: '5px',
                   padding: '6px 12px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   border: '1px solid var(--color-border)',
                   backgroundColor: copied ? '#ECFDF5' : 'var(--color-bg-secondary)',
                   color: copied ? '#059669' : 'var(--color-text)',
@@ -357,7 +357,7 @@ export default function ArticleDetailView({
                   alignItems: 'center',
                   gap: '5px',
                   padding: '6px 12px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   border: 'none',
                   backgroundColor: '#1877F2',
                   color: '#FFFFFF',
@@ -378,7 +378,7 @@ export default function ArticleDetailView({
                   alignItems: 'center',
                   gap: '5px',
                   padding: '6px 12px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   border: '1px solid #0068FF',
                   backgroundColor: 'rgba(0, 104, 255, 0.08)',
                   color: '#0068FF',
@@ -401,7 +401,7 @@ export default function ArticleDetailView({
               <div
                 style={{
                   position: 'relative',
-                  borderRadius: '12px',
+                  borderRadius: '3px',
                   overflow: 'hidden',
                   cursor: 'zoom-in',
                   textAlign: 'center',
@@ -419,7 +419,7 @@ export default function ArticleDetailView({
                     objectFit: 'contain',
                     display: 'block',
                     margin: '0 auto',
-                    borderRadius: '8px'
+                    borderRadius: '3px'
                   }}
                 />
                 <div
@@ -459,7 +459,7 @@ export default function ArticleDetailView({
                       style={{
                         position: 'relative',
                         height: '240px',
-                        borderRadius: '8px',
+                        borderRadius: '3px',
                         overflow: 'hidden',
                         cursor: 'zoom-in',
                         backgroundColor: 'var(--color-card-bg)'
@@ -504,7 +504,7 @@ export default function ArticleDetailView({
                   position: 'relative',
                   paddingBottom: '56.25%',
                   height: 0,
-                  borderRadius: '12px',
+                  borderRadius: '3px',
                   overflow: 'hidden',
                   boxShadow: '0 4px 14px rgba(0, 0, 0, 0.1)'
                 }}
@@ -631,7 +631,7 @@ export default function ArticleDetailView({
                 marginTop: '16px',
                 padding: '10px 14px',
                 backgroundColor: 'var(--color-bg-secondary)',
-                borderRadius: '8px',
+                borderRadius: '3px',
                 border: '1px solid var(--color-border)'
               }}
             >
@@ -679,7 +679,7 @@ export default function ArticleDetailView({
                 padding: '8px 16px',
                 backgroundColor: 'var(--color-primary)',
                 color: '#FFFFFF',
-                borderRadius: '8px',
+                borderRadius: '3px',
                 fontSize: '0.85rem',
                 fontWeight: 600,
                 textDecoration: 'none'
@@ -736,7 +736,7 @@ export default function ArticleDetailView({
               maxWidth: '96vw',
               maxHeight: '92vh',
               objectFit: 'contain',
-              borderRadius: '8px',
+              borderRadius: '3px',
               boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5)'
             }}
           />

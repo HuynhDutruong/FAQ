@@ -67,12 +67,12 @@ export default function Trang() {
               padding: '8px',
               backgroundColor: 'var(--color-card-bg)',
               border: '1px solid var(--color-border-subtle)',
-              borderRadius: '12px',
+              borderRadius: '3px',
               boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
             }}
           >
             <div
-              style={{ position: 'relative', width: '100%', height: '185px', cursor: 'pointer', borderRadius: '8px', overflow: 'hidden' }}
+              style={{ position: 'relative', width: '100%', height: '185px', cursor: 'pointer', borderRadius: '3px', overflow: 'hidden' }}
               onClick={() => moAnh({ src: '/images/nhatho2.jpg', caption: 'Toàn cảnh ngôi thánh đường Chánh Tòa Mỹ Tho cổ kính xây dựng năm 1906–1910. Kiến trúc Hy Lạp–Rôma Phục Hưng, dài 53 m, rộng 17 m.' })}
             >
               <Image
@@ -115,7 +115,7 @@ export default function Trang() {
 
           <figure className="doc-figure doc-figure-right">
             <button type="button" className="tntt-thumb-btn" onClick={() => moAnh({ src: '/images/lichsu_nha_tho_la_dau_tien.jpg', caption: 'Nhà thờ lá đầu tiên của họ đạo Mỹ Tho — tranh phục dựng in trong Kỷ yếu 100 năm của giáo xứ. Đây vốn là một ngôi chùa cũ bên cạnh chợ, được Đô đốc Charner trao cho họ đạo làm nơi thờ phượng dưới sự bảo trợ của Thánh Phanxicô Xaviê.' })} aria-label="Phóng to ảnh tư liệu">
-              <Image src="/images/lichsu_nha_tho_la_dau_tien.jpg" alt="Nhà thờ lá đầu tiên — tranh phục dựng in trong Kỷ yếu 100 năm" width={900} height={700} sizes="(max-width: 720px) 92vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '8px' }} />
+              <Image src="/images/lichsu_nha_tho_la_dau_tien.jpg" alt="Nhà thờ lá đầu tiên — tranh phục dựng in trong Kỷ yếu 100 năm" width={900} height={700} sizes="(max-width: 720px) 92vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Nhà thờ lá đầu tiên — ngôi chùa cũ bên chợ, Đô đốc Charner trao cho họ đạo. Tranh phục dựng in trong Kỷ yếu 100 năm.</figcaption>
           </figure>
@@ -198,7 +198,7 @@ export default function Trang() {
 
           <figure className="doc-figure doc-figure-right">
             <button type="button" className="tntt-thumb-btn" onClick={() => moAnh({ src: '/images/lichsu_ban_khac_nha_tho_1877.jpg', caption: 'Mặt tiền ngôi nhà thờ thứ hai, bản khắc in trên tuần báo Les Missions Catholiques năm 1877, trang 595. Kỷ yếu 100 năm của giáo xứ dẫn lại đúng bản khắc này với cùng số trang — hai nguồn độc lập gặp nhau.' })} aria-label="Phóng to ảnh tư liệu">
-              <Image src="/images/lichsu_ban_khac_nha_tho_1877.jpg" alt="Mặt tiền ngôi nhà thờ thứ hai — Les Missions Catholiques 1877" width={900} height={700} sizes="(max-width: 720px) 92vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '8px' }} />
+              <Image src="/images/lichsu_ban_khac_nha_tho_1877.jpg" alt="Mặt tiền ngôi nhà thờ thứ hai — Les Missions Catholiques 1877" width={900} height={700} sizes="(max-width: 720px) 92vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Mặt tiền ngôi nhà thờ thứ hai, bản khắc in trên tuần báo Les Missions Catholiques năm 1877, trang 595 — hai nguồn độc lập gặp nhau.</figcaption>
           </figure>
@@ -275,7 +275,7 @@ export default function Trang() {
 
           <figure className="doc-figure doc-figure-left">
             <button type="button" className="tntt-thumb-btn" onClick={() => moAnh({ src: '/images/lichsu_nha_tho_1920s_ngoai_that.jpg', caption: 'Ngôi nhà thờ hiện nay nhìn từ bên hông, ảnh chụp khoảng 1920 – 1929. Công trình khởi công tháng 1/1906 ở phía bên kia đại lộ Bourdais, đối diện ngôi nhà thờ cũ đã bị hạ.' })} aria-label="Phóng to ảnh tư liệu">
-              <Image src="/images/lichsu_nha_tho_1920s_ngoai_that.jpg" alt="Nhà thờ Chánh Tòa hiện nay, ảnh khoảng 1920–1929" width={900} height={700} sizes="(max-width: 720px) 92vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '8px' }} />
+              <Image src="/images/lichsu_nha_tho_1920s_ngoai_that.jpg" alt="Nhà thờ Chánh Tòa hiện nay, ảnh khoảng 1920–1929" width={900} height={700} sizes="(max-width: 720px) 92vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Nhà thờ hiện nay nhìn từ bên hông, ảnh khoảng 1920 – 1929. Khởi công 1/1906, bên kia đại lộ Bourdais, đối diện ngôi nhà thờ cũ.</figcaption>
           </figure>
@@ -324,7 +324,7 @@ export default function Trang() {
               style={{
                 backgroundColor: 'var(--color-card-bg)',
                 border: '1px solid var(--color-border-subtle)',
-                borderRadius: '12px',
+                borderRadius: '3px',
                 padding: '12px',
                 display: 'flex',
                 gap: '14px',
@@ -336,7 +336,7 @@ export default function Trang() {
                 style={{
                   width: '76px',
                   height: '100px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   overflow: 'hidden',
                   position: 'relative',
                   flexShrink: 0,
@@ -365,7 +365,7 @@ export default function Trang() {
               style={{
                 backgroundColor: 'var(--color-card-bg)',
                 border: '1px solid var(--color-border-subtle)',
-                borderRadius: '12px',
+                borderRadius: '3px',
                 padding: '12px',
                 display: 'flex',
                 gap: '14px',
@@ -377,7 +377,7 @@ export default function Trang() {
                 style={{
                   width: '76px',
                   height: '100px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   overflow: 'hidden',
                   position: 'relative',
                   flexShrink: 0,
@@ -408,7 +408,7 @@ export default function Trang() {
             style={{
               backgroundColor: 'var(--color-card-bg)',
               border: '1px solid var(--color-border-subtle)',
-              borderRadius: '12px',
+              borderRadius: '3px',
               padding: '18px',
               margin: '20px 0',
               wordBreak: 'break-word'
@@ -429,7 +429,7 @@ export default function Trang() {
                 color: 'var(--color-dark)',
                 backgroundColor: 'rgba(180, 83, 9, 0.04)',
                 padding: '14px 16px',
-                borderRadius: '8px',
+                borderRadius: '3px',
                 borderLeft: '3px solid #B45309',
                 marginBottom: '16px',
                 fontStyle: 'italic'
@@ -456,7 +456,7 @@ export default function Trang() {
                 textAlign: 'justify',
                 backgroundColor: 'var(--color-input-bg)',
                 padding: '14px 16px',
-                borderRadius: '8px'
+                borderRadius: '3px'
               }}
             >
               &ldquo;GIOAN GIÁM MỤC, TÔI TỚ CÁC TÔI TỚ CỦA THIÊN CHÚA, ĐỂ GHI NHỚ MUÔN ĐỜI SỰ VIỆC.<br />
@@ -468,7 +468,7 @@ export default function Trang() {
           <div style={{
             backgroundColor: 'rgba(153,27,27,0.03)',
             border: '1px solid rgba(153,27,27,0.12)',
-            borderRadius: '10px',
+            borderRadius: '3px',
             padding: '12px 16px',
             marginBottom: '18px',
             fontSize: '0.85rem',
@@ -608,7 +608,7 @@ export default function Trang() {
             style={{
               border: '1px solid var(--color-border-subtle)',
               backgroundColor: 'rgba(153, 27, 27, 0.03)',
-              borderRadius: '10px',
+              borderRadius: '3px',
               padding: '12px 14px',
               margin: '0 0 16px'
             }}
@@ -792,7 +792,7 @@ export default function Trang() {
                 style={{
                   backgroundColor: 'var(--color-card-bg)',
                   border: '1px solid var(--color-border-subtle)',
-                  borderRadius: '10px',
+                  borderRadius: '3px',
                   padding: '8px',
                   boxShadow: '0 1px 4px rgba(0,0,0,0.02)',
                   cursor: 'pointer'
@@ -845,7 +845,7 @@ export default function Trang() {
             style={{
               backgroundColor: 'var(--color-card-bg)',
               border: '1px solid var(--color-border-subtle)',
-              borderRadius: '12px',
+              borderRadius: '3px',
               padding: '16px 20px',
               boxShadow: '0 1px 4px rgba(0,0,0,0.02)'
             }}
@@ -926,7 +926,7 @@ export default function Trang() {
                 style={{
                   backgroundColor: 'var(--color-card-bg)',
                   border: '1px solid var(--color-border-subtle)',
-                  borderRadius: '12px',
+                  borderRadius: '3px',
                   padding: '16px',
                   boxShadow: '0 1px 4px rgba(0,0,0,0.02)',
                   display: 'flex',

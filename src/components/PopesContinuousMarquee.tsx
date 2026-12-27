@@ -160,7 +160,7 @@ export default function PopesContinuousMarquee() {
               maxHeight: '90vh',
               overflowY: 'auto',
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '18px',
+              borderRadius: '3px',
               border: '1.5px solid var(--color-border-subtle)',
               boxShadow: '0 25px 70px rgba(0,0,0,0.55)',
               padding: '26px',
@@ -227,7 +227,7 @@ export default function PopesContinuousMarquee() {
                   backgroundColor: 'rgba(153, 27, 27, 0.08)',
                   color: 'var(--color-red)',
                   padding: '3px 14px',
-                  borderRadius: '20px',
+                  borderRadius: '3px',
                   border: '1px solid rgba(153, 27, 27, 0.2)'
                 }}
               >
@@ -247,7 +247,7 @@ export default function PopesContinuousMarquee() {
             <div
               style={{
                 backgroundColor: 'var(--color-input-bg)',
-                borderRadius: '12px',
+                borderRadius: '3px',
                 padding: '12px 16px',
                 border: '1px solid var(--color-border-subtle)',
                 fontSize: '0.86rem',
@@ -279,7 +279,7 @@ export default function PopesContinuousMarquee() {
               <div
                 style={{
                   backgroundColor: 'rgba(153, 27, 27, 0.04)',
-                  borderRadius: '12px',
+                  borderRadius: '3px',
                   padding: '14px 16px',
                   border: '1px solid var(--color-border-subtle)',
                   borderLeft: '4px solid var(--color-red)',
@@ -301,7 +301,7 @@ export default function PopesContinuousMarquee() {
               style={{
                 width: '100%',
                 padding: '11px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 backgroundColor: 'var(--color-red)',
                 color: '#FFF',
                 border: 'none',

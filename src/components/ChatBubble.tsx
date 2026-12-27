@@ -33,25 +33,25 @@ export default function ChatBubble() {
           width: '56px',
           height: '56px',
           borderRadius: '50%',
-          background: '#D32F2F',
+          background: '#A11220',
           color: '#FFFFFF',
           border: 'none',
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 4px 16px rgba(211, 47, 47, 0.4)',
+          boxShadow: '0 4px 16px rgba(161, 18, 32, 0.4)',
           zIndex: 999,
           transition: 'all 0.3s ease',
           fontSize: '24px'
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.transform = 'scale(1.1)';
-          e.currentTarget.style.boxShadow = '0 6px 24px rgba(211, 47, 47, 0.5)';
+          e.currentTarget.style.boxShadow = '0 6px 24px rgba(161, 18, 32, 0.5)';
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.transform = 'scale(1)';
-          e.currentTarget.style.boxShadow = '0 4px 16px rgba(211, 47, 47, 0.4)';
+          e.currentTarget.style.boxShadow = '0 4px 16px rgba(161, 18, 32, 0.4)';
         }}
       >
         <MessageCircle size={28} />

@@ -127,7 +127,7 @@ export default function NoticeBoard({ onSelectNoticeFilter }: NoticeBoardProps) 
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
           {[1, 2, 3].map(i => (
-            <div key={i} style={{ borderRadius: '12px', overflow: 'hidden', backgroundColor: 'var(--color-card-bg)', border: '1px solid var(--color-border-subtle)' }}>
+            <div key={i} style={{ borderRadius: '3px', overflow: 'hidden', backgroundColor: 'var(--color-card-bg)', border: '1px solid var(--color-border-subtle)' }}>
               <div className="skeleton" style={{ width: '100%', height: '160px', borderRadius: 0 }} />
               <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <div className="skeleton" style={{ width: '80px', height: '18px' }} />
@@ -158,85 +158,13 @@ export default function NoticeBoard({ onSelectNoticeFilter }: NoticeBoardProps) 
       }}
     >
       {/* HDGM SECTION HEADER */}
-      <div
-        className="hdgm-section-head"
-        style={{
-          borderBottom: '2px solid var(--color-red)',
-          paddingBottom: '8px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '10px'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '28px',
-            height: '28px',
-            borderRadius: '6px',
-            backgroundColor: 'var(--color-red)',
-            color: '#FFFFFF'
-          }}>
-            <Megaphone size={16} />
-          </span>
-          <h2
-            className="hdgm-section-title"
-            style={{
-              margin: 0,
-              color: 'var(--color-red)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px'
-            }}
-          >
-            <span>{t.noticeTitle || 'Bài Viết Thông Báo'}</span>
-            <span style={{
-              display: 'inline-block',
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              backgroundColor: '#EF4444',
-              boxShadow: '0 0 0 3px rgba(239, 68, 68, 0.25)'
-            }} />
-          </h2>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <span style={{
-            fontSize: '0.78rem',
-            fontWeight: 800,
-            padding: '3px 10px',
-            borderRadius: '12px',
-            backgroundColor: 'rgba(220, 38, 38, 0.1)',
-            color: 'var(--color-red)'
-          }}>
-            {noticePosts.length} bài thông báo
-          </span>
-
+      <div className="hdgm-section-head" style={{ margin: 0 }}>
+        <h2 className="hdgm-section-title">{t.noticeTitle || 'Bài Viết Thông Báo'}</h2>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span className="dai-dem">{noticePosts.length} bài</span>
           {onSelectNoticeFilter && (
-            <button
-              onClick={onSelectNoticeFilter}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--color-red)',
-                fontSize: '0.84rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '4px 8px',
-                borderRadius: '6px',
-                transition: 'background-color 0.15s ease'
-              }}
-            >
-              <span>Xem tất cả</span>
-              <ChevronRight size={15} />
+            <button type="button" className="dai-nut" onClick={onSelectNoticeFilter}>
+              Xem tất cả <ChevronRight size={15} />
             </button>
           )}
         </div>
@@ -248,11 +176,11 @@ export default function NoticeBoard({ onSelectNoticeFilter }: NoticeBoardProps) 
         return (
           <article
             style={{
-              borderRadius: '14px',
+              borderRadius: '3px',
               overflow: 'hidden',
               backgroundColor: 'var(--color-card-bg)',
-              border: '1px solid rgba(220, 38, 38, 0.3)',
-              boxShadow: '0 4px 18px rgba(220, 38, 38, 0.08)',
+              border: '1px solid rgba(161, 18, 32, 0.3)',
+              boxShadow: '0 4px 18px rgba(161, 18, 32, 0.08)',
               transition: 'transform 0.2s ease, box-shadow 0.2s ease'
             }}
             className="news-lead-hover"
@@ -280,14 +208,14 @@ export default function NoticeBoard({ onSelectNoticeFilter }: NoticeBoardProps) 
                   gap: '6px'
                 }}>
                   <span style={{
-                    backgroundColor: 'rgba(220, 38, 38, 0.95)',
+                    backgroundColor: 'rgba(161, 18, 32, 0.95)',
                     backdropFilter: 'blur(4px)',
                     WebkitBackdropFilter: 'blur(4px)',
                     color: '#FFFFFF',
                     fontSize: '0.74rem',
                     fontWeight: 800,
                     padding: '4px 10px',
-                    borderRadius: '20px',
+                    borderRadius: '3px',
                     letterSpacing: '0.04em',
                     textTransform: 'uppercase',
                     display: 'inline-flex',
@@ -395,7 +323,7 @@ export default function NoticeBoard({ onSelectNoticeFilter }: NoticeBoardProps) 
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  borderRadius: '12px',
+                  borderRadius: '3px',
                   overflow: 'hidden',
                   backgroundColor: 'var(--color-card-bg)',
                   border: '1px solid var(--color-border-subtle)',
@@ -422,7 +350,7 @@ export default function NoticeBoard({ onSelectNoticeFilter }: NoticeBoardProps) 
                       left: '8px',
                       padding: '2px 8px',
                       borderRadius: '4px',
-                      backgroundColor: 'rgba(220, 38, 38, 0.9)',
+                      backgroundColor: 'rgba(161, 18, 32, 0.9)',
                       backdropFilter: 'blur(4px)',
                       color: '#FFFFFF',
                       fontSize: '0.68rem',

@@ -73,8 +73,8 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
                 fontSize: '0.72rem',
                 fontWeight: 800,
                 padding: '3px 10px',
-                borderRadius: '12px',
-                backgroundColor: book.testament === 'old' ? 'rgba(183, 28, 28, 0.1)' : 'rgba(30, 64, 175, 0.1)',
+                borderRadius: '3px',
+                backgroundColor: book.testament === 'old' ? 'rgba(161, 18, 32, 0.1)' : 'rgba(30, 64, 175, 0.1)',
                 color: book.testament === 'old' ? 'var(--color-red)' : '#1E40AF'
               }}
             >
@@ -85,7 +85,7 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
                 fontSize: '0.72rem',
                 fontWeight: 700,
                 padding: '3px 10px',
-                borderRadius: '12px',
+                borderRadius: '3px',
                 backgroundColor: 'var(--color-bg)',
                 color: 'var(--color-subtle)',
                 border: '1px solid var(--color-border-subtle)'
@@ -103,7 +103,7 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
                 alignItems: 'center',
                 gap: '5px',
                 padding: '6px 14px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 border: '1px solid rgba(217, 119, 6, 0.4)',
                 background: 'linear-gradient(135deg, #B45309 0%, #D97706 100%)',
                 color: '#FFFFFF',
@@ -125,7 +125,7 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
         {artwork && (
           <div
             style={{
-              borderRadius: '16px',
+              borderRadius: '3px',
               overflow: 'hidden',
               marginBottom: '28px',
               backgroundColor: 'var(--color-card-bg)',
@@ -193,12 +193,12 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span
                   style={{
-                    backgroundColor: '#B71C1C',
+                    backgroundColor: '#A11220',
                     color: '#FFF',
                     fontWeight: 900,
                     fontSize: '0.85rem',
                     padding: '3px 10px',
-                    borderRadius: '8px'
+                    borderRadius: '3px'
                   }}
                 >
                   {book.code}
@@ -216,7 +216,7 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
                   alignItems: 'center',
                   gap: '6px',
                   padding: '7px 14px',
-                  borderRadius: '10px',
+                  borderRadius: '3px',
                   border: '1px solid rgba(217, 119, 6, 0.4)',
                   background: 'linear-gradient(135deg, #B45309 0%, #D97706 100%)',
                   color: '#FFFFFF',
@@ -239,7 +239,7 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
           style={{
             backgroundColor: 'var(--color-card-bg)',
             border: '1px solid var(--color-border-subtle)',
-            borderRadius: '16px',
+            borderRadius: '3px',
             padding: '20px 22px',
             marginBottom: '28px',
             boxShadow: '0 2px 12px rgba(0,0,0,0.03)'
@@ -256,7 +256,7 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
           <div
             style={{
               padding: '12px 16px',
-              borderRadius: '12px',
+              borderRadius: '3px',
               backgroundColor: 'rgba(212, 175, 55, 0.08)',
               borderLeft: '4px solid #D4AF37',
               marginBottom: '16px'
@@ -272,7 +272,7 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
             {/* Author & Context */}
-            <div style={{ padding: '12px 14px', borderRadius: '12px', backgroundColor: 'var(--color-input-bg)', border: '1px solid var(--color-border-subtle)' }}>
+            <div style={{ padding: '12px 14px', borderRadius: '3px', backgroundColor: 'var(--color-input-bg)', border: '1px solid var(--color-border-subtle)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-red)', marginBottom: '5px' }}>
                 <BookOpen size={14} />
                 <span>Bối Cảnh Lịch Sử &amp; Tác Giả</span>
@@ -283,7 +283,7 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
             </div>
 
             {/* Core Message */}
-            <div style={{ padding: '12px 14px', borderRadius: '12px', backgroundColor: 'var(--color-input-bg)', border: '1px solid var(--color-border-subtle)' }}>
+            <div style={{ padding: '12px 14px', borderRadius: '3px', backgroundColor: 'var(--color-input-bg)', border: '1px solid var(--color-border-subtle)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.78rem', fontWeight: 800, color: '#059669', marginBottom: '5px' }}>
                 <Sparkles size={14} />
                 <span>Sứ Điệp Cốt Lõi &amp; Ơn Cứu Độ</span>
@@ -294,7 +294,7 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
             </div>
 
             {/* Structure */}
-            <div style={{ gridColumn: '1 / -1', padding: '12px 14px', borderRadius: '12px', backgroundColor: 'var(--color-input-bg)', border: '1px solid var(--color-border-subtle)' }}>
+            <div style={{ gridColumn: '1 / -1', padding: '12px 14px', borderRadius: '3px', backgroundColor: 'var(--color-input-bg)', border: '1px solid var(--color-border-subtle)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.78rem', fontWeight: 800, color: '#2563EB', marginBottom: '5px' }}>
                 <Layers size={14} />
                 <span>Bố Cục &amp; Nội Dung Chính</span>
@@ -337,7 +337,7 @@ export default function BookDetailClient({ book, artwork, intro }: Props) {
                 alignItems: 'center',
                 justifyContent: 'center',
                 padding: '12px 6px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 backgroundColor: 'var(--color-card-bg)',
                 border: '1px solid var(--color-border-subtle)',
                 color: 'var(--color-dark)',

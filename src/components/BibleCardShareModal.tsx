@@ -153,7 +153,7 @@ ${currentUrl}`;
           maxWidth: '460px',
           maxHeight: '92vh',
           backgroundColor: '#120E0A',
-          borderRadius: '20px',
+          borderRadius: '3px',
           border: '1.5px solid rgba(212, 175, 55, 0.45)',
           boxShadow: '0 25px 70px rgba(0, 0, 0, 0.85), 0 0 35px rgba(212, 175, 55, 0.15)',
           overflowY: 'auto',
@@ -214,7 +214,7 @@ ${currentUrl}`;
             style={{
               textDecoration: 'none',
               display: 'block',
-              borderRadius: '16px',
+              borderRadius: '3px',
               overflow: 'hidden',
               background: 'linear-gradient(165deg, #1F1810 0%, #140F0A 50%, #0D0A07 100%)',
               color: '#FFFFFF',
@@ -318,7 +318,7 @@ ${currentUrl}`;
               >
                 <span
                   style={{
-                    backgroundColor: '#B71C1C',
+                    backgroundColor: '#A11220',
                     color: '#FFF',
                     fontWeight: 900,
                     fontSize: '0.7rem',
@@ -338,7 +338,7 @@ ${currentUrl}`;
               <div
                 style={{
                   padding: '10px 12px',
-                  borderRadius: '10px',
+                  borderRadius: '3px',
                   backgroundColor: 'rgba(212, 175, 55, 0.1)',
                   border: '1px solid rgba(212, 175, 55, 0.3)',
                   borderLeft: '3.5px solid #D4AF37',
@@ -414,7 +414,7 @@ ${currentUrl}`;
               gap: '8px',
               width: '100%',
               padding: '12px 20px',
-              borderRadius: '12px',
+              borderRadius: '3px',
               border: '1.5px solid #F59E0B',
               background: 'linear-gradient(135deg, #B45309 0%, #D97706 50%, #B45309 100%)',
               color: '#FFFFFF',
@@ -450,7 +450,7 @@ ${currentUrl}`;
                 justifyContent: 'center',
                 gap: '6px',
                 padding: '10px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 border: '1px solid rgba(212, 175, 55, 0.4)',
                 backgroundColor: 'rgba(212, 175, 55, 0.12)',
                 color: downloadSuccess ? '#34D399' : '#FDE68A',
@@ -487,7 +487,7 @@ ${currentUrl}`;
                 justifyContent: 'center',
                 gap: '6px',
                 padding: '10px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 border: '1px solid rgba(255, 255, 255, 0.15)',
                 backgroundColor: 'rgba(255, 255, 255, 0.05)',
                 color: copied ? '#34D399' : '#FFFFFF',

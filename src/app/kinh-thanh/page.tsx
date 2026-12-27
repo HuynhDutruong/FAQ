@@ -78,7 +78,7 @@ export default function KinhThanhPage() {
         style={{
           position: 'relative',
           backgroundImage:
-            'linear-gradient(180deg, rgba(15, 8, 8, 0.82) 0%, rgba(45, 15, 15, 0.70) 50%, rgba(15, 8, 8, 0.92) 100%), url("/images/bible/creation_of_adam.jpg")',
+            'linear-gradient(180deg, rgba(63, 6, 13, 0.82) 0%, rgba(107, 10, 21, 0.70) 50%, rgba(63, 6, 13, 0.92) 100%), url("/images/bible/creation_of_adam.jpg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center 30%',
           color: '#FFFFFF',
@@ -175,7 +175,7 @@ export default function KinhThanhPage() {
               <div
                 style={{
                   padding: '4px 12px',
-                  borderRadius: '16px',
+                  borderRadius: '3px',
                   backgroundColor: 'rgba(0, 0, 0, 0.45)',
                   border: '1px solid rgba(253, 230, 138, 0.25)',
                   fontSize: '0.75rem',
@@ -192,7 +192,7 @@ export default function KinhThanhPage() {
               <div
                 style={{
                   padding: '4px 12px',
-                  borderRadius: '16px',
+                  borderRadius: '3px',
                   backgroundColor: 'rgba(0, 0, 0, 0.45)',
                   border: '1px solid rgba(253, 230, 138, 0.25)',
                   fontSize: '0.75rem',
@@ -209,7 +209,7 @@ export default function KinhThanhPage() {
               <div
                 style={{
                   padding: '4px 12px',
-                  borderRadius: '16px',
+                  borderRadius: '3px',
                   backgroundColor: 'rgba(0, 0, 0, 0.45)',
                   border: '1px solid rgba(253, 230, 138, 0.25)',
                   fontSize: '0.75rem',
@@ -227,7 +227,7 @@ export default function KinhThanhPage() {
                 href="/kinh-thanh/nhan-vat"
                 style={{
                   padding: '4px 12px',
-                  borderRadius: '16px',
+                  borderRadius: '3px',
                   backgroundColor: 'rgba(217, 119, 6, 0.2)',
                   border: '1px solid rgba(217, 119, 6, 0.4)',
                   fontSize: '0.75rem',
@@ -280,7 +280,7 @@ export default function KinhThanhPage() {
               style={{
                 width: '100%',
                 padding: '10px 38px 10px 42px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 border: '1px solid var(--color-input-border)',
                 backgroundColor: 'var(--color-input-bg)',
                 color: 'var(--color-input-text)',
@@ -331,7 +331,7 @@ export default function KinhThanhPage() {
                   onClick={() => setActiveTab(tab.id)}
                   style={{
                     padding: '6px 12px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     border: '1px solid',
                     borderColor: isActive ? 'var(--color-red)' : 'var(--color-border-subtle)',
                     backgroundColor: isActive ? 'var(--color-red)' : 'var(--color-bg)',
@@ -352,7 +352,7 @@ export default function KinhThanhPage() {
                       style={{
                         fontSize: '0.7rem',
                         padding: '1px 6px',
-                        borderRadius: '10px',
+                        borderRadius: '3px',
                         backgroundColor: isActive ? 'rgba(255, 255, 255, 0.25)' : 'var(--color-card-bg)',
                         color: isActive ? '#FFFFFF' : 'var(--color-subtle)'
                       }}
@@ -388,7 +388,7 @@ export default function KinhThanhPage() {
               padding: '60px 20px',
               textAlign: 'center',
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '16px',
+              borderRadius: '3px',
               border: '1px dashed var(--color-border-subtle)'
             }}
           >
@@ -407,7 +407,7 @@ export default function KinhThanhPage() {
               }}
               style={{
                 padding: '8px 16px',
-                borderRadius: '8px',
+                borderRadius: '3px',
                 border: 'none',
                 backgroundColor: 'var(--color-red)',
                 color: '#FFF',
@@ -439,7 +439,7 @@ export default function KinhThanhPage() {
                 className="book-card-container"
                 style={{
                   backgroundColor: 'var(--color-card-bg)',
-                  borderRadius: '16px',
+                  borderRadius: '3px',
                   border: '1px solid var(--color-border-subtle)',
                   overflow: 'hidden',
                   cursor: 'pointer',
@@ -496,7 +496,7 @@ export default function KinhThanhPage() {
                         fontWeight: 800,
                         padding: '2px 7px',
                         borderRadius: '6px',
-                        backgroundColor: book.testament === 'old' ? '#B71C1C' : '#1D4ED8',
+                        backgroundColor: book.testament === 'old' ? '#A11220' : '#1D4ED8',
                         color: '#FFFFFF',
                         boxShadow: '0 2px 4px rgba(0,0,0,0.25)'
                       }}
@@ -566,7 +566,7 @@ export default function KinhThanhPage() {
                           color: 'var(--color-red)',
                           padding: '1px 7px',
                           borderRadius: '6px',
-                          backgroundColor: 'rgba(211, 47, 47, 0.08)',
+                          backgroundColor: 'rgba(161, 18, 32, 0.08)',
                           whiteSpace: 'nowrap'
                         }}
                       >
@@ -669,7 +669,7 @@ export default function KinhThanhPage() {
               maxWidth: '640px',
               maxHeight: '92vh',
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '20px',
+              borderRadius: '3px',
               border: '1px solid var(--color-border-subtle)',
               boxShadow: '0 25px 60px rgba(0, 0, 0, 0.35)',
               display: 'flex',
@@ -691,7 +691,7 @@ export default function KinhThanhPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span
                   style={{
-                    backgroundColor: activeBookModal.testament === 'old' ? '#B71C1C' : '#1D4ED8',
+                    backgroundColor: activeBookModal.testament === 'old' ? '#A11220' : '#1D4ED8',
                     color: '#FFF',
                     fontWeight: 800,
                     fontSize: '0.72rem',
@@ -736,7 +736,7 @@ export default function KinhThanhPage() {
                     {/* Full Artwork Banner */}
                     <div
                       style={{
-                        borderRadius: '12px',
+                        borderRadius: '3px',
                         overflow: 'hidden',
                         marginBottom: '14px',
                         border: '1px solid var(--color-border-subtle)',
@@ -792,7 +792,7 @@ export default function KinhThanhPage() {
                       style={{
                         backgroundColor: 'var(--color-input-bg)',
                         border: '1px solid var(--color-border-subtle)',
-                        borderRadius: '12px',
+                        borderRadius: '3px',
                         padding: '12px 14px',
                         marginBottom: '14px'
                       }}
@@ -801,7 +801,7 @@ export default function KinhThanhPage() {
                       <div
                         style={{
                           padding: '8px 10px',
-                          borderRadius: '8px',
+                          borderRadius: '3px',
                           backgroundColor: 'rgba(212, 175, 55, 0.1)',
                           borderLeft: '3px solid #D4AF37',
                           marginBottom: '10px'
@@ -862,7 +862,7 @@ export default function KinhThanhPage() {
                     style={{
                       padding: '8px 0',
                       textAlign: 'center',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       backgroundColor: 'var(--color-input-bg)',
                       border: '1px solid var(--color-border-subtle)',
                       color: 'var(--color-dark)',
@@ -903,7 +903,7 @@ export default function KinhThanhPage() {
                   alignItems: 'center',
                   gap: '6px',
                   padding: '8px 14px',
-                  borderRadius: '10px',
+                  borderRadius: '3px',
                   border: '1px solid rgba(217, 119, 6, 0.4)',
                   background: 'linear-gradient(135deg, #B45309 0%, #D97706 100%)',
                   color: '#FFFFFF',
@@ -921,7 +921,7 @@ export default function KinhThanhPage() {
                 onClick={() => setActiveBookModal(null)}
                 style={{
                   padding: '8px 16px',
-                  borderRadius: '10px',
+                  borderRadius: '3px',
                   border: '1px solid var(--color-border-subtle)',
                   backgroundColor: 'var(--color-card-bg)',
                   color: 'var(--color-dark)',

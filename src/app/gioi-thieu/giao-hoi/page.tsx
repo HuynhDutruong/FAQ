@@ -57,12 +57,12 @@ export default function Trang() {
             padding: '8px',
             backgroundColor: 'var(--color-card-bg)',
             border: '1px solid var(--color-border-subtle)',
-            borderRadius: '12px',
+            borderRadius: '3px',
             boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
           }}
         >
           <div
-            style={{ position: 'relative', width: '100%', height: '185px', cursor: 'pointer', borderRadius: '8px', overflow: 'hidden' }}
+            style={{ position: 'relative', width: '100%', height: '185px', cursor: 'pointer', borderRadius: '3px', overflow: 'hidden' }}
             onClick={() => moAnh({
               src: '/images/vatican_st_peter.jpg',
               caption: 'Quảng trường và Vương Cung Thánh Đường Thánh Phêrô nhìn từ trên cao — trung tâm của Giáo hội Công giáo Hoàn Vũ, được xây dựng trên nền mộ Thánh Tông Đồ Phêrô. Kiệt tác Phục Hưng–Baroque hoàn thành năm 1626, thiết kế bởi Michelangelo, Bernini và nhiều bậc thầy kiến trúc.'
@@ -104,7 +104,7 @@ export default function Trang() {
               alt="Bức họa Lời cầu nguyện cuối cùng của các vị tử đạo"
               width={1040} height={632}
               sizes="(max-width: 720px) 92vw, 320px"
-              style={{ width: '100%', height: 'auto', borderRadius: '8px' }}
+              style={{ width: '100%', height: 'auto', borderRadius: '3px' }}
             />
           </button>
           <figcaption className="doc-caption">
@@ -147,7 +147,7 @@ export default function Trang() {
               alt="Bên trong Đền thờ Thánh Phêrô, Vatican"
               width={900} height={700}
               sizes="(max-width: 720px) 92vw, 320px"
-              style={{ width: '100%', height: 'auto', borderRadius: '8px' }}
+              style={{ width: '100%', height: 'auto', borderRadius: '3px' }}
             />
           </button>
           <figcaption className="doc-caption">
@@ -165,7 +165,7 @@ export default function Trang() {
 
         {/* CSS Sơ đồ phả các tôn giáo */}
         {/* CSS Sơ đồ phả các tôn giáo */}
-        <div style={{ margin: '2rem 0', backgroundColor: '#f9fafb', borderRadius: '12px', border: '1px solid #e5e7eb', overflowX: 'auto', WebkitOverflowScrolling: 'touch', maxWidth: '100%' }}>
+        <div style={{ margin: '2rem 0', backgroundColor: '#f9fafb', borderRadius: '3px', border: '1px solid #e5e7eb', overflowX: 'auto', WebkitOverflowScrolling: 'touch', maxWidth: '100%' }}>
           <div style={{ padding: '2rem 1rem', minWidth: '900px' }}>
             <h4 style={{ textAlign: 'center', marginBottom: '2rem', color: 'var(--color-navy)', fontSize: '1.25rem' }}>SƠ ĐỒ PHẢ HỆ VÀ CÁC CUỘC LY GIÁO</h4>
             <div className="genealogy-tree" style={{ width: '100%' }}>
@@ -191,7 +191,7 @@ export default function Trang() {
                 .genealogy-tree li div.node.heresy { background-color: #ffe4e6; border-color: #fda4af; color: #be123c; border-style: dashed; }
                 .genealogy-tree li div.node:hover { transform: scale(1.05); box-shadow: 0 4px 8px rgba(0,0,0,0.1); z-index: 10; position: relative; }
                 .genealogy-tree .sub-label { display: block; font-size: 0.65rem; color: #666; margin-top: 2px; font-weight: normal; }
-                .genealogy-tree div.node.catholic .sub-label { color: #b91c1c; }
+                .genealogy-tree div.node.catholic .sub-label { color: #A11220; }
               `}} />
             <ul>
               <li>
@@ -258,7 +258,7 @@ export default function Trang() {
               })}
               aria-label="Phóng to chân dung Martin Luther"
             >
-              <Image src="/images/ghvn_martin_luther.jpg" alt="Chân dung Martin Luther" width={479} height={700} sizes="(max-width: 720px) 46vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '8px', objectFit: 'contain' }} />
+              <Image src="/images/ghvn_martin_luther.jpg" alt="Chân dung Martin Luther" width={479} height={700} sizes="(max-width: 720px) 46vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '3px', objectFit: 'contain' }} />
             </button>
             <figcaption className="doc-caption">Martin Luther (1483–1546) — người khởi xướng cuộc Cải Cách Tin Lành năm 1517.</figcaption>
           </figure>
@@ -272,7 +272,7 @@ export default function Trang() {
               })}
               aria-label="Phóng to tranh Công đồng Trentô"
             >
-              <Image src="/images/ghvn_council_of_trent.jpg" alt="Công đồng Trentô" width={1600} height={1574} sizes="(max-width: 720px) 46vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '8px', objectFit: 'contain' }} />
+              <Image src="/images/ghvn_council_of_trent.jpg" alt="Công đồng Trentô" width={1600} height={1574} sizes="(max-width: 720px) 46vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '3px', objectFit: 'contain' }} />
             </button>
             <figcaption className="doc-caption">Công đồng Trentô (1545–1563) — cuộc Phản Cải Cách toàn diện của Giáo hội. Tranh: Pasquale Cati, 1588.</figcaption>
           </figure>
@@ -330,7 +330,7 @@ export default function Trang() {
             <span style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--color-dark)' }}>
               Biên niên sử 267 Giáo triều tông truyền — từ Thánh Phêrô đến Đức Lêô XIV
             </span>
-            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--color-red)', backgroundColor: 'rgba(153,27,27,0.08)', padding: '2px 10px', borderRadius: '16px', border: '1px solid rgba(153,27,27,0.15)' }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--color-red)', backgroundColor: 'rgba(153,27,27,0.08)', padding: '2px 10px', borderRadius: '3px', border: '1px solid rgba(153,27,27,0.15)' }}>
               267 Giáo Triều
             </span>
           </div>
@@ -344,13 +344,13 @@ export default function Trang() {
             padding: '8px',
             backgroundColor: 'var(--color-card-bg)',
             border: '1px solid var(--color-border-subtle)',
-            borderRadius: '12px',
+            borderRadius: '3px',
             boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
             marginTop: '8px'
           }}
         >
           <div
-            style={{ position: 'relative', width: '100%', height: '310px', cursor: 'pointer', borderRadius: '8px', overflow: 'hidden', backgroundColor: 'var(--color-input-bg)' }}
+            style={{ position: 'relative', width: '100%', height: '310px', cursor: 'pointer', borderRadius: '3px', overflow: 'hidden', backgroundColor: 'var(--color-input-bg)' }}
             onClick={() => moLyLich(POPE_LEO_XIV_BIO)}
           >
             <Image
@@ -408,7 +408,7 @@ export default function Trang() {
               alt="Tờ đầu quyển thủ Khâm Định Việt Sử Thông Giám Cương Mục, đề niên đại Tự Đức thứ 8 (1856)"
               width={800} height={635}
               sizes="(max-width: 720px) 92vw, 320px"
-              style={{ width: '100%', height: 'auto', borderRadius: '8px' }}
+              style={{ width: '100%', height: 'auto', borderRadius: '3px' }}
             />
           </button>
           <figcaption className="doc-caption">
@@ -495,7 +495,7 @@ export default function Trang() {
                 caption: 'Chân dung Cha Alexandre de Rhodes (1593 – 1660), người Việt quen gọi là Cha Đắc Lộ. Thừa sai Dòng Tên, vào Đàng Trong năm 1624 và mở cửa Đàng Ngoài năm 1627. Nguồn: Wikimedia Commons, phạm vi công cộng.'
               })}
             >
-              <Image src="/images/alexandre_de_rhodes.jpg" alt="Alexandre de Rhodes" width={800} height={994} sizes="(max-width: 720px) 46vw, 320px" className="tntt-photo" style={{ width: '100%', height: '100%', borderRadius: '8px' }} />
+              <Image src="/images/alexandre_de_rhodes.jpg" alt="Alexandre de Rhodes" width={800} height={994} sizes="(max-width: 720px) 46vw, 320px" className="tntt-photo" style={{ width: '100%', height: '100%', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Cha Đắc Lộ (Alexandre de Rhodes).</figcaption>
           </figure>
@@ -509,7 +509,7 @@ export default function Trang() {
                 caption: 'Trang bìa «Dictionarium Annamiticum Lusitanum et Latinum» — từ điển Việt–Bồ–La in tại Rôma năm 1651. Quyển sách khai sinh chữ quốc ngữ in. Chú ý dòng chữ: in bởi "Sacrae Congregationis de Propaganda Fide" (Bộ Truyền Bá Đức Tin, lập năm 1622). Nguồn: Wikimedia Commons.'
               })}
             >
-              <Image src="/images/tu_dien_viet_bo_la_1651.jpg" alt="Từ điển Việt-Bồ-La 1651" width={800} height={1087} sizes="(max-width: 720px) 46vw, 320px" className="tntt-photo" style={{ width: '100%', height: '100%', borderRadius: '8px' }} />
+              <Image src="/images/tu_dien_viet_bo_la_1651.jpg" alt="Từ điển Việt-Bồ-La 1651" width={800} height={1087} sizes="(max-width: 720px) 46vw, 320px" className="tntt-photo" style={{ width: '100%', height: '100%', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Từ điển Việt–Bồ–La (Rôma, 1651).</figcaption>
           </figure>
@@ -554,7 +554,7 @@ export default function Trang() {
                 caption: 'Đức cha Pierre Lambert de la Motte (1624–1679), vị Đại diện Tông tòa tiên khởi của Đàng Trong. Ngài là người sáng lập Dòng Mến Thánh Giá năm 1670. Nguồn: Wikimedia Commons.'
               })}
             >
-              <Image src="/images/lambert_de_la_motte.png" alt="Pierre Lambert de la Motte" width={800} height={1088} sizes="(max-width: 720px) 46vw, 320px" className="tntt-photo" style={{ width: '100%', height: '100%', borderRadius: '8px' }} />
+              <Image src="/images/lambert_de_la_motte.png" alt="Pierre Lambert de la Motte" width={800} height={1088} sizes="(max-width: 720px) 46vw, 320px" className="tntt-photo" style={{ width: '100%', height: '100%', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Đức cha Pierre Lambert de la Motte.</figcaption>
           </figure>
@@ -568,7 +568,7 @@ export default function Trang() {
                 caption: 'Đức cha François Pallu (1626–1684), vị Đại diện Tông tòa tiên khởi của Đàng Ngoài. Cùng với Lambert de la Motte, ngài là đồng sáng lập Hội Thừa sai Paris (MEP). Nguồn: Wikimedia Commons.'
               })}
             >
-              <Image src="/images/francois_pallu.jpg" alt="François Pallu" width={800} height={964} sizes="(max-width: 720px) 46vw, 320px" className="tntt-photo" style={{ width: '100%', height: '100%', borderRadius: '8px' }} />
+              <Image src="/images/francois_pallu.jpg" alt="François Pallu" width={800} height={964} sizes="(max-width: 720px) 46vw, 320px" className="tntt-photo" style={{ width: '100%', height: '100%', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Đức cha François Pallu.</figcaption>
           </figure>

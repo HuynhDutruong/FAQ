@@ -101,7 +101,7 @@ export default async function BaiVietPage({ params }: Props) {
           textAlign: 'center',
           backgroundColor: 'var(--color-surface)',
           border: '1px solid var(--color-border)',
-          borderRadius: '16px'
+          borderRadius: '3px'
         }}
       >
         <h2 style={{ fontSize: '1.4rem', color: 'var(--color-primary)', marginBottom: '12px' }}>

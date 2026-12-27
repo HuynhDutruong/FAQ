@@ -15,7 +15,7 @@ interface Props {
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '11px 14px',
-  borderRadius: '8px',
+  borderRadius: '3px',
   border: '1px solid var(--color-input-border)',
   backgroundColor: 'var(--color-input-bg)',
   fontSize: '0.92rem',
@@ -148,7 +148,7 @@ function FeedbackFormContent({
             backgroundColor: 'var(--color-red)',
             color: '#FFFFFF',
             border: 'none',
-            borderRadius: '8px',
+            borderRadius: '3px',
             fontWeight: 700,
             cursor: 'pointer',
             fontSize: '0.92rem'
@@ -170,8 +170,8 @@ function FeedbackFormContent({
             style={{
               width: '38px',
               height: '38px',
-              borderRadius: '8px',
-              backgroundColor: isEdit ? 'rgba(211, 47, 47, 0.1)' : 'rgba(217, 119, 6, 0.1)',
+              borderRadius: '3px',
+              backgroundColor: isEdit ? 'rgba(161, 18, 32, 0.1)' : 'rgba(217, 119, 6, 0.1)',
               color: isEdit ? 'var(--color-red)' : '#D97706',
               display: 'flex',
               alignItems: 'center',
@@ -215,9 +215,9 @@ function FeedbackFormContent({
         <div
           style={{
             padding: '12px 14px',
-            backgroundColor: 'rgba(220, 38, 38, 0.1)',
+            backgroundColor: 'rgba(161, 18, 32, 0.1)',
             color: 'var(--color-red)',
-            borderRadius: '8px',
+            borderRadius: '3px',
             fontSize: '0.88rem',
             fontWeight: 600,
             display: 'flex',
@@ -304,7 +304,7 @@ function FeedbackFormContent({
       <div
         style={{
           backgroundColor: 'var(--color-btn-subtle-bg)',
-          borderRadius: '10px',
+          borderRadius: '3px',
           padding: '14px',
           border: '1px solid var(--color-border-subtle)',
           display: 'flex',
@@ -409,7 +409,7 @@ function FeedbackFormContent({
           onClick={onClose}
           style={{
             padding: '10px 18px',
-            borderRadius: '8px',
+            borderRadius: '3px',
             backgroundColor: 'var(--color-btn-subtle-bg)',
             color: 'var(--color-dark)',
             border: '1px solid var(--color-border-subtle)',
@@ -426,7 +426,7 @@ function FeedbackFormContent({
           disabled={loading}
           style={{
             padding: '10px 24px',
-            borderRadius: '8px',
+            borderRadius: '3px',
             backgroundColor: 'var(--color-red)',
             color: '#FFFFFF',
             border: 'none',
@@ -436,7 +436,7 @@ function FeedbackFormContent({
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            boxShadow: '0 2px 8px rgba(211, 47, 47, 0.3)',
+            boxShadow: '0 2px 8px rgba(161, 18, 32, 0.3)',
             opacity: loading ? 0.7 : 1
           }}
         >
@@ -477,7 +477,7 @@ export default function MassTimeFeedbackModal({ isOpen, onClose, targetParish, d
           width: '100%',
           maxWidth: '620px',
           backgroundColor: 'var(--color-card-bg)',
-          borderRadius: '16px',
+          borderRadius: '3px',
           boxShadow: '0 20px 50px rgba(0, 0, 0, 0.25)',
           border: '1px solid var(--color-border-subtle)',
           padding: '24px',

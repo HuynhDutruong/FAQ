@@ -26,7 +26,7 @@ function celebrate() {
     spread: 80,
     ticks: 140,
     gravity: 0.9,
-    colors: ['#B71C1C', '#F4B400', '#0F766E', '#FFFFFF']
+    colors: ['#A11220', '#F4B400', '#0F766E', '#FFFFFF']
   };
   confetti({ ...base, particleCount: 70, origin: { x: 0.5, y: 0.72 } });
   setTimeout(() => confetti({ ...base, particleCount: 45, angle: 60, origin: { x: 0.15, y: 0.85 } }), 160);
@@ -161,7 +161,7 @@ export default function RatingWidget({ forceVisible = false }: RatingWidgetProps
       style={{
         backgroundColor: 'var(--color-card-bg)',
         border: '1px solid var(--color-border-subtle)',
-        borderRadius: '10px',
+        borderRadius: '3px',
         padding: '18px 20px',
         boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
       }}
@@ -314,7 +314,7 @@ export default function RatingWidget({ forceVisible = false }: RatingWidgetProps
               />
 
               {error && (
-                <div style={{ fontSize: '0.78rem', color: '#B91C1C', fontWeight: 600 }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--color-red)', fontWeight: 600 }}>
                   {error}
                 </div>
               )}

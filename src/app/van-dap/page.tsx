@@ -111,7 +111,7 @@ export default function VanDapPage() {
       {/* Top Hero Banner */}
       <div style={{
         position: 'relative',
-        backgroundImage: 'linear-gradient(180deg, rgba(15, 8, 8, 0.82) 0%, rgba(45, 15, 15, 0.70) 50%, rgba(15, 8, 8, 0.92) 100%), url("/images/vatican_basilica_interior.jpg")',
+        backgroundImage: 'linear-gradient(180deg, rgba(63, 6, 13, 0.82) 0%, rgba(107, 10, 21, 0.70) 50%, rgba(63, 6, 13, 0.92) 100%), url("/images/vatican_basilica_interior.jpg")',
         backgroundSize: 'cover',
         backgroundPosition: 'center 40%',
         color: '#FFFFFF',
@@ -188,14 +188,14 @@ export default function VanDapPage() {
                 alignItems: 'center',
                 gap: '8px',
                 padding: '10px 18px',
-                borderRadius: '8px',
-                background: 'linear-gradient(135deg, #d32f2f, #b71c1c)',
+                borderRadius: '3px',
+                background: 'linear-gradient(135deg, #A11220, #A11220)',
                 color: '#FFFFFF',
                 border: '1px solid rgba(253, 230, 138, 0.4)',
                 fontWeight: 700,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
-                boxShadow: '0 4px 14px rgba(211, 47, 47, 0.4)'
+                boxShadow: '0 4px 14px rgba(161, 18, 32, 0.4)'
               }}
             >
               <MessageCircleQuestion size={16} />
@@ -219,7 +219,7 @@ export default function VanDapPage() {
             style={{
               width: '100%',
               padding: '12px 14px 12px 42px',
-              borderRadius: '10px',
+              borderRadius: '3px',
               border: '1px solid var(--color-input-border)',
               backgroundColor: 'var(--color-input-bg)',
               fontSize: '0.95rem',
@@ -267,16 +267,16 @@ export default function VanDapPage() {
                 onClick={() => setSelectedCategory(cat.id)}
                 style={{
                   padding: '8px 14px',
-                  borderRadius: '20px',
+                  borderRadius: '3px',
                   border: 'none',
                   fontSize: '0.84rem',
                   fontWeight: 700,
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
-                  backgroundColor: selectedCategory === cat.id ? '#B71C1C' : 'var(--color-btn-subtle-bg)',
+                  backgroundColor: selectedCategory === cat.id ? '#A11220' : 'var(--color-btn-subtle-bg)',
                   color: selectedCategory === cat.id ? '#FFFFFF' : 'var(--color-dark)',
                   transition: 'all 0.15s ease',
-                  boxShadow: selectedCategory === cat.id ? '0 2px 6px rgba(183, 28, 28, 0.3)' : 'none'
+                  boxShadow: selectedCategory === cat.id ? '0 2px 6px rgba(161, 18, 32, 0.3)' : 'none'
                 }}
               >
                 <span>{cat.label}</span>
@@ -315,7 +315,7 @@ export default function VanDapPage() {
               textAlign: 'center',
               padding: '48px 20px',
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '12px',
+              borderRadius: '3px',
               border: '1px solid var(--color-border-subtle)'
             }}>
               <BookOpen size={44} style={{ margin: '0 auto 12px', color: 'var(--color-subtle)', opacity: 0.6 }} />
@@ -330,8 +330,8 @@ export default function VanDapPage() {
                 style={{
                   marginTop: '16px',
                   padding: '8px 18px',
-                  borderRadius: '8px',
-                  background: '#B71C1C',
+                  borderRadius: '3px',
+                  background: '#A11220',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 700,
@@ -351,11 +351,11 @@ export default function VanDapPage() {
                 <div
                   key={faq.id}
                   style={{
-                    borderRadius: '10px',
+                    borderRadius: '3px',
                     overflow: 'hidden',
-                    border: isExpanded ? '1px solid rgba(183, 28, 28, 0.4)' : '1px solid var(--color-border-subtle)',
+                    border: isExpanded ? '1px solid rgba(161, 18, 32, 0.4)' : '1px solid var(--color-border-subtle)',
                     backgroundColor: 'var(--color-card-bg)',
-                    boxShadow: isExpanded ? '0 4px 14px rgba(183, 28, 28, 0.08)' : '0 1px 3px rgba(0,0,0,0.03)',
+                    boxShadow: isExpanded ? '0 4px 14px rgba(161, 18, 32, 0.08)' : '0 1px 3px rgba(0,0,0,0.03)',
                     transition: 'all 0.2s ease'
                   }}
                 >
@@ -366,7 +366,7 @@ export default function VanDapPage() {
                     style={{
                       width: '100%',
                       padding: '16px 18px',
-                      background: isExpanded ? 'rgba(183, 28, 28, 0.02)' : 'none',
+                      background: isExpanded ? 'rgba(161, 18, 32, 0.02)' : 'none',
                       border: 'none',
                       textAlign: 'left',
                       cursor: 'pointer',
@@ -382,7 +382,7 @@ export default function VanDapPage() {
                         width: '28px',
                         height: '28px',
                         borderRadius: '6px',
-                        backgroundColor: isExpanded ? '#B71C1C' : 'var(--color-btn-subtle-bg)',
+                        backgroundColor: isExpanded ? '#A11220' : 'var(--color-btn-subtle-bg)',
                         color: isExpanded ? '#FFFFFF' : 'var(--color-dark)',
                         fontSize: '0.78rem',
                         fontWeight: 800,
@@ -394,7 +394,7 @@ export default function VanDapPage() {
                       </div>
 
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#B71C1C', textTransform: 'uppercase', marginBottom: '4px', letterSpacing: '0.04em' }}>
+                        <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-red)', textTransform: 'uppercase', marginBottom: '4px', letterSpacing: '0.04em' }}>
                           {faq.categoryLabel}
                         </div>
                         <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 800, color: 'var(--color-dark)', lineHeight: 1.45 }}>
@@ -405,7 +405,7 @@ export default function VanDapPage() {
 
                     <div style={{ flexShrink: 0, marginTop: '4px' }}>
                       {isExpanded ? (
-                        <ChevronUp size={20} color="#B71C1C" />
+                        <ChevronUp size={20} color="var(--color-red)" />
                       ) : (
                         <ChevronDown size={20} color="var(--color-subtle)" />
                       )}
@@ -425,7 +425,7 @@ export default function VanDapPage() {
                       <div style={{
                         marginTop: '14px',
                         padding: '12px 14px',
-                        borderRadius: '8px',
+                        borderRadius: '3px',
                         backgroundColor: 'rgba(217, 119, 6, 0.08)',
                         borderLeft: '4px solid #D97706',
                         fontSize: '0.93rem',
@@ -468,9 +468,9 @@ export default function VanDapPage() {
                           style={{
                             padding: '6px 14px',
                             borderRadius: '6px',
-                            border: '1px solid rgba(183, 28, 28, 0.2)',
-                            background: 'rgba(183, 28, 28, 0.05)',
-                            color: '#B71C1C',
+                            border: '1px solid rgba(161, 18, 32, 0.2)',
+                            background: 'rgba(161, 18, 32, 0.05)',
+                            color: 'var(--color-red)',
                             fontWeight: 700,
                             fontSize: '0.82rem',
                             cursor: 'pointer',

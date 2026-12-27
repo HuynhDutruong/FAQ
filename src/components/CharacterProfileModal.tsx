@@ -36,7 +36,7 @@ export default function CharacterProfileModal({ character, onClose }: CharacterP
           maxWidth: '680px',
           maxHeight: '90vh',
           backgroundColor: 'var(--color-card-bg)',
-          borderRadius: '24px',
+          borderRadius: '3px',
           border: '1px solid rgba(217, 119, 6, 0.2)', // subtle gold border
           boxShadow: '0 25px 60px rgba(0, 0, 0, 0.4)',
           display: 'flex',
@@ -117,7 +117,7 @@ export default function CharacterProfileModal({ character, onClose }: CharacterP
               style={{
                 display: 'inline-block',
                 padding: '4px 10px',
-                borderRadius: '8px',
+                borderRadius: '3px',
                 backgroundColor: 'rgba(217, 119, 6, 0.15)', // Amber transparent
                 border: '1px solid rgba(217, 119, 6, 0.4)',
                 color: '#FDE68A',
@@ -196,7 +196,7 @@ export default function CharacterProfileModal({ character, onClose }: CharacterP
           {/* References Section */}
           <div style={{ 
             backgroundColor: 'var(--color-input-bg)', 
-            borderRadius: '12px', 
+            borderRadius: '3px', 
             padding: '16px',
             border: '1px solid var(--color-border-subtle)'
           }}>
@@ -227,7 +227,7 @@ export default function CharacterProfileModal({ character, onClose }: CharacterP
                   fontSize: '0.85rem'
                 }}>
                   <div style={{
-                    backgroundColor: 'rgba(211, 47, 47, 0.1)',
+                    backgroundColor: 'rgba(161, 18, 32, 0.1)',
                     color: 'var(--color-red)',
                     padding: '2px 8px',
                     borderRadius: '6px',

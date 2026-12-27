@@ -145,8 +145,8 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
           cardBg: '#F8FAFC',
           border: 'rgba(0, 0, 0, 0.08)',
           headerBg: 'rgba(255, 255, 255, 0.96)',
-          accent: '#B71C1C',
-          verseNum: '#DC2626'
+          accent: '#A11220',
+          verseNum: '#A11220'
         };
     }
   }, [settings.theme]);
@@ -238,7 +238,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
             fontSize: '0.84rem',
             fontWeight: 700,
             padding: '6px 10px',
-            borderRadius: '8px',
+            borderRadius: '3px',
             backgroundColor: themeStyles.cardBg,
             border: `1px solid ${themeStyles.border}`,
             flexShrink: 0
@@ -283,7 +283,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
             title="Tùy chỉnh cỡ chữ & màu nền"
             style={{
               padding: '7px 10px',
-              borderRadius: '8px',
+              borderRadius: '3px',
               border: `1px solid ${themeStyles.border}`,
               backgroundColor: settingsOpen ? themeStyles.accent : themeStyles.cardBg,
               color: settingsOpen ? '#FFFFFF' : themeStyles.color,
@@ -306,7 +306,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
             title="Danh sách 73 Sách Kinh Thánh"
             style={{
               padding: '7px 10px',
-              borderRadius: '8px',
+              borderRadius: '3px',
               border: `1px solid ${themeStyles.border}`,
               backgroundColor: themeStyles.cardBg,
               color: themeStyles.color,
@@ -335,7 +335,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
             width: '290px',
             backgroundColor: themeStyles.cardBg,
             border: `1px solid ${themeStyles.border}`,
-            borderRadius: '14px',
+            borderRadius: '3px',
             padding: '16px',
             boxShadow: '0 12px 32px rgba(0, 0, 0, 0.2)',
             display: 'flex',
@@ -359,8 +359,8 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
                 onClick={() => updateSettings({ theme: 'light' })}
                 style={{
                   padding: '8px 4px',
-                  borderRadius: '8px',
-                  border: `2px solid ${settings.theme === 'light' ? '#B71C1C' : 'rgba(0,0,0,0.1)'}`,
+                  borderRadius: '3px',
+                  border: `2px solid ${settings.theme === 'light' ? '#A11220' : 'rgba(0,0,0,0.1)'}`,
                   backgroundColor: '#FFFFFF',
                   color: '#1E293B',
                   fontSize: '0.75rem',
@@ -381,7 +381,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
                 onClick={() => updateSettings({ theme: 'sepia' })}
                 style={{
                   padding: '8px 4px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   border: `2px solid ${settings.theme === 'sepia' ? '#9A3412' : 'rgba(0,0,0,0.1)'}`,
                   backgroundColor: '#FBF0D9',
                   color: '#382718',
@@ -403,7 +403,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
                 onClick={() => updateSettings({ theme: 'dark' })}
                 style={{
                   padding: '8px 4px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   border: `2px solid ${settings.theme === 'dark' ? '#EF4444' : 'rgba(255,255,255,0.2)'}`,
                   backgroundColor: '#0F172A',
                   color: '#FFFFFF',
@@ -428,7 +428,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
               <span>CỠ CHỮ</span>
               <span style={{ textTransform: 'uppercase' }}>{settings.fontSize}</span>
             </label>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: themeStyles.bg, padding: '4px', borderRadius: '8px', border: `1px solid ${themeStyles.border}` }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: themeStyles.bg, padding: '4px', borderRadius: '3px', border: `1px solid ${themeStyles.border}` }}>
               {(['sm', 'md', 'lg', 'xl', '2xl'] as const).map(size => (
                 <button
                   key={size}
@@ -497,7 +497,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
 
             {/* Search */}
             <div style={{ padding: '10px 18px', borderBottom: `1px solid ${themeStyles.border}` }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 10px', borderRadius: '8px', backgroundColor: themeStyles.bg, border: `1px solid ${themeStyles.border}` }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 10px', borderRadius: '3px', backgroundColor: themeStyles.bg, border: `1px solid ${themeStyles.border}` }}>
                 <Search size={14} style={{ color: themeStyles.subtle }} />
                 <input
                   type="text"
@@ -510,7 +510,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
             </div>
 
             {/* Current Book Chapter Jump List */}
-            <div style={{ padding: '12px 18px', borderBottom: `1px solid ${themeStyles.border}`, backgroundColor: 'rgba(183, 28, 28, 0.05)' }}>
+            <div style={{ padding: '12px 18px', borderBottom: `1px solid ${themeStyles.border}`, backgroundColor: 'rgba(161, 18, 32, 0.05)' }}>
               <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeStyles.accent, marginBottom: '8px' }}>
                 CÁC CHƯƠNG CỦA {currentBook.name.toUpperCase()} ({currentBook.totalChapters} CHƯƠNG):
               </div>
@@ -551,10 +551,10 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       padding: '9px 12px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       textDecoration: 'none',
                       color: isActive ? themeStyles.accent : themeStyles.color,
-                      backgroundColor: isActive ? 'rgba(183, 28, 28, 0.12)' : 'transparent',
+                      backgroundColor: isActive ? 'rgba(161, 18, 32, 0.12)' : 'transparent',
                       fontWeight: isActive ? 800 : 500,
                       marginBottom: '2px'
                     }}
@@ -591,7 +591,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
         {artwork && (
           <div
             style={{
-              borderRadius: '16px',
+              borderRadius: '3px',
               overflow: 'hidden',
               marginBottom: '28px',
               border: `1px solid ${themeStyles.border}`,
@@ -647,8 +647,8 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
                     fontSize: '0.68rem',
                     fontWeight: 800,
                     padding: '2px 8px',
-                    borderRadius: '10px',
-                    backgroundColor: 'rgba(183, 28, 28, 0.1)',
+                    borderRadius: '3px',
+                    backgroundColor: 'rgba(161, 18, 32, 0.1)',
                     color: 'var(--color-red)'
                   }}
                 >
@@ -701,7 +701,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
               padding: '3px 10px',
-              borderRadius: '20px',
+              borderRadius: '3px',
               backgroundColor: currentBook.testament === 'new' ? 'rgba(30, 58, 138, 0.12)' : 'rgba(153, 27, 27, 0.12)',
               color: currentBook.testament === 'new' ? '#1E3A8A' : '#991B1B'
             }}>
@@ -803,14 +803,14 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
                       display: 'inline-flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       backgroundColor: isActive ? themeStyles.accent : themeStyles.cardBg,
                       color: isActive ? '#FFFFFF' : themeStyles.color,
                       border: `1px solid ${isActive ? themeStyles.accent : themeStyles.border}`,
                       fontSize: '0.86rem',
                       fontWeight: isActive ? 900 : 700,
                       textDecoration: 'none',
-                      boxShadow: isActive ? '0 2px 8px rgba(183, 28, 28, 0.3)' : 'none'
+                      boxShadow: isActive ? '0 2px 8px rgba(161, 18, 32, 0.3)' : 'none'
                     }}
                   >
                     {ch}
@@ -890,7 +890,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
                 alignItems: 'center',
                 gap: '5px',
                 padding: '6px 12px',
-                borderRadius: '8px',
+                borderRadius: '3px',
                 border: `1px solid ${themeStyles.border}`,
                 backgroundColor: themeStyles.cardBg,
                 color: themeStyles.color,
@@ -918,7 +918,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
                   flexDirection: 'column',
                   gap: '4px',
                   padding: '14px 16px',
-                  borderRadius: '12px',
+                  borderRadius: '3px',
                   backgroundColor: themeStyles.cardBg,
                   border: `1px solid ${themeStyles.border}`,
                   textDecoration: 'none',
@@ -943,7 +943,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
                   alignItems: 'flex-end',
                   gap: '4px',
                   padding: '14px 16px',
-                  borderRadius: '12px',
+                  borderRadius: '3px',
                   backgroundColor: themeStyles.cardBg,
                   border: `1px solid ${themeStyles.border}`,
                   textDecoration: 'none',
@@ -970,7 +970,7 @@ export default function BibleReader({ initialData }: BibleReaderProps) {
               justifyContent: 'center',
               gap: '8px',
               padding: '12px 16px',
-              borderRadius: '12px',
+              borderRadius: '3px',
               backgroundColor: themeStyles.cardBg,
               border: `1px solid ${themeStyles.border}`,
               color: themeStyles.accent,

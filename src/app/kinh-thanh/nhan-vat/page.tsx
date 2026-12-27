@@ -30,7 +30,7 @@ export default function BibleCharactersPage() {
       <header
         style={{
           position: 'relative',
-          backgroundImage: 'linear-gradient(180deg, rgba(15, 8, 8, 0.85) 0%, rgba(45, 15, 15, 0.75) 50%, rgba(15, 8, 8, 0.95) 100%), url("/images/bible/creation_of_adam.jpg")',
+          backgroundImage: 'linear-gradient(180deg, rgba(63, 6, 13, 0.85) 0%, rgba(107, 10, 21, 0.75) 50%, rgba(63, 6, 13, 0.95) 100%), url("/images/bible/creation_of_adam.jpg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center 40%',
           color: '#FFFFFF',
@@ -157,7 +157,7 @@ export default function BibleCharactersPage() {
               style={{
                 width: '100%',
                 padding: '12px 38px 12px 42px',
-                borderRadius: '12px',
+                borderRadius: '3px',
                 border: '1px solid var(--color-input-border)',
                 backgroundColor: 'var(--color-input-bg)',
                 color: 'var(--color-input-text)',
@@ -205,7 +205,7 @@ export default function BibleCharactersPage() {
               padding: '60px 20px',
               textAlign: 'center',
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '16px',
+              borderRadius: '3px',
               border: '1px dashed var(--color-border-subtle)'
             }}
           >
@@ -231,7 +231,7 @@ export default function BibleCharactersPage() {
                 onClick={() => setActiveCharacter(character)}
                 style={{
                   backgroundColor: 'var(--color-card-bg)',
-                  borderRadius: '16px',
+                  borderRadius: '3px',
                   border: '1px solid var(--color-border-subtle)',
                   overflow: 'hidden',
                   cursor: 'pointer',

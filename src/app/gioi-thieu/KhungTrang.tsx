@@ -89,7 +89,7 @@ export default function KhungTrang({
                 href={g.href}
                 aria-current={dangXem ? 'page' : undefined}
                 style={{
-                  flex: '0 0 auto', padding: '7px 14px', borderRadius: '20px',
+                  flex: '0 0 auto', padding: '7px 14px', borderRadius: '3px',
                   fontSize: '0.83rem', fontWeight: dangXem ? 800 : 600, whiteSpace: 'nowrap',
                   textDecoration: 'none',
                   color: dangXem ? '#FFFFFF' : 'var(--color-dark)',
@@ -106,7 +106,7 @@ export default function KhungTrang({
             href="/gioi-thieu/tu-lieu"
             aria-current={duongDan === '/gioi-thieu/tu-lieu' ? 'page' : undefined}
             style={{
-              flex: '0 0 auto', padding: '7px 14px', borderRadius: '20px',
+              flex: '0 0 auto', padding: '7px 14px', borderRadius: '3px',
               fontSize: '0.83rem', fontWeight: duongDan === '/gioi-thieu/tu-lieu' ? 800 : 600, whiteSpace: 'nowrap',
               textDecoration: 'none',
               color: duongDan === '/gioi-thieu/tu-lieu' ? '#FFFFFF' : 'var(--color-subtle)',

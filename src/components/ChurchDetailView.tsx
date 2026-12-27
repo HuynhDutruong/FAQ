@@ -155,7 +155,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
               alignItems: 'center',
               gap: '6px',
               padding: '8px 14px',
-              borderRadius: '8px',
+              borderRadius: '3px',
               backgroundColor: 'var(--color-btn-subtle-bg)',
               color: 'var(--color-dark)',
               border: '1px solid var(--color-border-subtle)',
@@ -175,7 +175,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
               alignItems: 'center',
               gap: '6px',
               padding: '8px 14px',
-              borderRadius: '8px',
+              borderRadius: '3px',
               backgroundColor: 'var(--color-red)',
               color: '#FFFFFF',
               border: 'none',
@@ -198,7 +198,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
           className="liquid-glass"
           style={{
             backgroundColor: 'var(--color-card-bg)',
-            borderRadius: '16px',
+            borderRadius: '3px',
             border: '1px solid var(--color-border-subtle)',
             padding: '20px',
             display: 'flex',
@@ -213,7 +213,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
               position: 'relative',
               width: '100%',
               height: 'clamp(180px, 35vw, 280px)',
-              borderRadius: '12px',
+              borderRadius: '3px',
               overflow: 'hidden',
               backgroundColor: '#0F172A'
             }}
@@ -239,7 +239,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
 
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
             <div style={{ flex: 1, minWidth: '260px' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '6px', backgroundColor: 'rgba(211, 47, 47, 0.08)', color: 'var(--color-red)', fontSize: '0.78rem', fontWeight: 700, marginBottom: '8px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '6px', backgroundColor: 'rgba(161, 18, 32, 0.08)', color: 'var(--color-red)', fontSize: '0.78rem', fontWeight: 700, marginBottom: '8px' }}>
                 <ShieldCheck size={14} />
                 <span>Giáo phận {item.diocese ? dioceseLabel(item.diocese) : 'Việt Nam'}</span>
                 {item.deanery && <span>• Hạt {item.deanery}</span>}
@@ -267,7 +267,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
                 alignItems: 'center',
                 gap: '8px',
                 padding: '10px 18px',
-                borderRadius: '10px',
+                borderRadius: '3px',
                 backgroundColor: '#1E40AF',
                 color: '#FFFFFF',
                 fontWeight: 700,
@@ -291,7 +291,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
             className="liquid-glass"
             style={{
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '14px',
+              borderRadius: '3px',
               border: '1px solid var(--color-border-subtle)',
               borderTop: '4px solid var(--color-red)',
               padding: '20px',
@@ -305,7 +305,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
                 <Calendar size={18} />
                 <span>CHÚA NHẬT (LỄ CHÍNH)</span>
               </div>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', backgroundColor: 'rgba(211, 47, 47, 0.1)', color: 'var(--color-red)' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', backgroundColor: 'rgba(161, 18, 32, 0.1)', color: 'var(--color-red)' }}>
                 Trọng Thể
               </span>
             </div>
@@ -317,8 +317,8 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
                     key={idx}
                     style={{
                       padding: '8px 16px',
-                      borderRadius: '8px',
-                      backgroundColor: 'rgba(211, 47, 47, 0.08)',
+                      borderRadius: '3px',
+                      backgroundColor: 'rgba(161, 18, 32, 0.08)',
                       color: 'var(--color-red)',
                       fontSize: '1.15rem',
                       fontWeight: 800,
@@ -344,7 +344,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
             className="liquid-glass"
             style={{
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '14px',
+              borderRadius: '3px',
               border: '1px solid var(--color-border-subtle)',
               borderTop: '4px solid #D97706',
               padding: '20px',
@@ -370,7 +370,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
                     key={idx}
                     style={{
                       padding: '8px 16px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       backgroundColor: 'rgba(217, 119, 6, 0.1)',
                       color: '#B45309',
                       fontSize: '1.15rem',
@@ -397,7 +397,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
             className="liquid-glass"
             style={{
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '14px',
+              borderRadius: '3px',
               border: '1px solid var(--color-border-subtle)',
               borderTop: '4px solid #2563EB',
               padding: '20px',
@@ -423,7 +423,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
                     key={idx}
                     style={{
                       padding: '8px 16px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       backgroundColor: 'rgba(37, 99, 235, 0.08)',
                       color: '#1D4ED8',
                       fontSize: '1.15rem',
@@ -451,7 +451,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
           className="liquid-glass"
           style={{
             backgroundColor: 'var(--color-card-bg)',
-            borderRadius: '16px',
+            borderRadius: '3px',
             border: '1px solid var(--color-border-subtle)',
             padding: '24px',
             display: 'flex',
@@ -489,14 +489,14 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '12px 14px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     backgroundColor: isSunday
-                      ? 'rgba(211, 47, 47, 0.04)'
+                      ? 'rgba(161, 18, 32, 0.04)'
                       : isSaturday
                       ? 'rgba(217, 119, 6, 0.04)'
                       : 'var(--color-btn-subtle-bg)',
                     border: isSunday
-                      ? '1px solid rgba(211, 47, 47, 0.12)'
+                      ? '1px solid rgba(161, 18, 32, 0.12)'
                       : isSaturday
                       ? '1px solid rgba(217, 119, 6, 0.12)'
                       : '1px solid transparent'
@@ -571,7 +571,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
               justifyContent: 'center',
               gap: '8px',
               padding: '12px 18px',
-              borderRadius: '10px',
+              borderRadius: '3px',
               backgroundColor: 'var(--color-card-bg)',
               color: 'var(--color-dark)',
               border: '1px solid var(--color-border-subtle)',
@@ -593,7 +593,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
               justifyContent: 'center',
               gap: '8px',
               padding: '12px 18px',
-              borderRadius: '10px',
+              borderRadius: '3px',
               backgroundColor: 'var(--color-card-bg)',
               color: 'var(--color-dark)',
               border: '1px solid var(--color-border-subtle)',
@@ -615,7 +615,7 @@ Tra cứu giờ lễ tại: ${shareUrl}`;
               justifyContent: 'center',
               gap: '8px',
               padding: '12px 18px',
-              borderRadius: '10px',
+              borderRadius: '3px',
               backgroundColor: 'var(--color-card-bg)',
               color: 'var(--color-dark)',
               border: '1px solid var(--color-border-subtle)',

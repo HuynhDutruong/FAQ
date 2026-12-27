@@ -212,7 +212,7 @@ export default function SidebarWidgets({ verseText }: { verseText?: string }) {
   const rankBadgeStyle = (rank: string) => {
     const r = (rank || '').toLowerCase();
     if (r.includes('trọng')) {
-      return { bg: 'rgba(220, 38, 38, 0.1)', text: '#DC2626', border: '1px solid rgba(220, 38, 38, 0.25)' };
+      return { bg: 'rgba(161, 18, 32, 0.1)', text: '#A11220', border: '1px solid rgba(161, 18, 32, 0.25)' };
     }
     if (r.includes('kính')) {
       return { bg: 'rgba(217, 119, 6, 0.1)', text: '#D97706', border: '1px solid rgba(217, 119, 6, 0.25)' };
@@ -232,9 +232,10 @@ export default function SidebarWidgets({ verseText }: { verseText?: string }) {
 
   const getSectionLabel = (orig: string) => {
     const norm = (orig || '').toUpperCase().trim();
+    // Xét bài đọc II trước, vì chuỗi 'BÀI ĐỌC II' cũng chứa 'BÀI ĐỌC I'
+    if (norm.includes('BÀI ĐỌC II') || norm.includes('BÀI ĐỌC 2') || norm.includes('2ND READING') || norm.includes('SECOND READING')) return t.reading2 || 'BÀI ĐỌC II';
     if (norm.includes('BÀI ĐỌC I') || norm.includes('BÀI ĐỌC 1') || norm.includes('1ST READING') || norm.includes('FIRST READING')) return t.reading1 || 'BÀI ĐỌC I';
     if (norm.includes('ĐÁP CA') || norm.includes('PSALM') || norm.includes('RESPONSORIAL')) return t.psalm || 'ĐÁP CA';
-    if (norm.includes('BÀI ĐỌC II') || norm.includes('BÀI ĐỌC 2') || norm.includes('2ND READING') || norm.includes('SECOND READING')) return t.reading2 || 'BÀI ĐỌC II';
     if (norm.includes('TIN MỪNG') || norm.includes('GOSPEL')) return t.gospel || 'TIN MỪNG';
     return orig;
   };
@@ -252,7 +253,7 @@ export default function SidebarWidgets({ verseText }: { verseText?: string }) {
   };
 
   return (
-    <aside style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <aside className="cot-ben" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
       
       {/* ========================================================= */}
       {/* 1. LỜI CHÚA HÔM NAY (ĐỒNG BỘ THEO NGÀY ĐƯỢC CHỌN QUA API) */}
@@ -260,7 +261,7 @@ export default function SidebarWidgets({ verseText }: { verseText?: string }) {
       <section style={{
         backgroundColor: 'var(--color-card-bg)',
         border: '1px solid var(--color-border-subtle)',
-        borderRadius: '10px',
+        borderRadius: '3px',
         padding: '18px 20px',
         boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
         position: 'relative'
@@ -372,7 +373,7 @@ export default function SidebarWidgets({ verseText }: { verseText?: string }) {
       <section style={{
         backgroundColor: 'var(--color-card-bg)',
         border: '1px solid var(--color-border-subtle)',
-        borderRadius: '10px',
+        borderRadius: '3px',
         padding: '18px 20px',
         boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
       }}>
@@ -486,9 +487,9 @@ export default function SidebarWidgets({ verseText }: { verseText?: string }) {
                   alignItems: 'center',
                   justifyContent: 'center',
                   background: selected
-                    ? 'linear-gradient(135deg, #d32f2f, #b71c1c)'
+                    ? 'linear-gradient(135deg, #A11220, #A11220)'
                     : today && !selected
-                    ? 'rgba(211, 47, 47, 0.08)'
+                    ? 'rgba(161, 18, 32, 0.08)'
                     : 'transparent',
                   color: selected
                     ? '#FFFFFF'
@@ -501,7 +502,7 @@ export default function SidebarWidgets({ verseText }: { verseText?: string }) {
                   fontWeight: selected ? 800 : item.isCurrentMonth ? 600 : 400,
                   borderRadius: '6px',
                   border: today && !selected ? '1px dashed var(--color-red)' : 'none',
-                  boxShadow: selected ? '0 2px 8px rgba(211, 47, 47, 0.35)' : 'none',
+                  boxShadow: selected ? '0 2px 8px rgba(161, 18, 32, 0.35)' : 'none',
                   cursor: 'pointer',
                   transition: 'all 0.12s ease',
                   opacity: isMuted ? 0.45 : 1
@@ -541,7 +542,7 @@ export default function SidebarWidgets({ verseText }: { verseText?: string }) {
                 fontSize: '0.72rem',
                 fontWeight: 800,
                 padding: '2px 8px',
-                borderRadius: '12px',
+                borderRadius: '3px',
                 backgroundColor: badge.bg,
                 color: badge.text,
                 border: badge.border
@@ -625,7 +626,7 @@ export default function SidebarWidgets({ verseText }: { verseText?: string }) {
       <section style={{
         backgroundColor: 'var(--color-card-bg)',
         border: '1px solid var(--color-border-subtle)',
-        borderRadius: '10px',
+        borderRadius: '3px',
         padding: '18px 20px',
         boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
       }}>
@@ -707,7 +708,7 @@ export default function SidebarWidgets({ verseText }: { verseText?: string }) {
         }}>
           <div style={{
             backgroundColor: 'var(--color-card-bg)',
-            borderRadius: '14px',
+            borderRadius: '3px',
             width: '100%',
             maxWidth: '640px',
             maxHeight: '90vh',
@@ -753,7 +754,7 @@ export default function SidebarWidgets({ verseText }: { verseText?: string }) {
             <div style={{
               backgroundColor: 'var(--color-btn-subtle-bg)',
               padding: '12px 14px',
-              borderRadius: '8px',
+              borderRadius: '3px',
               marginBottom: '16px',
               fontSize: '0.86rem'
             }}>

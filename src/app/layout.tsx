@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro } from "next/font/google";
+import { Be_Vietnam_Pro, EB_Garamond } from "next/font/google";
 import "./globals.css";
+import "./tu-dao.css";
 import { LanguageProvider } from '@/lib/i18n/LanguageContext';
 import Footer from '@/components/Footer';
 import ChatBubble from '@/components/ChatBubble';
@@ -19,10 +20,17 @@ const beVietnamPro = Be_Vietnam_Pro({
   display: 'swap'
 });
 
+// Chữ tiêu đề: dáng chữ sách lễ, có đủ dấu tiếng Việt
+const ebGaramond = EB_Garamond({
+  variable: "--font-eb-garamond",
+  subsets: ['vietnamese', 'latin'],
+  display: 'swap'
+});
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#D32F2F'
+  themeColor: '#a11220'
 };
 
 export const metadata: Metadata = {
@@ -131,7 +139,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="vi" className={beVietnamPro.variable} suppressHydrationWarning>
+    <html lang="vi" className={`${beVietnamPro.variable} ${ebGaramond.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"

@@ -52,7 +52,7 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
           position: 'relative',
           zIndex: 2,
           backgroundColor: 'var(--color-card-bg)',
-          borderRadius: '16px',
+          borderRadius: '3px',
           border: '1px solid var(--color-border-subtle)',
           boxShadow: '0 20px 50px rgba(0,0,0,0.3)',
           padding: '24px',

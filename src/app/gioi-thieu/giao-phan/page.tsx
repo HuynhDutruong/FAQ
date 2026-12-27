@@ -65,12 +65,12 @@ export default function Trang() {
             padding: '8px',
             backgroundColor: 'var(--color-card-bg)',
             border: '1px solid var(--color-border-subtle)',
-            borderRadius: '12px',
+            borderRadius: '3px',
             boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
           }}
         >
           <div
-            style={{ position: 'relative', width: '100%', height: '185px', cursor: 'pointer', borderRadius: '8px', overflow: 'hidden' }}
+            style={{ position: 'relative', width: '100%', height: '185px', cursor: 'pointer', borderRadius: '3px', overflow: 'hidden' }}
             onClick={() => moAnh({
               src: '/images/lichsu_ba_giong_lang_1882_hires.jpg',
               caption: 'Bản khắc gỗ "COCHINCHINE. — Village de Ba-Giong" (Làng Ba Giồng), trang tiêu đề (p.9) cuốn "Un épisode de la Persécution en Cochinchine" của Cha Théodule Hamon, Lyon, 1882. Thấy rõ nhà thờ họ đạo với hai cây thánh giá, nhà dân ven rạch và ghe thuyền trên sông — khung cảnh nguyên vẹn của cộng đoàn đức tin tiên khởi. Khắc bởi Marichal. Nguồn: Gallica (BnF), ark:/12148/bpt6k58346217.'
@@ -116,7 +116,7 @@ export default function Trang() {
               alt="Bản đồ Đàng Trong của Cha Đắc Lộ, khoảng năm 1650"
               width={3024} height={2179}
               sizes="(max-width: 720px) 92vw, 320px"
-              style={{ width: '100%', height: 'auto', borderRadius: '8px' }}
+              style={{ width: '100%', height: 'auto', borderRadius: '3px' }}
             />
           </button>
           <figcaption className="doc-caption">
@@ -139,7 +139,7 @@ export default function Trang() {
                 caption: 'Quyển thủ của Khâm Định Việt Sử Thông Giám Cương Mục, bộ quốc sử do Quốc sử quán triều Nguyễn biên soạn.'
               })}
             >
-              <Image src="/images/ghvn_cuong_muc_quyen_thu.jpg" alt="Quyển thủ Cương Mục" width={800} height={635} sizes="(max-width: 720px) 46vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '8px' }} />
+              <Image src="/images/ghvn_cuong_muc_quyen_thu.jpg" alt="Quyển thủ Cương Mục" width={800} height={635} sizes="(max-width: 720px) 46vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Khâm Định Việt Sử Thông Giám Cương Mục.</figcaption>
           </figure>
@@ -152,7 +152,7 @@ export default function Trang() {
                 caption: 'Trang sách trong Cương Mục ghi chép về sự kiện năm Nguyên Hòa thứ 1 (1533) — văn bản chữ Hán đầu tiên nhắc đến đạo Công giáo ("tà giáo") và tên "I-nê-khu".'
               })}
             >
-              <Image src="/images/ghvn_cuong_muc_trang_sach.jpg" alt="Trang sách Cương Mục năm 1533" width={777} height={506} sizes="(max-width: 720px) 46vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '8px' }} />
+              <Image src="/images/ghvn_cuong_muc_trang_sach.jpg" alt="Trang sách Cương Mục năm 1533" width={777} height={506} sizes="(max-width: 720px) 46vw, 320px" style={{ width: '100%', height: 'auto', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Trang mộc bản ghi chép sự kiện năm 1533.</figcaption>
           </figure>
@@ -172,7 +172,7 @@ export default function Trang() {
               type="button" className="tntt-thumb-btn"
               onClick={() => moAnh({ src: '/images/ghvn_alexandre_de_rhodes.jpg', caption: 'Chân dung Cha Alexandre de Rhodes (Đắc Lộ, 1591–1660) — người có công lớn trong việc khai sinh Chữ Quốc Ngữ.' })}
             >
-              <Image src="/images/ghvn_alexandre_de_rhodes.jpg" alt="Alexandre de Rhodes" width={1126} height={1400} sizes="(max-width: 720px) 30vw, 200px" style={{ width: '100%', height: 'auto', borderRadius: '8px' }} />
+              <Image src="/images/ghvn_alexandre_de_rhodes.jpg" alt="Alexandre de Rhodes" width={1126} height={1400} sizes="(max-width: 720px) 30vw, 200px" style={{ width: '100%', height: 'auto', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Cha Alexandre de Rhodes.</figcaption>
           </figure>
@@ -182,7 +182,7 @@ export default function Trang() {
               type="button" className="tntt-thumb-btn"
               onClick={() => moAnh({ src: '/images/ghvn_dictionarium_1651.jpg', caption: 'Bìa cuốn Từ điển Việt-Bồ-La xuất bản tại Rôma năm 1651. Tài liệu vô giá ấn định hình hài đầu tiên của chữ Quốc Ngữ.' })}
             >
-              <Image src="/images/ghvn_dictionarium_1651.jpg" alt="Dictionarium Annamiticum" width={560} height={810} sizes="(max-width: 720px) 30vw, 200px" style={{ width: '100%', height: 'auto', borderRadius: '8px' }} />
+              <Image src="/images/ghvn_dictionarium_1651.jpg" alt="Dictionarium Annamiticum" width={560} height={810} sizes="(max-width: 720px) 30vw, 200px" style={{ width: '100%', height: 'auto', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Từ điển Việt-Bồ-La (1651).</figcaption>
           </figure>
@@ -192,7 +192,7 @@ export default function Trang() {
               type="button" className="tntt-thumb-btn"
               onClick={() => moAnh({ src: '/images/ghvn_divers_voyages_1653.jpg', caption: 'Bìa cuốn Hành trình và Truyền giáo (Divers Voyages et Missions) xuất bản năm 1653 tại Paris.' })}
             >
-              <Image src="/images/ghvn_divers_voyages_1653.jpg" alt="Divers Voyages 1653" width={781} height={1024} sizes="(max-width: 720px) 30vw, 200px" style={{ width: '100%', height: 'auto', borderRadius: '8px' }} />
+              <Image src="/images/ghvn_divers_voyages_1653.jpg" alt="Divers Voyages 1653" width={781} height={1024} sizes="(max-width: 720px) 30vw, 200px" style={{ width: '100%', height: 'auto', borderRadius: '3px' }} />
             </button>
             <figcaption className="doc-caption">Hành trình và Truyền giáo (1653).</figcaption>
           </figure>
@@ -220,7 +220,7 @@ export default function Trang() {
               alt="Martyre des chrétiens de Ba-Giong, p.19, Hamon 1882"
               width={900} height={700}
               sizes="(max-width: 720px) 92vw, 320px"
-              style={{ width: '100%', height: 'auto', borderRadius: '8px' }}
+              style={{ width: '100%', height: 'auto', borderRadius: '3px' }}
             />
           </button>
           <figcaption className="doc-caption">
@@ -315,7 +315,7 @@ export default function Trang() {
               aria-label={`Xem lý lịch ${b.name}`}
               style={{
                 display: 'flex', gap: '12px', alignItems: 'flex-start',
-                padding: '12px', borderRadius: '10px',
+                padding: '12px', borderRadius: '3px',
                 border: '1px solid var(--color-border-subtle)',
                 backgroundColor: 'var(--color-card-bg)',
                 textAlign: 'left', cursor: 'pointer', width: '100%',
@@ -359,7 +359,7 @@ export default function Trang() {
               alt="Sắc chỉ Quod Venerabiles Fratres, AAS 53 (1961), tr.474"
               width={1000} height={608}
               sizes="(max-width: 720px) 92vw, 320px"
-              style={{ width: '100%', height: 'auto', borderRadius: '8px' }}
+              style={{ width: '100%', height: 'auto', borderRadius: '3px' }}
             />
           </button>
           <figcaption className="doc-caption">
@@ -382,7 +382,7 @@ export default function Trang() {
               onClick={() => moLyLich(b)}
               style={{
                 display: 'flex', gap: '16px', padding: '14px',
-                borderRadius: '12px',
+                borderRadius: '3px',
                 backgroundColor: 'var(--color-card-bg)',
                 border: '1px solid var(--color-border-subtle)',
                 boxShadow: '0 1px 4px rgba(0,0,0,0.02)',
@@ -398,7 +398,7 @@ export default function Trang() {
                   <span style={{
                     fontSize: '0.72rem', fontWeight: 800,
                     backgroundColor: 'rgba(153, 27, 27, 0.08)', color: 'var(--color-red)',
-                    padding: '2px 10px', borderRadius: '20px',
+                    padding: '2px 10px', borderRadius: '3px',
                     border: '1px solid rgba(153, 27, 27, 0.15)'
                   }}>{b.period}</span>
                 </div>
@@ -523,7 +523,7 @@ export default function Trang() {
                 style={{
                   backgroundColor: 'var(--color-card-bg)',
                   border: '1px solid var(--color-border-subtle)',
-                  borderRadius: '12px',
+                  borderRadius: '3px',
                   padding: '16px',
                   boxShadow: '0 1px 4px rgba(0,0,0,0.02)',
                   display: 'flex',

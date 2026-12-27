@@ -294,7 +294,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
         style={{
           position: 'relative',
           backgroundImage:
-            'linear-gradient(180deg, rgba(15, 8, 8, 0.82) 0%, rgba(45, 15, 15, 0.70) 50%, rgba(15, 8, 8, 0.92) 100%), url("/images/thanh_le_dong_te_my_tho.jpg")',
+            'linear-gradient(180deg, rgba(63, 6, 13, 0.82) 0%, rgba(107, 10, 21, 0.70) 50%, rgba(63, 6, 13, 0.92) 100%), url("/images/thanh_le_dong_te_my_tho.jpg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center 40%',
           color: '#FFFFFF',
@@ -359,7 +359,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
                   alignItems: 'center',
                   gap: '4px',
                   padding: '6px 10px',
-                  borderRadius: '10px',
+                  borderRadius: '3px',
                   backgroundColor: 'rgba(0, 0, 0, 0.5)',
                   color: '#FDE68A',
                   border: '1px solid rgba(253, 230, 138, 0.3)',
@@ -383,8 +383,8 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
                   alignItems: 'center',
                   gap: '4px',
                   padding: '6px 10px',
-                  borderRadius: '10px',
-                  backgroundColor: '#B71C1C',
+                  borderRadius: '3px',
+                  backgroundColor: '#A11220',
                   color: '#FFFFFF',
                   border: 'none',
                   fontSize: '0.74rem',
@@ -455,7 +455,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
         <div
           style={{
             padding: '7px 10px',
-            borderRadius: '10px',
+            borderRadius: '3px',
             backgroundColor: userLocation ? 'rgba(16, 185, 129, 0.08)' : 'rgba(234, 179, 8, 0.08)',
             border: `1px solid ${userLocation ? 'rgba(16, 185, 129, 0.25)' : 'rgba(234, 179, 8, 0.25)'}`,
             display: 'flex',
@@ -536,7 +536,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
             style={{
               width: '100%',
               padding: '8px 30px 8px 32px',
-              borderRadius: '8px',
+              borderRadius: '3px',
               border: '1px solid var(--color-input-border)',
               backgroundColor: 'var(--color-card-bg)',
               fontSize: '0.84rem',
@@ -584,7 +584,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
                 onClick={() => setRadiusFilter('nearest')}
                 style={{
                   padding: '4px 9px',
-                  borderRadius: '14px',
+                  borderRadius: '3px',
                   fontSize: '0.74rem',
                   fontWeight: 700,
                   whiteSpace: 'nowrap',
@@ -606,7 +606,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
                 onClick={() => setRadiusFilter('5km')}
                 style={{
                   padding: '4px 9px',
-                  borderRadius: '14px',
+                  borderRadius: '3px',
                   fontSize: '0.74rem',
                   fontWeight: 700,
                   whiteSpace: 'nowrap',
@@ -628,7 +628,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
                 onClick={() => setRadiusFilter('15km')}
                 style={{
                   padding: '4px 9px',
-                  borderRadius: '14px',
+                  borderRadius: '3px',
                   fontSize: '0.74rem',
                   fontWeight: 700,
                   whiteSpace: 'nowrap',
@@ -650,7 +650,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
                 onClick={() => setRadiusFilter('30km')}
                 style={{
                   padding: '4px 9px',
-                  borderRadius: '14px',
+                  borderRadius: '3px',
                   fontSize: '0.74rem',
                   fontWeight: 700,
                   whiteSpace: 'nowrap',
@@ -674,7 +674,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
             onClick={() => setRadiusFilter('all')}
             style={{
               padding: '4px 9px',
-              borderRadius: '14px',
+              borderRadius: '3px',
               fontSize: '0.74rem',
               fontWeight: 700,
               whiteSpace: 'nowrap',
@@ -699,7 +699,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
             onClick={() => setTimeOfDayFilter(timeOfDayFilter === 'morning' ? 'all' : 'morning')}
             style={{
               padding: '4px 9px',
-              borderRadius: '14px',
+              borderRadius: '3px',
               fontSize: '0.74rem',
               fontWeight: 700,
               whiteSpace: 'nowrap',
@@ -721,7 +721,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
             onClick={() => setTimeOfDayFilter(timeOfDayFilter === 'evening' ? 'all' : 'evening')}
             style={{
               padding: '4px 9px',
-              borderRadius: '14px',
+              borderRadius: '3px',
               fontSize: '0.74rem',
               fontWeight: 700,
               whiteSpace: 'nowrap',
@@ -758,7 +758,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
               textAlign: 'center',
               padding: '48px 16px',
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '12px',
+              borderRadius: '3px',
               border: '1px solid var(--color-border-subtle)'
             }}
           >
@@ -776,7 +776,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
               textAlign: 'center',
               padding: '36px 16px',
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '12px',
+              borderRadius: '3px',
               border: '1px solid var(--color-border-subtle)'
             }}
           >
@@ -796,7 +796,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
               }}
               style={{
                 padding: '6px 14px',
-                borderRadius: '8px',
+                borderRadius: '3px',
                 backgroundColor: 'var(--color-red)',
                 color: '#FFFFFF',
                 border: 'none',
@@ -825,7 +825,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
                   key={church.id}
                   style={{
                     backgroundColor: 'var(--color-card-bg)',
-                    borderRadius: '12px',
+                    borderRadius: '3px',
                     border: '1px solid var(--color-border-subtle)',
                     boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
                     overflow: 'hidden',
@@ -940,7 +940,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
                         <div
                           style={{
                             padding: '10px 12px',
-                            borderRadius: '10px',
+                            borderRadius: '3px',
                             backgroundColor: tone.bg,
                             border: `1px solid ${tone.border}`
                           }}
@@ -1024,8 +1024,8 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
                         style={{
                           padding: '6px 8px',
                           borderRadius: '6px',
-                          backgroundColor: 'rgba(183, 28, 28, 0.05)',
-                          border: '1px solid rgba(183, 28, 28, 0.15)'
+                          backgroundColor: 'rgba(161, 18, 32, 0.05)',
+                          border: '1px solid rgba(161, 18, 32, 0.15)'
                         }}
                       >
                         <div style={{ fontSize: '0.64rem', fontWeight: 800, color: 'var(--color-red)', textTransform: 'uppercase' }}>
@@ -1141,7 +1141,7 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
               maxWidth: '540px',
               width: '100%',
               backgroundColor: 'var(--color-card-bg)',
-              borderRadius: '14px',
+              borderRadius: '3px',
               border: '1px solid var(--color-border-subtle)',
               overflow: 'hidden',
               display: 'flex',
@@ -1192,9 +1192,9 @@ return first ? Math.round(first._distance! * 10) / 10 : null;
                     }}
                     style={{
                       padding: '9px 12px',
-                      borderRadius: '8px',
-                      backgroundColor: isCurrent ? 'rgba(183, 28, 28, 0.08)' : 'var(--color-btn-subtle-bg)',
-                      border: `1px solid ${isCurrent ? 'rgba(183, 28, 28, 0.3)' : 'var(--color-border-subtle)'}`,
+                      borderRadius: '3px',
+                      backgroundColor: isCurrent ? 'rgba(161, 18, 32, 0.08)' : 'var(--color-btn-subtle-bg)',
+                      border: `1px solid ${isCurrent ? 'rgba(161, 18, 32, 0.3)' : 'var(--color-border-subtle)'}`,
                       color: isCurrent ? 'var(--color-red)' : 'var(--color-dark)',
                       display: 'flex',
                       alignItems: 'center',

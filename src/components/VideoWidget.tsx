@@ -61,7 +61,7 @@ export default function VideoWidget() {
     <section style={{
       backgroundColor: 'var(--color-card-bg)',
       border: '1px solid var(--color-border-subtle)',
-      borderRadius: '10px',
+      borderRadius: '3px',
       padding: '18px 20px',
       boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
     }}>
@@ -117,7 +117,7 @@ export default function VideoWidget() {
                 alignItems: 'center',
                 gap: '10px',
                 padding: '6px',
-                borderRadius: '8px',
+                borderRadius: '3px',
                 border: '1px solid transparent',
                 backgroundColor: 'transparent',
                 textAlign: 'left',

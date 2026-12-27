@@ -282,7 +282,7 @@ export default function Trang() {
                 style={{
                   backgroundColor: 'var(--color-card-bg)',
                   border: '1px solid var(--color-border-subtle)',
-                  borderRadius: '10px',
+                  borderRadius: '3px',
                   padding: '8px',
                   boxShadow: '0 1px 4px rgba(0,0,0,0.02)',
                   cursor: 'pointer'

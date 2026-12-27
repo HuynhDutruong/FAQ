@@ -130,7 +130,7 @@ export default function PostSubmissionModal({
           maxHeight: '90vh',
           backgroundColor: 'var(--color-card-bg)',
           border: '1px solid var(--color-border-subtle)',
-          borderRadius: '16px',
+          borderRadius: '3px',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
@@ -154,8 +154,8 @@ export default function PostSubmissionModal({
               style={{
                 width: '36px',
                 height: '36px',
-                borderRadius: '10px',
-                backgroundColor: 'rgba(211, 47, 47, 0.12)',
+                borderRadius: '3px',
+                backgroundColor: 'rgba(161, 18, 32, 0.12)',
                 color: 'var(--color-red)',
                 display: 'grid',
                 placeItems: 'center'
@@ -181,7 +181,7 @@ export default function PostSubmissionModal({
               color: 'var(--color-subtle)',
               cursor: 'pointer',
               padding: '6px',
-              borderRadius: '8px',
+              borderRadius: '3px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -221,7 +221,7 @@ export default function PostSubmissionModal({
                   onClick={resetForm}
                   style={{
                     padding: '9px 18px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     border: '1px solid var(--color-border-subtle)',
                     backgroundColor: 'var(--color-input-bg)',
                     color: 'var(--color-dark)',
@@ -237,7 +237,7 @@ export default function PostSubmissionModal({
                   onClick={onClose}
                   style={{
                     padding: '9px 20px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     border: 'none',
                     backgroundColor: 'var(--color-red)',
                     color: '#FFF',
@@ -258,8 +258,8 @@ export default function PostSubmissionModal({
                     padding: '10px 14px',
                     backgroundColor: '#FEF2F2',
                     border: '1px solid #FCA5A5',
-                    borderRadius: '8px',
-                    color: '#DC2626',
+                    borderRadius: '3px',
+                    color: 'var(--color-red)',
                     fontSize: '0.85rem',
                     display: 'flex',
                     alignItems: 'center',
@@ -286,7 +286,7 @@ export default function PostSubmissionModal({
                       style={{
                         width: '100%',
                         padding: '10px 12px 10px 34px',
-                        borderRadius: '8px',
+                        borderRadius: '3px',
                         border: '1px solid var(--color-input-border)',
                         backgroundColor: 'var(--color-input-bg)',
                         color: 'var(--color-input-text)',
@@ -311,7 +311,7 @@ export default function PostSubmissionModal({
                       style={{
                         width: '100%',
                         padding: '10px 12px 10px 34px',
-                        borderRadius: '8px',
+                        borderRadius: '3px',
                         border: '1px solid var(--color-input-border)',
                         backgroundColor: 'var(--color-input-bg)',
                         color: 'var(--color-input-text)',
@@ -336,7 +336,7 @@ export default function PostSubmissionModal({
                     style={{
                       width: '100%',
                       padding: '10px 12px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       border: '1px solid var(--color-input-border)',
                       backgroundColor: 'var(--color-input-bg)',
                       color: 'var(--color-input-text)',
@@ -363,7 +363,7 @@ export default function PostSubmissionModal({
                     style={{
                       width: '100%',
                       padding: '10px 12px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       border: '1px solid var(--color-input-border)',
                       backgroundColor: 'var(--color-input-bg)',
                       color: 'var(--color-input-text)',
@@ -395,7 +395,7 @@ export default function PostSubmissionModal({
                   style={{
                     width: '100%',
                     padding: '10px 12px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     border: '1px solid var(--color-input-border)',
                     backgroundColor: 'var(--color-input-bg)',
                     color: 'var(--color-input-text)',
@@ -420,7 +420,7 @@ export default function PostSubmissionModal({
                   style={{
                     width: '100%',
                     padding: '10px 12px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     border: '1px solid var(--color-input-border)',
                     backgroundColor: 'var(--color-input-bg)',
                     color: 'var(--color-input-text)',
@@ -447,7 +447,7 @@ export default function PostSubmissionModal({
                     style={{
                       flex: 1,
                       padding: '8px 12px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       border: '1px solid var(--color-input-border)',
                       backgroundColor: 'var(--color-input-bg)',
                       color: 'var(--color-input-text)',
@@ -465,7 +465,7 @@ export default function PostSubmissionModal({
                     onClick={handleAddMedia}
                     style={{
                       padding: '8px 14px',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       border: '1px solid var(--color-border-subtle)',
                       backgroundColor: 'var(--color-input-bg)',
                       color: 'var(--color-dark)',
@@ -525,7 +525,7 @@ export default function PostSubmissionModal({
                   style={{
                     width: '100%',
                     padding: '8px 12px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     border: '1px solid var(--color-input-border)',
                     backgroundColor: 'var(--color-input-bg)',
                     color: 'var(--color-input-text)',
@@ -542,7 +542,7 @@ export default function PostSubmissionModal({
                   onClick={onClose}
                   style={{
                     padding: '9px 16px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     border: '1px solid var(--color-border-subtle)',
                     backgroundColor: 'var(--color-input-bg)',
                     color: 'var(--color-dark)',
@@ -561,14 +561,14 @@ export default function PostSubmissionModal({
                     alignItems: 'center',
                     gap: '8px',
                     padding: '9px 22px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     border: 'none',
                     backgroundColor: 'var(--color-red)',
                     color: '#FFF',
                     fontWeight: 700,
                     cursor: 'pointer',
                     fontSize: '0.88rem',
-                    boxShadow: '0 2px 8px rgba(211, 47, 47, 0.3)'
+                    boxShadow: '0 2px 8px rgba(161, 18, 32, 0.3)'
                   }}
                 >
                   {loading ? <Loader2 size={16} className="spin" /> : <Send size={16} />}

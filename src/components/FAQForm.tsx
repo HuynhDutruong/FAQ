@@ -5,7 +5,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext';
 const inputStyle = {
   width: '100%',
   padding: '12px 16px',
-  borderRadius: '12px',
+  borderRadius: '3px',
   border: '1px solid var(--color-input-border)',
   backgroundColor: 'var(--color-input-bg)',
   color: 'var(--color-input-text)',
@@ -78,7 +78,7 @@ export default function FAQForm({ onSuccess, onCancel }: { onSuccess: () => void
   return (
     <form onSubmit={handleSubmit}>
       {error && (
-        <div style={{ color: 'var(--color-red)', marginBottom: '16px', fontSize: '0.9rem', padding: '12px', backgroundColor: 'rgba(211, 47, 47, 0.1)', borderRadius: '8px' }}>
+        <div style={{ color: 'var(--color-red)', marginBottom: '16px', fontSize: '0.9rem', padding: '12px', backgroundColor: 'rgba(161, 18, 32, 0.1)', borderRadius: '3px' }}>
           {error}
         </div>
       )}

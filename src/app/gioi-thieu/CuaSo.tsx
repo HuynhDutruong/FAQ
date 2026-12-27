@@ -60,7 +60,7 @@ export function CuaSoLyLich({ bio, onClose }: { bio: DetailedBioRecord | null; o
           maxWidth: '660px',
           maxHeight: '90vh',
           backgroundColor: 'var(--color-card-bg)',
-          borderRadius: '16px',
+          borderRadius: '3px',
           border: '1px solid var(--color-border-subtle)',
           boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
           overflowY: 'auto',
@@ -130,7 +130,7 @@ export function CuaSoLyLich({ bio, onClose }: { bio: DetailedBioRecord | null; o
                 <div
                   style={{
                     padding: '8px 12px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     backgroundColor: 'rgba(153, 27, 27, 0.04)',
                     border: '1px solid var(--color-border-subtle)',
                     fontSize: '0.82rem',
@@ -153,7 +153,7 @@ export function CuaSoLyLich({ bio, onClose }: { bio: DetailedBioRecord | null; o
           <div
             style={{
               backgroundColor: 'var(--color-input-bg)',
-              borderRadius: '10px',
+              borderRadius: '3px',
               padding: '12px 16px',
               marginBottom: '20px',
               fontSize: '0.82rem',
@@ -227,7 +227,7 @@ export function CuaSoLyLich({ bio, onClose }: { bio: DetailedBioRecord | null; o
                   key={i}
                   style={{
                     padding: '10px 14px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     borderLeft: '3.5px solid var(--color-red)',
                     backgroundColor: 'var(--color-card-bg)',
                     border: '1px solid var(--color-border-subtle)',
@@ -330,7 +330,7 @@ export function CuaSoLyLich({ bio, onClose }: { bio: DetailedBioRecord | null; o
             onClick={() => onClose()}
             style={{
               padding: '8px 20px',
-              borderRadius: '8px',
+              borderRadius: '3px',
               backgroundColor: 'var(--color-red)',
               color: '#FFF',
               border: 'none',
@@ -466,7 +466,7 @@ export function CuaSoTuDien({ tuDien, onClose }: { tuDien: TuDienRecord | null; 
           maxWidth: '680px',
           maxHeight: '90vh',
           backgroundColor: 'var(--color-card-bg)',
-          borderRadius: '24px',
+          borderRadius: '3px',
           border: '1px solid rgba(153, 27, 27, 0.2)', // subtle red border for history
           boxShadow: '0 25px 60px rgba(0,0,0,0.4)',
           overflow: 'hidden',
@@ -576,7 +576,7 @@ export function CuaSoTuDien({ tuDien, onClose }: { tuDien: TuDienRecord | null; 
                     alignItems: 'center',
                     gap: '6px',
                     padding: '4px 10px',
-                    borderRadius: '8px',
+                    borderRadius: '3px',
                     backgroundColor: tuDien.image ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.2)',
                     border: '1px solid rgba(255, 255, 255, 0.3)',
                     color: '#FFF',
@@ -595,7 +595,7 @@ export function CuaSoTuDien({ tuDien, onClose }: { tuDien: TuDienRecord | null; 
                     title="Mức độ chắc chắn của sử liệu"
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: '5px',
-                      padding: '4px 10px', borderRadius: '8px', marginLeft: '6px',
+                      padding: '4px 10px', borderRadius: '3px', marginLeft: '6px',
                       backgroundColor: tuDien.doTinCay === 'Có văn khố' ? 'rgba(21, 128, 61, 0.85)'
                         : tuDien.doTinCay === 'Đang tranh luận' ? 'rgba(180, 83, 9, 0.85)'
                         : 'rgba(71, 85, 105, 0.85)',
@@ -731,7 +731,7 @@ export function CuaSoTuDien({ tuDien, onClose }: { tuDien: TuDienRecord | null; 
                       aspectRatio: '4 / 3',
                       padding: 0,
                       border: '1px solid var(--color-border-subtle)',
-                      borderRadius: '8px',
+                      borderRadius: '3px',
                       overflow: 'hidden',
                       backgroundColor: 'var(--color-input-bg)',
                       cursor: 'zoom-in'
@@ -806,7 +806,7 @@ export function CuaSoTuDien({ tuDien, onClose }: { tuDien: TuDienRecord | null; 
 
           {tuDien.gocKhuat && tuDien.gocKhuat.length > 0 && (
             <div style={{
-              marginBottom: '20px', padding: '16px', borderRadius: '12px',
+              marginBottom: '20px', padding: '16px', borderRadius: '3px',
               border: '1px solid rgba(180, 83, 9, 0.28)', backgroundColor: 'rgba(180, 83, 9, 0.06)'
             }}>
               <h3 style={{
@@ -837,7 +837,7 @@ export function CuaSoTuDien({ tuDien, onClose }: { tuDien: TuDienRecord | null; 
           {tuDien.source && (
             <div style={{ 
               backgroundColor: 'var(--color-input-bg)', 
-              borderRadius: '12px', 
+              borderRadius: '3px', 
               padding: '16px',
               border: '1px solid var(--color-border-subtle)'
             }}>

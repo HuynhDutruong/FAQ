@@ -20,7 +20,7 @@ export default async function OpengraphImage() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #7F1D1D 0%, #D32F2F 55%, #8B1A1A 100%)',
+          background: 'linear-gradient(135deg, #7F1D1D 0%, #A11220 55%, #8B1A1A 100%)',
           color: '#FFFFFF',
           padding: '64px',
           textAlign: 'center'

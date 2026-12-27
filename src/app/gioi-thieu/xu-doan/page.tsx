@@ -131,7 +131,7 @@ export default function Trang() {
                 key={idx}
                 style={{
                   padding: '12px',
-                  borderRadius: '10px',
+                  borderRadius: '3px',
                   backgroundColor: 'rgba(153, 27, 27, 0.04)',
                   border: '1px solid var(--color-border-subtle)',
                   textAlign: 'center'
@@ -297,7 +297,7 @@ export default function Trang() {
                 key={moc.time}
                 style={{
                   padding: '12px 14px',
-                  borderRadius: '12px',
+                  borderRadius: '3px',
                   border: '1px solid var(--color-border-subtle)',
                   backgroundColor: 'rgba(153, 27, 27, 0.035)',
                   display: 'grid',
@@ -379,7 +379,7 @@ export default function Trang() {
               backgroundColor: 'rgba(153, 27, 27, 0.03)',
               border: '1px solid rgba(153, 27, 27, 0.12)',
               borderLeft: '4px solid var(--color-red)',
-              borderRadius: '10px',
+              borderRadius: '3px',
               padding: '14px 16px',
               margin: '0 0 16px'
             }}
@@ -414,7 +414,7 @@ export default function Trang() {
                   gap: '10px',
                   alignItems: 'flex-start',
                   padding: '9px 12px',
-                  borderRadius: '8px',
+                  borderRadius: '3px',
                   backgroundColor: 'var(--color-card-bg)',
                   border: '1px solid var(--color-border-subtle)'
                 }}

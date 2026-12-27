@@ -104,7 +104,7 @@ export default function TrangCong() {
               href={g.href}
               style={{
                 display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit',
-                border: '1px solid var(--color-border-subtle)', borderRadius: '12px', overflow: 'hidden',
+                border: '1px solid var(--color-border-subtle)', borderRadius: '3px', overflow: 'hidden',
                 backgroundColor: 'var(--color-card-bg)', boxShadow: '0 1px 4px rgba(0,0,0,0.03)'
               }}
             >
@@ -134,7 +134,7 @@ export default function TrangCong() {
           ))}
         </div>
 
-        <div style={{ border: '1px solid var(--color-border-subtle)', borderRadius: '12px', padding: '14px 16px', backgroundColor: 'var(--color-card-bg)' }}>
+        <div style={{ border: '1px solid var(--color-border-subtle)', borderRadius: '3px', padding: '14px 16px', backgroundColor: 'var(--color-card-bg)' }}>
           <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--color-dark)', marginBottom: '6px' }}>
             Tư Liệu Tham Khảo
           </div>
