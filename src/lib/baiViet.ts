@@ -11,7 +11,7 @@ const CHU = {
     dongGop: 'Gửi bài', them: 'Xem thêm bài', trong: 'Không có bài nào khớp. Hãy thử từ khác.', chuaCo: 'Chưa tải được bài viết. Hãy tải lại trang sau ít phút.',
     homNay: 'Hôm nay', homQua: 'Hôm qua', phut: 'phút đọc', doc: 'Đọc tiếp', cuHon: 'Bài trước đó', moiHon: 'Bài mới hơn',
     chep: 'Chép liên kết', daChep: 'Đã chép', chiaSe: 'Chia sẻ', fanpage: 'Xem và bình luận trên Fanpage', coChu: 'Cỡ chữ',
-    phongTo: 'Phóng to ảnh', dong: 'Đóng', truoc: 'Ảnh trước', sau: 'Ảnh sau', hinh: 'Hình ảnh', lienKet: 'Liên kết trong bài', khongTen: 'Sinh hoạt Xứ Đoàn'
+    phongTo: 'Phóng to ảnh', dong: 'Đóng', truoc: 'Ảnh trước', sau: 'Ảnh sau', hinh: 'Hình ảnh', anh: 'ảnh', xemHet: 'Xem tất cả', lienKet: 'Liên kết trong bài', khongTen: 'Sinh hoạt Xứ Đoàn'
   },
   en: {
     trangChu: 'Home', thongBao: 'Announcements', tin: 'News', tatCa: 'All', video: 'Video',
@@ -19,7 +19,7 @@ const CHU = {
     dongGop: 'Send a story', them: 'Show more', trong: 'No article matches. Try another word.', chuaCo: 'Articles could not be loaded. Reload the page in a few minutes.',
     homNay: 'Today', homQua: 'Yesterday', phut: 'min read', doc: 'Read next', cuHon: 'Earlier', moiHon: 'Newer',
     chep: 'Copy link', daChep: 'Copied', chiaSe: 'Share', fanpage: 'View and comment on Facebook', coChu: 'Text size',
-    phongTo: 'Enlarge photo', dong: 'Close', truoc: 'Previous photo', sau: 'Next photo', hinh: 'Photos', lienKet: 'Links in this article', khongTen: 'Chapter activities'
+    phongTo: 'Enlarge photo', dong: 'Close', truoc: 'Previous photo', sau: 'Next photo', hinh: 'Photos', anh: 'photos', xemHet: 'See all', lienKet: 'Links in this article', khongTen: 'Chapter activities'
   },
   zh: {
     trangChu: '首页', thongBao: '通告', tin: '消息', tatCa: '全部', video: '视频',
@@ -27,7 +27,7 @@ const CHU = {
     dongGop: '投稿', them: '查看更多', trong: '没有符合的文章，请换个词。', chuaCo: '暂时无法载入文章，请稍后刷新页面。',
     homNay: '今天', homQua: '昨天', phut: '分钟阅读', doc: '继续阅读', cuHon: '较早文章', moiHon: '较新文章',
     chep: '复制链接', daChep: '已复制', chiaSe: '分享', fanpage: '在 Facebook 查看和评论', coChu: '字号',
-    phongTo: '放大图片', dong: '关闭', truoc: '上一张', sau: '下一张', hinh: '图片', lienKet: '文中链接', khongTen: '善会活动'
+    phongTo: '放大图片', dong: '关闭', truoc: '上一张', sau: '下一张', hinh: '图片', anh: '张图片', xemHet: '查看全部', lienKet: '文中链接', khongTen: '善会活动'
   }
 };
 export type ChuBaiViet = (typeof CHU)['vi'];

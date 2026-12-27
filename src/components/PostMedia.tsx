@@ -54,7 +54,7 @@ export function PostThumb({
     width: '100%',
     height: height || '100%',
     overflow: 'hidden',
-    backgroundColor: playing ? '#000' : doc ? 'var(--huyet-toi)' : 'var(--color-input-bg)'
+    backgroundColor: playing ? '#000' : doc && tronAnh ? 'var(--huyet-toi)' : 'var(--color-input-bg)'
   };
 
   if (playing && player) {
@@ -83,17 +83,17 @@ export function PostThumb({
   }
 
   return (
-    <div style={frame}>
+    <div style={frame} data-doc={doc || undefined}>
       <img
         src={thumbOf(post)}
         alt=""
         loading={eager ? 'eager' : 'lazy'}
-        onLoad={tronAnh ? e => setDoc(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth * 1.05) : undefined}
+        onLoad={e => setDoc(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth * 1.05)}
         style={{
           width: '100%',
           height: '100%',
-          objectFit: doc ? 'contain' : 'cover',
-          objectPosition: 'center 25%',
+          objectFit: doc && tronAnh ? 'contain' : 'cover',
+          objectPosition: doc ? 'top' : 'center 25%',
           display: 'block',
           transition: 'transform 0.3s ease'
         }}

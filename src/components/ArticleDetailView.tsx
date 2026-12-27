@@ -69,8 +69,9 @@ export default function ArticleDetailView({ post, postUrl }: { post: PostDetail;
   const { lang } = useLanguage();
   const c = useChuBaiViet();
   const [daChep, setDaChep] = useState(false);
-  const [co, setCo] = useState(0);
   const [anh, setAnh] = useState(0);
+  const [moHet, setMoHet] = useState(false);
+  const cham = useRef(0);
   const hop = useRef<HTMLDialogElement>(null);
 
   const { translatedText } = useClientTranslation(post.message, lang);
@@ -81,7 +82,17 @@ export default function ArticleDetailView({ post, postUrl }: { post: PostDetail;
   const phut = Math.max(1, Math.round(post.message.split(/\s+/).length / 200));
   const player = playerSrc(post);
   const [bia, ...album] = post.images;
+  // Album dài: hiện 8 ảnh, ô cuối ghi số ảnh còn lại và bấm vào là mở hết
+  const gon = !moHet && album.length > 9;
+  const hienAnh = gon ? album.slice(0, 8) : album;
 
+  // Cỡ chữ nằm ở biến CSS --co-chu (layout đọc lại lựa chọn cũ), nên bài nào cũng giữ cỡ đã chọn
+  const doiCo = (d: number) => {
+    const goc = document.documentElement;
+    const moi = Math.min(1.6, Math.max(0.9, (parseFloat(goc.style.getPropertyValue('--co-chu')) || 1) + d));
+    goc.style.setProperty('--co-chu', moi.toFixed(1));
+    try { localStorage.setItem('co-chu', moi.toFixed(1)); } catch { /* chế độ riêng tư */ }
+  };
   const moAnh = (i: number) => { setAnh(i); hop.current?.showModal(); };
   const doiAnh = (d: number) => setAnh(a => (a + d + post.images.length) % post.images.length);
 
@@ -110,6 +121,7 @@ export default function ArticleDetailView({ post, postUrl }: { post: PostDetail;
         ) : bia && (
           <button type="button" className="bai-mo-anh" onClick={() => moAnh(0)} aria-label={c.phongTo}>
             <img src={bia} alt="" fetchPriority="high" />
+            {album.length > 0 && <span>{post.images.length} {c.anh}</span>}
           </button>
         )}
         <div className="bai-mo-chu">
@@ -131,12 +143,12 @@ export default function ArticleDetailView({ post, postUrl }: { post: PostDetail;
             <a href={`https://sp.zalo.me/plugins/share?url=${encodeURIComponent(postUrl)}`} target="_blank" rel="noopener noreferrer">Zalo</a>
             <button type="button" className="chep" onClick={chep} aria-label={daChep ? c.daChep : c.chep}>{daChep ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {daChep ? c.daChep : c.chep}</button>
             <span role="group" aria-label={c.coChu}>
-              <button type="button" onClick={() => setCo(n => Math.max(-1, n - 1))} disabled={co <= -1} aria-label={`${c.coChu} −`}>A−</button>
-              <button type="button" onClick={() => setCo(n => Math.min(4, n + 1))} disabled={co >= 4} aria-label={`${c.coChu} +`}>A+</button>
+              <button type="button" onClick={() => doiCo(-0.1)} aria-label={`${c.coChu} −`}>A−</button>
+              <button type="button" onClick={() => doiCo(0.1)} aria-label={`${c.coChu} +`}>A+</button>
             </span>
           </div>
 
-          <div className="bai-than" style={{ fontSize: `${1.1 + co * 0.1}rem` }}>
+          <div className="bai-than">
             {khoi.map((k, i) => {
               switch (k.loai) {
                 case 'tua': return <h2 key={i}>{k.chu}</h2>;
@@ -151,13 +163,19 @@ export default function ArticleDetailView({ post, postUrl }: { post: PostDetail;
 
           {(player ? post.images.length > 1 : album.length > 0) && (
             <section className="bai-album">
-              <h2>{c.hinh}</h2>
+              <h2 translate="no">{c.hinh} <small>({post.images.length})</small></h2>
               <div>
-                {album.map((src, i) => (
+                {hienAnh.map((src, i) => (
                   <button key={src} type="button" onClick={() => moAnh(i + 1)} aria-label={`${c.phongTo} ${i + 2}`}>
                     <img src={src} alt="" loading="lazy" />
                   </button>
                 ))}
+                {gon && (
+                  <button type="button" className="con-lai" translate="no" onClick={() => setMoHet(true)}>
+                    <img src={album[8]} alt="" loading="lazy" />
+                    <span>+{album.length - 8}<small>{c.xemHet}</small></span>
+                  </button>
+                )}
               </div>
             </section>
           )}
@@ -175,6 +193,8 @@ export default function ArticleDetailView({ post, postUrl }: { post: PostDetail;
         className="xem-anh"
         aria-label={c.hinh}
         onClick={e => { if (e.target === e.currentTarget) hop.current?.close(); }}
+        onTouchStart={e => { cham.current = e.touches.length === 1 ? e.touches[0].clientX : NaN; }}
+        onTouchEnd={e => { const d = e.changedTouches[0].clientX - cham.current; if (Math.abs(d) > 50 && (window.visualViewport?.scale ?? 1) < 1.05) doiAnh(d < 0 ? 1 : -1); }}
         onKeyDown={e => { if (e.key === 'ArrowLeft') doiAnh(-1); if (e.key === 'ArrowRight') doiAnh(1); }}
       >
         {post.images[anh] && <img src={post.images[anh]} alt="" />}

@@ -144,7 +144,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Chọn nền sáng/tối trước khi vẽ trang để không bị nháy */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "(function(){var t;try{t=localStorage.getItem('giao-dien')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()"
+            __html: "(function(){var t,c;try{t=localStorage.getItem('giao-dien');c=localStorage.getItem('co-chu')}catch(e){}if(c)document.documentElement.style.setProperty('--co-chu',c);document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()"
           }}
         />
         <script

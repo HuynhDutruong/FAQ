@@ -1,6 +1,6 @@
 /**
  * Họa tiết riêng của xứ đoàn, tự vẽ bằng SVG, không lấy từ trang nào:
- * lá tử đạo (chiến thắng), Chi-Rho (Đức Kitô) và 117 ngọn đèn (117 Thánh Tử Đạo Việt Nam).
+ * lá tử đạo (chiến thắng) và Chi-Rho (Đức Kitô).
  * Đều dùng currentColor nên đổi màu theo nơi đặt.
  */
 const r = (n: number) => Math.round(n * 10) / 10;
@@ -36,22 +36,6 @@ export function ChiRho({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 64 80" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="square" aria-hidden="true">
       <path d="M32 76V6M32 6H40Q54 6 54 19T40 32H32M10 32L54 70M54 32L10 70" />
-    </svg>
-  );
-}
-
-/** Mỗi ngọn đèn là một vị thánh: 39 cột x 3 hàng = 117. */
-export function Den117({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 1092 120" preserveAspectRatio="none" aria-hidden="true">
-      {[0, 1, 2].map((nhom) => (
-        <g key={nhom} className={`den den-${nhom}`} fill="currentColor">
-          {Array.from({ length: 39 }, (_, k) => {
-            const i = k * 3 + nhom;
-            return <path key={i} transform={`translate(${14 + (i % 39) * 28} ${20 + Math.floor(i / 39) * 40})`} d="M0-13Q8-2 6 4A6 6 0 0 1-6 4Q-8-2 0-13ZM-5 13H5V15H-5Z" />;
-          })}
-        </g>
-      ))}
     </svg>
   );
 }

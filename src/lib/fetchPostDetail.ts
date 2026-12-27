@@ -87,8 +87,19 @@ export async function fetchPostDetail(id: string): Promise<PostDetail | null> {
 
     // Ảnh trong album: Graph trả nhiều ảnh con qua subattachments
     const attachment = post.attachments?.data?.[0];
-    const images: string[] = attachment?.subattachments?.data?.length
-      ? attachment.subattachments.data
+    let anhCon = attachment?.subattachments?.data ?? [];
+    // Facebook chỉ trả 12 ảnh con mỗi lượt: album chạm mốc đó thì xin lại cho đủ.
+    // Hỏng lượt này vẫn còn 12 ảnh đầu, bài không bị mất.
+    if (anhCon.length >= 12) {
+      const du = await fetch(
+        `https://graph.facebook.com/v20.0/${id}?fields=${encodeURIComponent('attachments{subattachments.limit(100){media}}')}&access_token=${pageToken}`,
+        { next: { revalidate: 300 }, signal: AbortSignal.timeout(5000) }
+      ).then(r => (r.ok ? r.json() : null)).catch(() => null);
+      const them = du?.attachments?.data?.[0]?.subattachments?.data ?? [];
+      if (them.length > anhCon.length) anhCon = them;
+    }
+    const images: string[] = anhCon.length
+      ? anhCon
           .map((a: { media?: { image?: { src?: string } } }) => a.media?.image?.src)
           .filter(Boolean)
       : post.full_picture
