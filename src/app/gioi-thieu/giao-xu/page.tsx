@@ -106,6 +106,7 @@ export default function Trang() {
           </p>
 
           {/* ── BẮT ĐẦU DÒNG CHẢY LỊCH SỬ ── */}
+          <h3 className="doc-heading">1861: cộng đoàn đầu tiên</h3>
           <p className="doc-para">
             Bản báo cáo viết tay của Cha thừa sai <strong>Renier</strong>, hiện lưu trữ tại Toà Tổng Giám mục Sài Gòn, mở đầu lịch sử họ đạo
             bằng một câu dứt khoát: <strong>&ldquo;Trước năm 1861 chưa có cộng đoàn công giáo Mỹ Tho.&rdquo;</strong> Chỉ
@@ -189,6 +190,7 @@ export default function Trang() {
           </div>
 
           {/* ── NGÔI NHÀ THỜ THỨ HAI ── */}
+          <h3 className="doc-heading">Ngôi nhà thờ thứ hai</h3>
           <p className="doc-para">
             Nhà tranh không còn đủ cho một họ đạo đang lớn. Năm <strong>1866</strong>, Đức cha <strong>Miche</strong> long
             trọng đặt viên đá xây dựng một ngôi nhà thờ kiên cố. Nhưng tường mới cao chừng một mét thì công việc phải
@@ -258,6 +260,7 @@ export default function Trang() {
           </p>
 
           {/* ── NGÔI NHÀ THỜ THỨ BA — HIỆN NAY ── */}
+          <h3 className="doc-heading">Ngôi nhà thờ hiện nay</h3>
           <p className="doc-para">
             Rồi đến khúc ngoặt lạ lùng nhất trong lịch sử ngôi thánh đường — may thay chính Cha Renier đã chép lại bằng ngôi
             thứ nhất. Năm 1903 ngài được phép cất một căn nhà gần nhà thờ và vào khoảng tháng 9 năm ấy thì dọn vào ở.
@@ -312,6 +315,7 @@ export default function Trang() {
           </div>
 
           {/* ── SẮC CHỈ 1960 — CROSS-REFERENCE ── */}
+          <h3 className="doc-heading">1960: trở thành Nhà thờ Chánh Tòa</h3>
           <p className="doc-para">
             Từ một họ đạo ven sông, ngôi thánh đường Mỹ Tho bước sang một chương mới hoàn toàn vào ngày <strong>24 tháng 11 năm 1960</strong>, khi Thánh Giáo hoàng <strong>Gioan XXIII</strong> ban hành Tông hiến lịch sử <strong>&ldquo;Venerabilium Nostrorum&rdquo;</strong>. Văn kiện này chính thức thiết lập Hàng Giáo Phẩm Công Giáo Việt Nam, đồng thời khai sinh <strong>Giáo phận Mỹ Tho</strong> và nâng ngôi thánh đường lên hàng <strong>Nhà thờ Chính Tòa Đức Mẹ Vô Nhiễm Nguyên Tội</strong>.
           </p>
@@ -480,6 +484,7 @@ export default function Trang() {
           </div>
 
           {/* ── LỄ CUNG HIẾN & TRÙNG TU ── */}
+          <h3 className="doc-heading">Cung hiến và trùng tu</h3>
           <p className="doc-para">
             Ngôi thánh đường, vốn sinh ra từ gian truân — hạ rồi dựng, dựng rồi bão phá — nay bước vào thiên niên kỷ mới với hai mốc son đáng ghi nhớ. Nhân dịp Đại Năm Thánh 2000, ngày <strong>21/01/2000</strong>, Đức Giám mục Giáo phận <strong>Phaolô Bùi Văn Đọc</strong> đã
             long trọng cử hành <strong>Lễ Cung Hiến Nhà thờ Chánh Tòa Mỹ Tho</strong> và chọn ngày Lễ Đức Mẹ Hồn Xác
@@ -527,9 +532,9 @@ export default function Trang() {
           </p>
 
           {/* ── ẢNH TƯ LIỆU QUA CÁC THỜI KỲ ── */}
-          <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--color-dark)', margin: '26px 0 6px' }}>
+          <h3 className="doc-heading">
             Ảnh tư liệu nhà thờ qua các thời kỳ
-          </div>
+          </h3>
           <p style={{ fontSize: '0.92rem', color: 'var(--color-subtle)', margin: '0 0 14px', lineHeight: 1.7 }}>
             Những bức ảnh dưới đây ghi lại diện mạo ngôi thánh đường và khuôn viên qua hơn một thế kỷ,
             từ thời Pháp thuộc đến trước ngày đại trùng tu năm 2006.
@@ -596,9 +601,9 @@ export default function Trang() {
           </p>
 
           {/* ── NIÊN BIỂU CÁC ĐỜI CHA SỞ ── */}
-          <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--color-dark)', margin: '26px 0 6px' }}>
+          <h3 className="doc-heading">
             Niên biểu các đời Linh mục Chánh sở (1861 – nay)
-          </div>
+          </h3>
           <p style={{ fontSize: '0.92rem', color: 'var(--color-subtle)', margin: '0 0 6px' }}>
             Nhấn vào tên linh mục để xem lý lịch đầy đủ. Niên hiệu và tiểu sử các vị thừa sai
             Hội Thừa Sai Paris được đối chiếu với hồ sơ lưu trữ của Viện Nghiên cứu Pháp – Á (IRFA).
@@ -652,9 +657,9 @@ export default function Trang() {
               <thead>
                 <tr>
                   <th scope="col" style={{ width: '50px' }}>STT</th>
-                  <th scope="col" style={{ width: '130px' }}>Thời Gian</th>
+                  <th scope="col" style={{ width: '104px' }}>Thời Gian</th>
                   <th scope="col" style={{ width: '72px' }}>Ảnh</th>
-                  <th scope="col">Linh Mục Chánh Sở</th>
+                  <th scope="col" style={{ width: '170px' }}>Linh Mục Chánh Sở</th>
                   <th scope="col">Dấu Ấn Mục Vụ &amp; Lịch Sử</th>
                 </tr>
               </thead>
@@ -775,9 +780,9 @@ export default function Trang() {
           </p>
 
           {/* ── KIẾN TRÚC & NGHỆ THUẬT THÁNH ── */}
-          <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--color-dark)', margin: '26px 0 6px' }}>
+          <h3 className="doc-heading">
             Kiến trúc &amp; Nghệ thuật Thánh
-          </div>
+          </h3>
           <div
             className="responsive-grid"
           >
@@ -833,9 +838,9 @@ export default function Trang() {
         </section>
 
         <section id="phung-vu" style={{ marginBottom: '36px' }}>
-          <div style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--color-dark)', margin: '32px 0 6px' }}>
+          <h3 className="doc-heading">
             Giờ Thánh Lễ &amp; Lịch Mục Vụ
-          </div>
+          </h3>
           <p style={{ fontSize: '0.95rem', lineHeight: 1.75, margin: '0 0 14px' }}>
             Giờ phụng vụ tại Nhà Thờ Chính Tòa Mỹ Tho được cử hành đều đặn mỗi ngày. Bảng dưới đây đồng bộ trực tiếp với
             lịch giờ lễ của Giáo phận: Ban Phụng Vụ sửa giờ ở mục Giờ Lễ thì trang này đổi theo ngay, không cần đăng lại.
@@ -905,9 +910,9 @@ export default function Trang() {
         </section>
 
         <section id="phu-luc" style={{ marginBottom: '36px' }}>
-          <div style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--color-dark)', margin: '32px 0 6px' }}>
+          <h3 className="doc-heading">
             Phụ Lục: Tiểu sử các Linh mục phục vụ và liên đới
-          </div>
+          </h3>
           <p style={{ fontSize: '0.95rem', lineHeight: 1.75, margin: '0 0 14px' }}>
             Thông tin chi tiết về các vị linh mục đã phục vụ tại Giáo xứ hoặc có những đóng góp to lớn cho cộng đoàn nhưng không giữ cương vị Chánh sở.
           </p>

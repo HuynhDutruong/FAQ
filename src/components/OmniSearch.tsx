@@ -344,7 +344,7 @@ export default function OmniSearch() {
       title: p.title,
       subtitle: p.category,
       snippet: p.content.slice(0, 160) + '...',
-      url: `/kinh-nguyen?id=${p.id}`,
+      url: `/kinh-nguyen/${p.id}`,
       keywords: [
         removeAccents(p.title),
         removeAccents(p.category),
@@ -364,7 +364,7 @@ export default function OmniSearch() {
       title: f.question,
       subtitle: `${f.categoryLabel} ${f.reference ? `• ${f.reference}` : ''}`,
       snippet: f.shortAnswer || (f.detailedAnswer?.[0] || ''),
-      url: `/van-dap?q=${encodeURIComponent(f.question)}`,
+      url: `/van-dap#${f.id}`,
       keywords: [
         removeAccents(f.question),
         removeAccents(f.shortAnswer),

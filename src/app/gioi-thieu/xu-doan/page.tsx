@@ -295,17 +295,17 @@ export default function Trang() {
             ].map((moc) => (
               <div
                 key={moc.time}
+                className="moc-nam"
                 style={{
                   padding: '12px 14px',
                   borderRadius: '3px',
                   border: '1px solid var(--color-border-subtle)',
                   backgroundColor: 'rgba(153, 27, 27, 0.035)',
                   display: 'grid',
-                  gridTemplateColumns: '110px minmax(0, 1fr)',
                   gap: '12px'
                 }}
               >
-                <div style={{ color: 'var(--color-red)', fontWeight: 800, fontSize: '0.82rem' }}>{moc.time}</div>
+                <div style={{ color: 'var(--color-red)', fontWeight: 800, fontSize: '0.95rem' }}>{moc.time}</div>
                 <div>
                   <h4 style={{ margin: '0 0 5px', fontSize: '0.94rem', color: 'var(--color-dark)', fontWeight: 800 }}>
                     {moc.title}

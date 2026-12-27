@@ -1,21 +1,31 @@
 'use client';
 
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { ChevronDown, Share2, Check, MessageCircleQuestion } from 'lucide-react';
 import { FAITH_FAQS, FAITH_CATEGORIES, FaithFAQ } from '@/lib/faithFAQs';
 import { removeAccents } from '@/lib/textUtils';
 import Modal from '@/components/Modal';
 import FAQForm from '@/components/FAQForm';
 import Rating from '@/components/Rating';
-import { DauMuc, NutLoc, OTim } from '@/components/Muc';
+import { MoTranh, OTim } from '@/components/Muc';
+import { TRANH } from '@/lib/tranh';
+
+type ChuDe = FaithFAQ['category'];
+const CHU_DE = FAITH_CATEGORIES.filter((c) => FAITH_FAQS.some((f) => f.category === c.id)).map((c) => ({
+  id: c.id as ChuDe,
+  ten: c.label,
+  so: FAITH_FAQS.filter((f) => f.category === c.id).length
+}));
 
 type Step = 'form' | 'rating' | 'success';
 
 export default function VanDapPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedCategory, setSelectedCategory] = useState<ChuDe>('giao-ly');
   const [searchQuery, setSearchQuery] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const [step, setStep] = useState<Step>('form');
+  const [moId, setMoId] = useState<string | null>(null);
+  const [homNay, setHomNay] = useState<FaithFAQ>(FAITH_FAQS[0]);
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -34,12 +44,26 @@ export default function VanDapPage() {
     }
   };
 
+  const moCau = useCallback((faq: FaithFAQ) => {
+    setSearchQuery('');
+    setSelectedCategory(faq.category);
+    setMoId(faq.id);
+    setTimeout(() => document.getElementById(faq.id)?.scrollIntoView({ block: 'start' }), 60);
+  }, []);
+
+  // Mỗi ngày một câu; địa chỉ có #ma-cau-hoi thì mở đúng câu đó
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setHomNay(FAITH_FAQS[Math.floor(Date.now() / 864e5) % FAITH_FAQS.length]);
+    const theoDiaChi = () => { const f = FAITH_FAQS.find((x) => x.id === location.hash.slice(1)); if (f) moCau(f); };
+    theoDiaChi();
+    addEventListener('hashchange', theoDiaChi);
+    return () => removeEventListener('hashchange', theoDiaChi);
+  }, [moCau]);
+
   // Filter FAQs based on search and category
   const filteredFAQs = useMemo(() => {
     let list = FAITH_FAQS;
-    if (selectedCategory !== 'all') {
-      list = list.filter(f => f.category === selectedCategory);
-    }
     if (searchQuery.trim()) {
       const q = removeAccents(searchQuery.trim());
       list = list.filter(
@@ -49,6 +73,7 @@ export default function VanDapPage() {
         (f.reference && removeAccents(f.reference).includes(q))
       );
     }
+    else list = list.filter((f) => f.category === selectedCategory);
     return list;
   }, [selectedCategory, searchQuery]);
 
@@ -72,14 +97,29 @@ export default function VanDapPage() {
     <main className="trang-muc">
       {toast && <div className="bao-nho" role="status"><Check size={18} /> {toast}</div>}
 
-      <DauMuc ten="Vấn Đáp" mo="Trả lời theo Sách Giáo Lý Hội Thánh Công Giáo.">
-        <button type="button" onClick={guiCauHoi}><MessageCircleQuestion size={20} /> Gửi câu hỏi</button>
-      </DauMuc>
+      <MoTranh {...TRANH[homNay.category]}>
+        <p>Vấn đáp, câu hỏi hôm nay</p>
+        <h1>{homNay.question}</h1>
+        <p className="mo-tranh-dan">{homNay.shortAnswer}</p>
+        <div className="man-coi-nut"><button type="button" onClick={() => moCau(homNay)}>Đọc giải đáp</button></div>
+      </MoTranh>
 
-      <div className="thanh-loc">
-        <OTim nhan="Tìm câu hỏi, ví dụ: rước lễ" giaTri={searchQuery} doi={setSearchQuery} />
-        <NutLoc nhan="Chủ đề" cac={[...FAITH_CATEGORIES]} chon={selectedCategory} doi={setSelectedCategory} />
-      </div>
+      <OTim nhan="Tìm câu hỏi, ví dụ: rước lễ" giaTri={searchQuery} doi={setSearchQuery} />
+
+      {!searchQuery.trim() && (
+        <div className="chu-de" role="group" aria-label="Chủ đề">
+          {CHU_DE.map((c) => (
+            <button key={c.id} type="button" aria-pressed={selectedCategory === c.id} onClick={() => { setSelectedCategory(c.id); setMoId(null); if (innerWidth < 768) document.querySelector('.hoi-dap')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
+              <img src={TRANH[c.id].anh} alt="" style={{ objectPosition: TRANH[c.id].vt }} />
+              <span><b>{c.ten}</b><small>{c.so} câu hỏi</small></span>
+            </button>
+          ))}
+          <button type="button" className="hoi" onClick={guiCauHoi}>
+            <MessageCircleQuestion size={34} aria-hidden="true" />
+            <span><b>Gửi câu hỏi</b><small>Chưa thấy điều bạn tìm</small></span>
+          </button>
+        </div>
+      )}
 
       {filteredFAQs.length === 0 ? (
         <div className="muc-trong">
@@ -87,26 +127,25 @@ export default function VanDapPage() {
           <button type="button" onClick={guiCauHoi}>Gửi câu hỏi của bạn</button>
         </div>
       ) : (
-        <div className="ds-mo">
-          {/* details cùng name: mở câu này thì câu kia tự đóng; nội dung vẫn nằm trong trang cho máy tìm kiếm đọc */}
+        <section className="hoi-dap">
+          <h2>{searchQuery.trim() ? `Tìm thấy ${filteredFAQs.length} câu hỏi` : CHU_DE.find((c) => c.id === selectedCategory)?.ten}</h2>
           {filteredFAQs.map((faq) => (
-            <details key={faq.id} name="van-dap">
-              <summary>
-                <h2>{faq.question}</h2>
-                <ChevronDown size={24} aria-hidden="true" />
+            <details key={faq.id} id={faq.id} open={moId === faq.id}>
+              <summary onClick={(e) => { e.preventDefault(); setMoId(moId === faq.id ? null : faq.id); }}>
+                <span><b>{faq.question}</b><span>{faq.shortAnswer}</span></span>
+                <ChevronDown size={26} aria-hidden="true" />
               </summary>
-              <div className="ds-mo-than">
-                <p className="tra-loi">{faq.shortAnswer}</p>
+              <div>
                 {!!faq.detailedAnswer?.length && <ul>{faq.detailedAnswer.map((d, i) => <li key={i}>{d}</li>)}</ul>}
                 {faq.reference && <p className="nguon">{faq.reference}</p>}
-                <div className="nut-hang">
-                  <button type="button" onClick={() => handleShareFAQ(faq)}><Share2 size={18} /> Chia sẻ</button>
-                </div>
+                <div className="nut-hang"><button type="button" onClick={() => handleShareFAQ(faq)}><Share2 size={20} /> Chia sẻ</button></div>
               </div>
             </details>
           ))}
-        </div>
+        </section>
       )}
+
+      <p className="muc-nguon">Trả lời theo Sách Giáo Lý Hội Thánh Công Giáo.</p>
 
       {/* Modal: Gửi Thắc Mắc & Đánh Giá */}
       {modalOpen && (

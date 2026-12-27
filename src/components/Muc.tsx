@@ -32,3 +32,13 @@ export function NutLoc<T extends string>({ cac, chon, doi, nhan }: { cac: { id: 
     </div>
   );
 }
+
+/** Khối mở đầu: tranh lớn bên trái, bảng đỏ bên phải. */
+export function MoTranh({ anh, vt = '50% 50%', ten, children }: { anh: string; vt?: string; ten: string; children: React.ReactNode }) {
+  return (
+    <section className="mo-tranh">
+      <img src={anh} alt={ten} fetchPriority="high" style={{ objectPosition: vt }} />
+      <div>{children}</div>
+    </section>
+  );
+}

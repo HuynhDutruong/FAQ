@@ -12,8 +12,11 @@
  * bằng bảng biểu. Trang Tư liệu không phải một chương mà là phụ lục cuối sách.
  */
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { ChevronDown } from 'lucide-react';
+import CoChu from '@/components/CoChu';
+import { MoTranh } from '@/components/Muc';
 import { ChuyenChuong, TANG, CHUONG } from './dongThoiGian';
 import type { Tang } from './dongThoiGian';
 
@@ -24,6 +27,51 @@ export const CAC_GIAN = CHUONG.map((c) => ({
   so: c.so,
   tang: c.tang
 }));
+
+const ANH: Record<string, { anh: string; vt?: string; ten: string }> = {
+  '/gioi-thieu/giao-hoi': { anh: '/images/vatican_st_peter.jpg', ten: 'Đền thờ Thánh Phêrô, Vatican' },
+  '/gioi-thieu/giao-phan': { anh: '/images/gpmt_linh_muc_doan_1961.jpg', ten: 'Linh mục đoàn Giáo phận Mỹ Tho năm 1961' },
+  '/gioi-thieu/giao-xu': { anh: '/images/nhatho1.jpg', ten: 'Nhà thờ Chánh Tòa Mỹ Tho' },
+  '/gioi-thieu/xu-doan': { anh: '/images/tntt2005_doan_sinh_trong_nha_tho.jpg', ten: 'Đoàn sinh trong nhà thờ năm 2005' },
+  '/gioi-thieu/tu-lieu': { anh: '/images/ghvn_cuong_muc_quyen_thu.jpg', ten: 'Trang sách Khâm Định Việt Sử Thông Giám Cương Mục' }
+};
+
+/** Mục lục tự dựng từ đề mục có trong bài, nên thêm đề mục là mục lục có theo. */
+function MucLuc({ bai }: { bai: React.RefObject<HTMLElement | null> }) {
+  const [muc, setMuc] = useState<{ id: string; ten: string; con: boolean }[]>([]);
+  const [dang, setDang] = useState('');
+  const [mo, setMo] = useState(false);
+
+  useEffect(() => {
+    const cac = [...(bai.current?.querySelectorAll<HTMLElement>('h2, h3') ?? [])];
+    const coCap = cac.filter((e) => e.tagName === 'H2').length > 1;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMuc(cac.map((e, i) => {
+      e.id ||= `muc-${i + 1}`;
+      return { id: e.id, ten: e.textContent?.trim() ?? '', con: coCap && e.tagName === 'H3' };
+    }));
+    const xem = () => setDang((cac.filter((e) => e.getBoundingClientRect().top < 130).at(-1) ?? cac[0])?.id ?? '');
+    xem();
+    addEventListener('scroll', xem, { passive: true });
+    return () => removeEventListener('scroll', xem);
+  }, [bai]);
+
+  if (muc.length === 1) return null;
+  return (
+    <nav className="muc-luc" aria-label="Mục lục">
+      <button type="button" aria-expanded={mo} onClick={() => setMo(!mo)}>
+        <span>{muc.find((m) => m.id === dang)?.ten ?? 'Mục lục'}</span> <ChevronDown size={24} aria-hidden="true" />
+      </button>
+      <ol>
+        {muc.map((m) => (
+          <li key={m.id} className={m.con ? 'con' : undefined}>
+            <a href={`#${m.id}`} aria-current={dang === m.id ? 'location' : undefined} onClick={() => setMo(false)}>{m.ten}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
 
 export default function KhungTrang({
   tieuDe,
@@ -37,6 +85,12 @@ export default function KhungTrang({
   children: React.ReactNode;
 }) {
   const chuong = CAC_GIAN.find((g) => g.href === duongDan);
+  const bai = useRef<HTMLElement>(null);
+  // Trên điện thoại dải chương dài hơn màn hình: kéo tới chương đang đọc
+  useEffect(() => {
+    const a = document.querySelector<HTMLElement>('.chuong-nav [aria-current]');
+    if (a?.parentElement) a.parentElement.scrollLeft = a.offsetLeft - 40;
+  }, []);
   const tang: Tang | null = chuong ? chuong.tang : null;
 
   return (
@@ -49,15 +103,17 @@ export default function KhungTrang({
         </div>
       </nav>
 
-      <div className="wiki-container main-layout">
-        <article style={{ flex: 1, minWidth: 0 }}>
-          <header className="dau-muc">
-            <div>
-              {chuong && <small>Chương {chuong.so}</small>}
-              <h1>{tieuDe}</h1>
-            </div>
-          </header>
-          <p className="loi-dan">{phuDe}</p>
+      <div className="khao-cuu">
+        <MoTranh {...ANH[duongDan]}>
+          {chuong && <p>Chương {chuong.so}</p>}
+          <h1>{tieuDe}</h1>
+          <CoChu />
+        </MoTranh>
+
+        <MucLuc bai={bai} />
+
+        <article ref={bai} className="main-layout">
+          <p className="loi-dan">{phuDe.replace(/^Chương [IV]+[.,] /, '').replace(/^./, (c) => c.toUpperCase())}</p>
 
           {children}
 

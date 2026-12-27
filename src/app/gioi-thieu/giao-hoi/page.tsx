@@ -50,38 +50,8 @@ export default function Trang() {
     >
       <section id="giao-hoi-hoan-vu" style={{ marginBottom: '40px' }}>
 
-        {/* ── ẢNH NỔI PHẢI: Vatican ── */}
-        <div
-          className="floating-img-290"
-          style={{
-            padding: '8px',
-            backgroundColor: 'var(--color-card-bg)',
-            border: '1px solid var(--color-border-subtle)',
-            borderRadius: '3px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
-          }}
-        >
-          <div
-            style={{ position: 'relative', width: '100%', height: '185px', cursor: 'pointer', borderRadius: '3px', overflow: 'hidden' }}
-            onClick={() => moAnh({
-              src: '/images/vatican_st_peter.jpg',
-              caption: 'Quảng trường và Vương Cung Thánh Đường Thánh Phêrô nhìn từ trên cao — trung tâm của Giáo hội Công giáo Hoàn Vũ, được xây dựng trên nền mộ Thánh Tông Đồ Phêrô. Kiệt tác Phục Hưng–Baroque hoàn thành năm 1626, thiết kế bởi Michelangelo, Bernini và nhiều bậc thầy kiến trúc.'
-            })}
-          >
-            <Image
-              src="/images/vatican_st_peter.jpg"
-              alt="Quảng trường và Vương Cung Thánh Đường Thánh Phêrô, Vatican"
-              fill sizes="290px"
-              style={{ objectFit: 'cover' }}
-            />
-          </div>
-          <div style={{ fontSize: '0.78rem', color: 'var(--color-subtle)', marginTop: '6px', lineHeight: 1.4 }}>
-            Vương Cung Thánh Đường Thánh Phêrô, Vatican.<br />
-            <em>Nơi Đức Thánh Cha cử hành Đại Lễ Phụng vụ toàn cầu.</em>
-          </div>
-        </div>
-
         {/* ── PHẦN VĂN XUÔI LIỀN MẠCH ── */}
+        <h3 className="doc-heading">Từ hồ Galilê đến Rôma</h3>
         <p className="doc-para">
           Câu chuyện của Giáo hội Công giáo bắt đầu không phải tại Rôma, không phải trong một cung điện hay một học viện, mà trên bờ hồ Galilê — nơi một người thợ đánh cá tên <strong>Simôn</strong> nghe lời gọi: <em>«Hãy theo Ta»</em>, và lập tức bỏ lưới xuống. Đó là khoảnh khắc Giáo hội bắt đầu. Chúa Giêsu thành Nazareth — mà các môn đồ tin nhận là Đấng Kitô, Con Thiên Chúa — tập họp xung quanh mình mười hai Tông Đồ, rao giảng Nước Trời khắp miền Palestine, và trao cho Simôn cái tên mới: <strong>Phêrô</strong> (tiếng Hy Lạp: <em>Petra</em> — Đá). <em>«Trên đá này, Ta sẽ xây Hội Thánh của Ta»</em> (Mt 16,18).<sup style={{ color: 'var(--color-red)', fontSize: '0.72rem' }}>[1]</sup>
         </p>
@@ -124,6 +94,7 @@ export default function Trang() {
           </p>
         </div>
 
+        <h3 className="doc-heading">Từ bách hại đến tự do</h3>
         <p className="doc-para">
           Bước ngoặt quyết định đến vào năm <strong>313</strong>, khi hoàng đế <strong>Côstantinô Đại Đế</strong> ban hành Chiếu chỉ Milan, chính thức cho phép thực hành Kitô giáo tự do trong đế quốc. Năm <strong>380</strong>, hoàng đế Theodosius I tuyên bố Kitô giáo là quốc giáo của Đế quốc Rôma. Từ địa vị của một tôn giáo bị bách hại, Giáo hội bỗng trở thành trung tâm đời sống văn hóa, chính trị và tinh thần của thế giới cổ đại. Đây cũng là giai đoạn các <strong>Công Đồng Đại Kết</strong> đầu tiên định hình tín lý: Công Đồng Nixêa (325) công bố Chúa Kitô đồng bản thể với Chúa Cha; Côstantinôpôl (381) định hình Kinh Tin Kính mà Giáo hội còn đọc đến ngày nay; Êphêsô (431) tuyên xưng Đức Maria là <em>Theotokos</em> — Đấng Sinh Ra Thiên Chúa.
         </p>
@@ -159,6 +130,7 @@ export default function Trang() {
           Vương Cung Thánh Đường Thánh Phêrô như chúng ta thấy ngày nay là kết tinh của hơn <strong>1.700 năm lịch sử</strong>. Basilica đầu tiên do hoàng đế Côstantinô xây năm <strong>324</strong> trên nền mộ Thánh Phêrô — tồn tại hơn 1.100 năm. Năm <strong>1506</strong>, Giáo hoàng Julius II khởi công ngôi nhà thờ mới, qua bàn tay của Bramante, Raphael, Michelangelo và cuối cùng là Carlo Maderno — hoàn thành năm <strong>1626</strong>. Quảng trường Thánh Phêrô với hai hàng cột ôm vòng như đôi tay mở ra đón nhận cả thế giới, do Bernini thiết kế (1656–1667), trở thành hình ảnh biểu tượng nhất của Kitô giáo toàn cầu. Bên dưới sàn nhà thờ là <em>Hang Toại Đạo Vatican</em> — nơi lưu giữ hài cốt các vị Giáo hoàng và di tích khảo cổ hai thiên niên kỷ.
         </p>
 
+        <h3 className="doc-heading">Những lần chia rẽ và canh tân</h3>
         <p className="doc-para">
           Tuy nhiên, bước đường của Giáo hội qua hai thiên niên kỷ không hề bình lặng. Bên cạnh những vinh quang, Giáo hội liên tục phải đối mặt với sóng gió từ các thế lực thù địch, sự can thiệp của cường quyền thế tục và những mầm mống dị giáo dẫn đến chia rẽ sâu sắc. Khát vọng thâu tóm quyền lực của các vương triều, kết hợp với những quan điểm thần học đối lập, đã gây ra những cuộc ly giáo đầy đau thương. Điển hình là vụ <strong>Ly giáo Đông–Tây năm 1054</strong> chia đôi Kitô giáo thành Công giáo Rôma và Chính Thống giáo Đông phương. Đến thế kỷ XVI, sự trỗi dậy của các thế lực chính trị muốn phá vỡ ảnh hưởng của Rôma đã châm ngòi cho cuộc <strong>Cải Cách Tin Lành</strong> năm 1517 do Martin Luther khởi xướng, và tiếp đó là sự ly khai của <strong>Anh giáo</strong> (1534). 
         </p>
@@ -321,6 +293,7 @@ export default function Trang() {
         </div>
 
         {/* ── BĂNG CHUYỀN 267 GIÁO HOÀNG ── */}
+        <h3 className="doc-heading">267 đời Giáo hoàng</h3>
         <p className="doc-para">
           Tính từ Thánh Phêrô đến Đức Lêô XIV hôm nay, Giáo hội Công giáo đã trải qua <strong>267 vị Giáo hoàng</strong> trong một dây tông truyền liên tục không đứt đoạn gần hai ngàn năm — điều không có thiết chế chính trị hay tôn giáo nào khác trên thế giới có thể sánh kịp. Vị Giáo hoàng hiện tại, <strong>Đức Lêô XIV</strong>, đắc cử tại Mật viện Hồng Y ngày <strong>8 tháng 5 năm 2025</strong>, sau khi Đức Phanxicô qua đời ngày 21/4/2025. Ngài là <strong>vị Giáo hoàng đầu tiên sinh tại Hoa Kỳ</strong> — tu sĩ Dòng Thánh Augustinô, nhiều năm làm thừa sai rồi Giám mục tại Peru — và chọn khẩu hiệu <em>«In Illo uno unum»</em>, một câu của Thánh Augustinô: <em>trong Đấng duy nhất, chúng ta nên một</em>.
         </p>
@@ -375,6 +348,7 @@ export default function Trang() {
           </div>
         </div>
 
+        <h3 className="doc-heading">Giáo hội hôm nay</h3>
         <p className="doc-para">
           Hôm nay, Giáo hội Công giáo hoàn vũ có hơn <strong>1,3 tỷ tín hữu</strong> — khoảng 17% dân số thế giới — hiện diện tại 193 quốc gia, qua hơn 3.000 giáo phận, hơn 400.000 linh mục và hàng triệu tu sĩ, giáo lý viên, nhân viên mục vụ.<sup style={{ color: 'var(--color-red)', fontSize: '0.72rem' }}>[5]</sup> Tòa Thánh Vatican — với diện tích vỏn vẹn 0,49 km² nhưng được 183 quốc gia công nhận ngoại giao — là quốc gia nhỏ nhất thế giới nhưng có tầm ảnh hưởng toàn cầu không tỷ lệ thuận với kích thước địa lý. Hoạt động của Giáo hội trải rộng từ trường học và bệnh viện (Giáo hội điều hành khoảng 28% cơ sở y tế trên toàn thế giới) đến hỗ trợ nhân đạo, đối thoại hòa bình, bảo tồn di sản văn hóa nhân loại.
         </p>
@@ -468,7 +442,7 @@ export default function Trang() {
           rửa tội cho một số người, rồi đi hoặc chết.
         </p>
 
-        <h3 className="doc-heading" style={{ marginTop: '2.5rem' }}>Dòng Tên và Những Hạt Giống Đầu Tiên (1615)</h3>
+        <h3 className="doc-heading">Dòng Tên và Những Hạt Giống Đầu Tiên (1615)</h3>
 
         <p className="doc-para">
           Lịch sử có tài liệu chắc chắn của Giáo hội Việt Nam thật sự bắt đầu ngày <strong>18 tháng 01 năm 1615</strong>,
@@ -515,7 +489,7 @@ export default function Trang() {
           </figure>
         </div>
 
-        <h3 className="doc-heading" style={{ marginTop: '2.5rem' }}>Đắc Lộ, Chữ Quốc Ngữ và Sự Ra Đời Của Hội Thừa Sai Paris (MEP)</h3>
+        <h3 className="doc-heading">Đắc Lộ, Chữ Quốc Ngữ và Sự Ra Đời Của Hội Thừa Sai Paris (MEP)</h3>
 
         <p className="doc-para">
           Người học trò xuất sắc nhất của cha Pina chính là <button className="term-link" onClick={() => moTuDien('dac-lo')}>Alexandre de Rhodes</button> — mà người Việt quen gọi
@@ -534,7 +508,7 @@ export default function Trang() {
           trong suốt tiến trình lịch sử Giáo hội Việt Nam. Vì Đàng Trong và Đàng Ngoài đều cấm đạo từng đợt, tổng hành dinh trên thực tế của các ngài suốt hơn một thế kỷ đặt tại <button className="term-link" onClick={() => moTuDien('ayutthaya')}>Ayutthaya bên Xiêm La</button>.
         </p>
 
-        <h3 className="doc-heading" style={{ marginTop: '2.5rem' }}>Kỷ Nguyên Tông Tòa (1659) và Hạt Giống Tử Đạo</h3>
+        <h3 className="doc-heading">Kỷ Nguyên Tông Tòa (1659) và Hạt Giống Tử Đạo</h3>
 
         <p className="doc-para">
           Ngày <strong>9 tháng 9 năm 1659</strong>, Đức Giáo hoàng <button className="term-link" onClick={() => moTuDien('alexandre-vii')}>Alexanđê VII</button> ban tông sắc <button className="term-link" onClick={() => moTuDien('super-cathedram-1659')}>Super Cathedram Principis Apostolorum</button>,
@@ -591,7 +565,7 @@ export default function Trang() {
         {/* ══════════════════════════════════════════════════════════════
             PHẦN MINH BẠCH — những điều một trang sử đạo thường không kể
             ══════════════════════════════════════════════════════════════ */}
-        <h3 className="doc-heading" style={{ marginTop: '2.5rem' }}>Những điều một trang sử đạo thường không kể</h3>
+        <h3 className="doc-heading">Những điều một trang sử đạo thường không kể</h3>
 
         <p className="doc-para">
           Đến đây, bản khảo cứu này dừng lại một nhịp. Kể lịch sử Giáo hội Việt Nam như một chuỗi tử đạo

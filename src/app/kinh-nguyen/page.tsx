@@ -1,211 +1,140 @@
 'use client';
 
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { Bookmark, BookmarkCheck, Check, ChevronDown, Copy, Maximize2, Minus, Plus, RotateCcw, Share2 } from 'lucide-react';
+import { Minus, Plus, RotateCcw } from 'lucide-react';
 import { PRAYERS, PRAYER_CATEGORIES, Prayer } from '@/lib/prayersData';
 import { removeAccents } from '@/lib/textUtils';
-import LoiKinh from '@/components/LoiKinh';
-import { DauMuc, NutLoc, OTim } from '@/components/Muc';
+import { TRANH, TenTranh } from '@/lib/tranh';
+import { MoTranh, OTim } from '@/components/Muc';
+import { docKinhDaLuu } from '@/components/NutKinh';
 
 // Thứ trong tuần (0 = Chúa Nhật) đọc mùa ngắm nào
-const MUA_NGAM = [
+const MUA_NGAM = ([
   { id: 'ngam-5-su-vui', ten: 'Năm Sự Vui', ngay: 'Thứ Hai, Thứ Bảy', thu: [1, 6] },
   { id: 'ngam-5-su-sang', ten: 'Năm Sự Sáng', ngay: 'Thứ Năm', thu: [4] },
   { id: 'ngam-5-su-thuong', ten: 'Năm Sự Thương', ngay: 'Thứ Ba, Thứ Sáu', thu: [2, 5] },
   { id: 'ngam-5-su-mung', ten: 'Năm Sự Mừng', ngay: 'Thứ Tư, Chúa Nhật', thu: [0, 3] }
-];
+] as { id: TenTranh; ten: string; ngay: string; thu: number[] }[]).map((m) => ({
+  ...m,
+  // "• **Thứ nhất thì ngắm:** Đức Bà chịu thai. Ta hãy xin ... *(...)*"
+  ngam: [...PRAYERS.find((p) => p.id === m.id)!.content.matchAll(/\*\*(.+?):\*\* (.+?\.) (Ta hãy xin.+?\.) \*/g)].map(([, thu, viec, xin]) => ({ thu, viec, xin }))
+}));
 
-// Kinh nào cũng được đánh dấu phổ biến nên bỏ mục đó
-const NHOM_KINH = [...PRAYER_CATEGORIES.filter((c) => c.id !== 'popular'), { id: 'favorites', label: 'Đã lưu' }];
+// Kinh nào cũng được đánh dấu phổ biến nên bỏ nhóm đó; bốn mùa ngắm đã nằm ở khối Mân Côi
+const NHOM = PRAYER_CATEGORIES.filter((c) => c.id !== 'popular' && c.id !== 'all').map((c) => ({
+  ...c,
+  kinh: PRAYERS.filter((p) => p.category === c.id && !p.id.startsWith('ngam-5-su'))
+}));
 
-const FAVORITES_STORAGE_KEY = 'catholic_favorite_prayers_v2';
+const DsKinh = ({ cac }: { cac: Prayer[] }) => (
+  <ul>
+    {cac.map((p) => (
+      <li key={p.id}><Link href={`/kinh-nguyen/${p.id}`}>{p.title}{p.latinTitle && <small lang="la">{p.latinTitle}</small>}</Link></li>
+    ))}
+  </ul>
+);
+
+function ManCoi() {
+  const [homNay, setHomNay] = useState<number | null>(null);
+  const [chon, setChon] = useState(3);
+  const [hat, setHat] = useState(0); // số Kính Mừng đã đọc, 0 đến 50
+
+  // Hôm nay thứ mấy thì chỉ máy người xem mới biết
+  useEffect(() => {
+    const i = MUA_NGAM.findIndex((m) => m.thu.includes(new Date().getDay()));
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setHomNay(i);
+    setChon(i);
+  }, []);
+
+  const mua = MUA_NGAM[chon];
+  const xong = hat === 50;
+  const chuc = Math.min(4, Math.floor(hat / 10));
+  const trongChuc = xong ? 10 : hat % 10;
+  const ngam = mua.ngam[chuc];
+  const doiMua = (i: number) => { setChon(i); setHat(0); };
+
+  return (
+    <div className="man-coi">
+      <MoTranh {...TRANH[mua.id]}>
+        <p>Chuỗi Mân Côi{homNay === chon && ' hôm nay'}</p>
+        <h1>{mua.ten}</h1>
+        <div className="man-coi-ngam" aria-live="polite">
+          {xong ? (
+            <><h2>Đã xong năm chục</h2><p>Đọc Kinh Lạy Nữ Vương để kết thúc.</p></>
+          ) : (
+            <><h2>{ngam.thu}: {ngam.viec}</h2><p>{ngam.xin}</p></>
+          )}
+        </div>
+        <div className="hat" role="img" aria-label={`Chục thứ ${chuc + 1}, đã đọc ${trongChuc} Kính Mừng`}>
+          {Array.from({ length: 10 }, (_, i) => <i key={i} className={i < trongChuc ? 'da-doc' : undefined} />)}
+        </div>
+        <p className="man-coi-nhac">
+          {xong ? 'Chúc bạn một ngày bình an.' : trongChuc ? `Chục thứ ${chuc + 1}, ${trongChuc} trên 10 Kính Mừng` : hat ? 'Đọc Kinh Sáng Danh, rồi Kinh Lạy Cha cho chục mới' : 'Đọc Kinh Lạy Cha, rồi bấm sau mỗi Kính Mừng'}
+        </p>
+        <div className="man-coi-nut">
+          {xong
+            ? <button type="button" onClick={() => setHat(0)}><RotateCcw size={22} /> Lần lại từ đầu</button>
+            : <button type="button" onClick={() => setHat(hat + 1)}><Plus size={24} /> Kính Mừng</button>}
+          <button type="button" onClick={() => setHat(Math.max(0, hat - 1))} disabled={!hat} aria-label="Bớt một hạt"><Minus size={22} /></button>
+        </div>
+      </MoTranh>
+      <div className="man-coi-mua" role="group" aria-label="Chọn mùa ngắm">
+        {MUA_NGAM.map((m, i) => (
+          <button key={m.id} type="button" aria-pressed={i === chon} onClick={() => doiMua(i)}>
+            <img src={TRANH[m.id].anh} alt="" style={{ objectPosition: TRANH[m.id].vt }} />
+            <span><b>{m.ten}</b><small>{i === homNay ? 'Hôm nay' : m.ngay}</small></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function KinhNguyenPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [favorites, setFavorites] = useState<string[]>([]);
-  const [beadCount, setBeadCount] = useState<number>(0);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [thu, setThu] = useState<number | null>(null);
+  const [tim, setTim] = useState('');
+  const [daLuu, setDaLuu] = useState<Prayer[]>([]);
 
-  const openRosaryMystery = (prayerId: string) => {
-    setSelectedCategory('all');
-    setSearchQuery('');
-    setExpandedId(prayerId);
-    setTimeout(() => {
-      const el = document.getElementById(prayerId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 150);
-  };
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { const ds = docKinhDaLuu(); setDaLuu(PRAYERS.filter((p) => ds.includes(p.id))); }, []);
 
-  // Thứ và kinh đã lưu chỉ có ở máy người xem
-  useEffect(() => {
-    setThu(new Date().getDay());
-    try {
-      const saved = localStorage.getItem(FAVORITES_STORAGE_KEY);
-      if (saved) {
-        setFavorites(JSON.parse(saved));
-      }
-    } catch {
-      // noop
-    }
-  }, []);
-
-  const toggleFavorite = (id: string) => {
-    let next: string[];
-    if (favorites.includes(id)) {
-      next = favorites.filter((favId) => favId !== id);
-      showToast('Đã bỏ lưu kinh');
-    } else {
-      next = [...favorites, id];
-      showToast('Đã lưu vào danh sách kinh');
-    }
-    setFavorites(next);
-    try {
-      localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // noop
-    }
-  };
-
-  const showToast = useCallback((msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 2500);
-  }, []);
-
-  const handleCopyPrayer = async (prayer: Prayer) => {
-    const textToCopy = `${prayer.title.toUpperCase()}\n\n${prayer.content.replace(/###\s*/g, '')}\n\n(Giáo phận Mỹ Tho / Kinh Nguyện Công Giáo)`;
-    try {
-      await navigator.clipboard.writeText(textToCopy);
-      showToast('Đã sao chép nội dung kinh');
-    } catch {
-      showToast('Không thể sao chép');
-    }
-  };
-
-  const handleSharePrayer = async (prayer: Prayer) => {
-    const shareData = {
-      title: prayer.title,
-      text: `${prayer.title}\n\n${prayer.content.slice(0, 200)}...`,
-      url: `${window.location.origin}/kinh-nguyen/${prayer.id}`
-    };
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-      } catch {
-        // user cancelled
-      }
-    } else {
-      handleCopyPrayer(prayer);
-    }
-  };
-
-  // Filter prayers
-  const filteredPrayers = useMemo(() => {
-    let list = PRAYERS;
-
-    // Filter by category
-    if (selectedCategory === 'favorites') {
-      list = list.filter((p) => favorites.includes(p.id));
-    } else if (selectedCategory !== 'all') {
-      list = list.filter((p) => p.category === selectedCategory);
-    }
-
-    // Filter by search query
-    if (searchQuery.trim()) {
-      const q = removeAccents(searchQuery.trim());
-      list = list.filter((p) => {
-        const titleMatch = removeAccents(p.title).includes(q);
-        const latinMatch = p.latinTitle ? removeAccents(p.latinTitle).includes(q) : false;
-        const contentMatch = removeAccents(p.content).includes(q);
-        return titleMatch || latinMatch || contentMatch;
-      });
-    }
-
-    return list;
-  }, [selectedCategory, searchQuery, favorites]);
-
-  const chuc = Math.floor(beadCount / 10);
-  const themHat = () => {
-    const moi = beadCount + 1;
-    setBeadCount(moi % 50 === 0 ? 0 : moi);
-    if (moi % 10 === 0) showToast(moi === 50 ? 'Xong 5 chục. Đọc Kinh Lạy Nữ Vương.' : `Xong chục thứ ${moi / 10}. Đọc Kinh Sáng Danh.`);
-  };
+  const ketQua = useMemo(() => {
+    const q = removeAccents(tim.trim());
+    if (!q) return null;
+    const co = (s?: string) => !!s && removeAccents(s).includes(q);
+    const theoTen = PRAYERS.filter((p) => co(p.title) || co(p.latinTitle));
+    return [...theoTen, ...PRAYERS.filter((p) => !theoTen.includes(p) && co(p.content))];
+  }, [tim]);
 
   return (
     <main className="trang-muc">
-      {toastMessage && <div className="bao-nho" role="status"><Check size={18} /> {toastMessage}</div>}
+      <ManCoi />
 
-      <DauMuc ten="Kinh Nguyện" />
+      <OTim nhan="Tìm kinh, ví dụ: Lạy Cha" giaTri={tim} doi={setTim} />
 
-      <section className="man-coi">
-        <h2>Chuỗi Mân Côi</h2>
-        <div className="man-coi-mua">
-          {MUA_NGAM.map((m) => (
-            <button key={m.id} type="button" className={thu !== null && m.thu.includes(thu) ? 'hom-nay' : undefined} onClick={() => openRosaryMystery(m.id)}>
-              <b>{m.ten}</b>
-              <small>{thu !== null && m.thu.includes(thu) ? 'Hôm nay' : m.ngay}</small>
-            </button>
-          ))}
-        </div>
-        <div className="man-coi-dem">
-          <p>Chục thứ {chuc + 1}, hạt {beadCount % 10}</p>
-          <div className="hat" aria-hidden="true">
-            {Array.from({ length: 10 }, (_, i) => <i key={i} className={i < beadCount % 10 ? 'da-doc' : undefined} />)}
-          </div>
-          <div>
-            <button type="button" onClick={() => setBeadCount(0)} aria-label="Đếm lại từ đầu"><RotateCcw size={20} /></button>
-            <button type="button" onClick={() => setBeadCount((n) => Math.max(0, n - 1))} aria-label="Bớt một hạt"><Minus size={20} /></button>
-            <button type="button" className="chinh" onClick={themHat}><Plus size={22} /> Kính Mừng</button>
-          </div>
-        </div>
-      </section>
-
-      <div className="thanh-loc">
-        <OTim nhan="Tìm kinh, ví dụ: Lạy Cha" giaTri={searchQuery} doi={setSearchQuery} />
-        <NutLoc nhan="Nhóm kinh" cac={NHOM_KINH} chon={selectedCategory} doi={setSelectedCategory} />
-      </div>
-
-      {filteredPrayers.length === 0 ? (
-        <div className="muc-trong">
-          <p>{selectedCategory === 'favorites' && !searchQuery ? 'Chưa lưu kinh nào. Mở một kinh rồi bấm Lưu.' : 'Không có kinh nào khớp.'}</p>
-          <button type="button" onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}>Xem tất cả kinh</button>
-        </div>
+      {ketQua ? (
+        ketQua.length ? (
+          <section className="nhom-kinh ca-hang"><div><h2>Tìm thấy {ketQua.length} kinh</h2><DsKinh cac={ketQua} /></div></section>
+        ) : (
+          <div className="muc-trong"><p>Không có kinh nào khớp.</p><button type="button" onClick={() => setTim('')}>Xem tất cả kinh</button></div>
+        )
       ) : (
-        <div className="ds-mo">
-          {filteredPrayers.map((prayer) => {
-            const mo = expandedId === prayer.id;
-            const daLuu = favorites.includes(prayer.id);
+        <div className="cac-nhom">
+          {daLuu.length > 0 && <section className="nhom-kinh ca-hang"><div><h2>Kinh đã lưu</h2><DsKinh cac={daLuu} /></div></section>}
+          {NHOM.map((n, i) => {
+            const t = TRANH[n.id as TenTranh];
             return (
-              <details key={prayer.id} id={prayer.id} open={mo}>
-                <summary onClick={(e) => { e.preventDefault(); setExpandedId(mo ? null : prayer.id); }}>
-                  <h2>{prayer.title}</h2>
-                  <ChevronDown size={24} aria-hidden="true" />
-                </summary>
-                {mo && (
-                  <div className="ds-mo-than">
-                    <LoiKinh content={prayer.content} />
-                    <div className="nut-hang">
-                      <Link href={`/kinh-nguyen/${prayer.id}`}><Maximize2 size={18} /> Chữ lớn</Link>
-                      <button type="button" aria-pressed={daLuu} onClick={() => toggleFavorite(prayer.id)}>
-                        {daLuu ? <BookmarkCheck size={18} /> : <Bookmark size={18} />} {daLuu ? 'Đã lưu' : 'Lưu'}
-                      </button>
-                      <button type="button" onClick={() => handleCopyPrayer(prayer)}><Copy size={18} /> Chép</button>
-                      <button type="button" onClick={() => handleSharePrayer(prayer)}><Share2 size={18} /> Chia sẻ</button>
-                    </div>
-                  </div>
-                )}
-              </details>
+              <section key={n.id} className={i === 0 ? 'nhom-kinh ca-hang' : 'nhom-kinh'}>
+                <img src={t.anh} alt={t.ten} loading="lazy" style={{ objectPosition: t.vt }} />
+                <div><h2>{n.label}</h2><DsKinh cac={n.kinh} /></div>
+              </section>
             );
           })}
         </div>
       )}
 
-      <p className="muc-nguon">Trích từ Sách Kinh Giáo phận và Nghi thức Phụng vụ của Hội Đồng Giám Mục Việt Nam.</p>
+      <p className="muc-nguon">Lời kinh trích từ Sách Kinh Giáo phận và Nghi thức Phụng vụ của Hội Đồng Giám Mục Việt Nam.</p>
     </main>
   );
 }

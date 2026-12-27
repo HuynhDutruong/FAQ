@@ -124,7 +124,7 @@ export default function Trang() {
           </figcaption>
         </figure>
 
-        <h3 className="doc-heading" style={{ marginTop: '2.5rem' }}>Những bước chân đầu tiên (1533 – 1659)</h3>
+        <h3 className="doc-heading">Những bước chân đầu tiên (1533 – 1659)</h3>
 
         <p className="doc-para">
           Ánh sáng Tin Mừng không đột ngột xuất hiện vào năm 1659, mà đã trải qua hơn một thế kỷ âm thầm gieo hạt. Dấu vết đầu tiên của Kitô giáo tại Việt Nam được ghi nhận trong chính sử là vào năm <strong>1533</strong>. Sách <em>Khâm Định Việt Sử Thông Giám Cương Mục</em> (Quyển 33) ghi lại chiếu chỉ cấm đạo dưới đời vua Lê Trang Tông: <em>"Tháng 3, năm Nguyên Hòa thứ 1... có người Tây dương tên là <button className="term-link" onClick={() => moTuDien('i-ne-khu')}>I-nê-khu</button> lén lút đến xã Ninh Cường, xã Quần Anh thuộc huyện Nam Chân và xã Trà Lũ thuộc huyện Giao Thủy ngấm ngầm truyền tà giáo..."</em>. "I-nê-khu" chính là cách phiên âm tên Inhaxio (Ignacio) — vị thừa sai vô danh đã để lại dấu chân đầu tiên trên đất Việt.
@@ -228,6 +228,7 @@ export default function Trang() {
           </figcaption>
         </figure>
 
+        <h3 className="doc-heading">Thời bách hại và các chứng nhân</h3>
         <p className="doc-para">
           Dưới ba triều vua nhà Nguyễn — <button className="term-link" onClick={() => moTuDien('minh-mang')}>Minh Mạng</button> (1820–1840), <button className="term-link" onClick={() => moTuDien('thieu-tri')}>Thiệu Trị</button> (1841–1847) và đặc biệt là <button className="term-link" onClick={() => moTuDien('tu-duc')}>Tự Đức</button> (1848–1883) — hàng trăm linh mục và hàng chục ngàn giáo dân bị tử hình vì đức tin trên khắp đất nước. Năm 1988, Đức Thánh Giáo hoàng Gioan Phaolô II tôn phong <strong>117 Thánh Tử Đạo Việt Nam</strong>, trong đó nhiều vị gắn liền với vùng đất Nam Kỳ.<sup style={{ color: 'var(--color-red)', fontSize: '0.72rem' }}>[5]</sup>
         </p>
@@ -303,6 +304,7 @@ export default function Trang() {
           Năm bản khắc gỗ lịch sử: bốn bản in trong sách Cha Théodule Hamon, Lyon, 1882 (khắc bởi Marichal), một bản in trong <em>Les Missions Catholiques</em>, tháng 4/1882 — đều số hóa tại <em>Gallica (BnF)</em>. Sử dụng theo chính sách domaine public (PD-old-70).
         </p>
 
+        <h3 className="doc-heading">Từ Đàng Trong đến Tây Đàng Trong</h3>
         <p className="doc-para">
           Máu của các vị tử đạo không chảy vô ích. Kể từ Sắc lệnh <em>Super Cathedram</em> năm <strong>1659</strong>, toàn bộ miền Nam nước Việt thuộc về <strong>Hạt Đại diện Tông tòa Đàng Trong</strong>. Đến năm <strong>1844</strong>, do nhu cầu mục vụ và hoàn cảnh cấm cách, <button className="term-link" onClick={() => moTuDien('chia-dang-trong-1844')}>Đàng Trong được chia cắt</button>, và Mỹ Tho rơi vào quyền cai quản của <strong>Tây Đàng Trong</strong> (về sau gọi là Sài Gòn). Các vị Đại diện Tông tòa — từ những đấng tiên khởi cai quản toàn Đàng Trong cho đến các Giám mục Tây Đàng Trong sau này — đã liên tục dẫn dắt đời sống đức tin của cộng đoàn vượt qua ba thế kỷ bách hại, chiến tranh và chuyển mình. <em>Nhấn vào từng vị để xem lý lịch đầy đủ.</em>
         </p>
@@ -341,6 +343,7 @@ export default function Trang() {
           Chân dung các vị Miche, Colombert, Dépierre, Mossard, Quinton và Cassaigne lấy từ văn khố Hội Thừa Sai Paris (IRFA). Chân dung Đức cha Lefebvre, Dumortier và Simon Hòa Nguyễn Văn Hiền do Giáo xứ cung cấp.
         </p>
 
+        <h3 className="doc-heading">1960: thành lập Giáo phận</h3>
         <p className="doc-para">
           Hành trình dài hơn một thế kỷ ấy kết thúc vào một buổi chiều tháng 11 lịch sử. Ngày <strong>24 tháng 11 năm 1960</strong>, Thánh Giáo hoàng <strong>Gioan XXIII</strong> ban hành <button className="term-link" onClick={() => moTuDien('venerabilium-nostrorum-1960')}>Tông hiến «Venerabilium Nostrorum»</button>, chính thức thiết lập Hàng Giáo Phẩm Công Giáo Việt Nam. Địa phận Tây Đàng Trong — lúc này mang tên Sài Gòn — được nâng lên hàng Tổng Giáo phận, và cùng văn kiện ấy, ngày <strong>27 tháng 11</strong>, Tòa Thánh ban hành <button className="term-link" onClick={() => moTuDien('quod-venerabiles-fratres-1960')}>Sắc chỉ «Quod Venerabiles Fratres»</button>: <strong>bốn tỉnh Định Tường, Long An, Kiến Tường và Kiến Phong</strong> được tách ra để lập thành <strong>Giáo phận Mỹ Tho</strong> (<em>Dioecesis Mythoensis</em>), thuộc Giáo tỉnh Sài Gòn.<sup style={{ color: 'var(--color-red)', fontSize: '0.72rem' }}>[9]</sup>
         </p>
@@ -371,6 +374,7 @@ export default function Trang() {
           Cùng lúc đó, ngôi thánh đường do Cha <button className="term-link" onClick={() => moLyLich(allBios.find(b => b.id === 'cha-regnier-co-gam') || null)}>Lucien Régnier</button> — mà giáo dân quen gọi thân thương là <em>Cha Gẫm</em> — khởi công ngày 11/8/1906 và hoàn thành năm 1910, được nâng lên thành <strong>Nhà thờ Chính Tòa</strong>, mang tước hiệu <strong>Đức Mẹ Vô Nhiễm Nguyên Tội</strong>. Kiến trúc Hy Lạp–Rôma Phục Hưng, cao 24 m, dài 53 m, rộng 17 m — ngôi thánh đường từng phải hạ thấp chiều cao so với thiết kế ban đầu vì nền đất sình lầy — nay trở thành <em>nhà thờ mẹ</em> của cả một giáo phận.<sup style={{ color: 'var(--color-red)', fontSize: '0.72rem' }}>[10]</sup> Vị Giám mục Tiên khởi được bổ nhiệm là <button className="term-link" onClick={() => moLyLich(allBios.find(b => b.id === 'duc-cha-tran-van-thien') || null)}>Đức Cha Giuse Trần Văn Thiện</button>.
         </p>
 
+        <h3 className="doc-heading">Năm đời Giám mục</h3>
         <p className="doc-para">
           Từ ngày khai sinh đến nay, Giáo phận Mỹ Tho đã trải qua <strong>5 đời Giám mục</strong>, mỗi vị để lại dấu ấn riêng trên vùng đất này. <em>Nhấp vào từng vị để xem toàn văn tiểu sử, chức vụ và công trình.</em>
         </p>
@@ -451,6 +455,7 @@ export default function Trang() {
           Ảnh tư liệu do Giáo xứ Chánh Tòa Mỹ Tho cung cấp. Chú thích niên đại theo ghi chú gốc trên ảnh.
         </p>
 
+        <h3 className="doc-heading">Giáo phận hôm nay</h3>
         <p className="doc-para">
           Sau hơn sáu mươi năm phát triển, Giáo phận Mỹ Tho hôm nay là một cộng đồng đức tin trưởng thành và sống động. Địa giới bao gồm tỉnh <strong>Tiền Giang</strong>, tỉnh <strong>Long An</strong> và khoảng <strong>2/3 tỉnh Đồng Tháp</strong> (phần phía bắc sông Tiền), tổng diện tích hơn <strong>9.262 km²</strong>.<sup style={{ color: 'var(--color-red)', fontSize: '0.72rem' }}>[11]</sup> Đức Giám mục Chính tòa hiện nay là <button className="term-link" onClick={() => moLyLich(allBios.find(b => b.id === 'duc-cha-nguyen-van-kham') || null)}>Đức Cha Phêrô Nguyễn Văn Khảm</button> (sinh 02/10/1952), được Đức Thánh Cha Phanxicô bổ nhiệm ngày 26/7/2014. Tiến sĩ Thần học Mục vụ tại Đại học Công giáo Hoa Kỳ (2001–2004), ngài còn là Tổng Thư ký Hội đồng Giám mục Việt Nam (2016–2022) và Viện trưởng Học viện Công giáo Việt Nam (từ 2024).<sup style={{ color: 'var(--color-red)', fontSize: '0.72rem' }}>[12]</sup>
         </p>
@@ -501,9 +506,9 @@ export default function Trang() {
       </section>
 
         <section id="phu-luc" style={{ marginBottom: '36px' }}>
-          <div style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--color-dark)', margin: '32px 0 6px' }}>
+          <h3 className="doc-heading">
             Phụ Lục: Tiểu sử các Linh mục và Thừa sai liên đới
-          </div>
+          </h3>
           <p style={{ fontSize: '0.95rem', lineHeight: 1.75, margin: '0 0 14px' }}>
             Thông tin chi tiết về các vị linh mục đã góp phần đặt nền móng đức tin cho Giáo phận trong thời kỳ sơ khai nhưng không giữ cương vị Giám mục hay Đại diện Tông tòa. 
             Để xem danh sách các đời Cha sở của Nhà thờ Chánh Tòa Mỹ Tho, xin vui lòng xem tại trang <Link href="/gioi-thieu/giao-xu#lich-su" style={{ color: 'var(--color-red)', textDecoration: 'underline' }}>Giáo Xứ Chánh Tòa</Link>.

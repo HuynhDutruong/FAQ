@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import CoChu from '@/components/CoChu';
 import LoiKinh from '@/components/LoiKinh';
 import { DauMuc } from '@/components/Muc';
+import NutKinh from '@/components/NutKinh';
+import { TRANH, TenTranh } from '@/lib/tranh';
 import { PRAYERS, PRAYER_CATEGORIES } from '@/lib/prayersData';
 
 const BASE_URL = 'https://chanhtoa.tnttgiaophanmytho.online';
@@ -49,6 +51,7 @@ export default async function PrayerPage({ params }: Params) {
   if (!prayer) notFound();
 
   const cat = PRAYER_CATEGORIES.find((c) => c.id === prayer.category);
+  const tranh = TRANH[(prayer.id in TRANH ? prayer.id : prayer.category) as TenTranh];
   const related = PRAYERS.filter((p) => p.category === prayer.category && p.id !== prayer.id).slice(0, 6);
 
   const jsonLd = {
@@ -83,8 +86,12 @@ export default async function PrayerPage({ params }: Params) {
       <DauMuc ten={prayer.title} mo={prayer.latinTitle}><CoChu /></DauMuc>
 
       <article className="to-kinh">
-        <LoiKinh content={prayer.content} />
-        {prayer.note && <p className="nguon">{prayer.note}</p>}
+        <img src={tranh.anh} alt={tranh.ten} style={{ objectPosition: tranh.vt }} />
+        <div>
+          <LoiKinh content={prayer.content} />
+          {prayer.note && <p className="nguon">{prayer.note}</p>}
+          <NutKinh id={prayer.id} ten={prayer.title} loi={prayer.content} />
+        </div>
       </article>
 
       <section className="kinh-khac">
