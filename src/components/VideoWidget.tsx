@@ -87,7 +87,7 @@ export default function VideoWidget() {
       </div>
 
       {/* Video đang chọn — key theo id để đổi bài là dừng trình phát cũ */}
-      <PostThumb key={active.id} post={active} height="170px" radius="8px" />
+      <PostThumb key={active.id} post={active} height="170px" />
 
       <Link
         href={`/bai-viet/${encodeURIComponent(active.id)}`}

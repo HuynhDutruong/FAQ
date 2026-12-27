@@ -55,7 +55,7 @@ export default function MoDau() {
   const sapToi = !luc ? undefined : hetLe ? cacGio[0] : cacGio.find((g) => g >= bayGio);
 
   return (
-    <section className="mo-dau" aria-label={c.ten}>
+    <section translate="no" className="mo-dau" aria-label={c.ten}>
       <LaTuDao className="mo-dau-la trai" />
       <LaTuDao className="mo-dau-la phai" />
       <div className="mo-dau-khung">

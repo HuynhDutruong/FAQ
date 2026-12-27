@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type CSSProperties } from 'react';
-import { Play, MonitorPlay, Video, ExternalLink, Radio } from 'lucide-react';
+import { Play, ExternalLink } from 'lucide-react';
 import type { PostMediaInfo } from '@/lib/postIntel';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 
@@ -35,18 +35,18 @@ export function PostThumb({
   post,
   height,
   eager,
-  imgClassName,
-  radius
+  tronAnh
 }: {
   post: MediaPost;
   height?: string;
   eager?: boolean;
-  imgClassName?: string;
-  radius?: string;
+  /** Ảnh dọc (áp phích) thì hiện trọn, không cắt mất chữ. */
+  tronAnh?: boolean;
 }) {
   const [playing, setPlaying] = useState(false);
   // Link tệp video của Facebook có hạn dùng — hỏng thì chuyển sang iframe nhúng
   const [fileFailed, setFileFailed] = useState(false);
+  const [doc, setDoc] = useState(false);
   const player = playerSrc(post, fileFailed);
 
   const frame: CSSProperties = {
@@ -54,8 +54,7 @@ export function PostThumb({
     width: '100%',
     height: height || '100%',
     overflow: 'hidden',
-    borderRadius: radius,
-    backgroundColor: playing ? '#000' : 'var(--color-input-bg)'
+    backgroundColor: playing ? '#000' : doc ? 'var(--huyet-toi)' : 'var(--color-input-bg)'
   };
 
   if (playing && player) {
@@ -89,11 +88,11 @@ export function PostThumb({
         src={thumbOf(post)}
         alt=""
         loading={eager ? 'eager' : 'lazy'}
-        className={imgClassName}
+        onLoad={tronAnh ? e => setDoc(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth * 1.05) : undefined}
         style={{
           width: '100%',
           height: '100%',
-          objectFit: 'cover',
+          objectFit: doc ? 'contain' : 'cover',
           objectPosition: 'center 25%',
           display: 'block',
           transition: 'transform 0.3s ease'
@@ -129,46 +128,6 @@ export function PostThumb({
       )}
     </div>
   );
-}
-
-const CHIP: CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '3px',
-  fontSize: '0.64rem',
-  fontWeight: 700,
-  padding: '1px 6px',
-  borderRadius: '4px',
-  letterSpacing: '0.01em'
-};
-
-/** Nhãn nhanh cho biết bài có video, YouTube hay liên kết trực tuyến. */
-export function MediaChips({ post }: { post: MediaPost }) {
-  const { t } = useLanguage();
-  const chips: React.ReactNode[] = [];
-
-  if (post.youtube.length)
-    chips.push(
-      <span key="yt" style={{ ...CHIP, backgroundColor: 'rgba(225,29,72,0.1)', color: '#E11D48' }}>
-        <MonitorPlay size={10} /> YouTube
-      </span>
-    );
-  else if (post.video || post.videoEmbed)
-    chips.push(
-      <span key="vid" style={{ ...CHIP, backgroundColor: 'rgba(37,99,235,0.1)', color: '#2563EB' }}>
-        <Video size={10} /> Video
-      </span>
-    );
-
-  if (post.links.length)
-    chips.push(
-      <span key="link" style={{ ...CHIP, backgroundColor: 'rgba(15,118,110,0.1)', color: '#0F766E' }}>
-        <Radio size={10} /> {t.liveStream || 'Trực tuyến'}
-      </span>
-    );
-
-  if (!chips.length) return null;
-  return <span style={{ display: 'inline-flex', gap: '4px', flexWrap: 'wrap', alignItems: 'center' }}>{chips}</span>;
 }
 
 /**

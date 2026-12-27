@@ -141,6 +141,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="vi" className={`${beVietnamPro.variable} ${ebGaramond.variable}`} suppressHydrationWarning>
       <head>
+        {/* Chọn nền sáng/tối trước khi vẽ trang để không bị nháy */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "(function(){var t;try{t=localStorage.getItem('giao-dien')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()"
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

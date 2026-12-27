@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import NutSangToi from '@/components/NutSangToi';
 import LanguageSwitcher from './LanguageSwitcher';
 import dynamic from 'next/dynamic';
 
@@ -44,13 +45,14 @@ export default function SiteHeader() {
           </Link>
           <div className="dau-trang-nut">
             <OmniSearch />
+            <NutSangToi />
             <LanguageSwitcher />
           </div>
         </div>
       </div>
 
       {/* Trên điện thoại MobileBottomNav thay thanh này (ẩn theo class site-header-nav-bar) */}
-      <nav className="site-header-nav-bar" aria-label="Điều hướng chính">
+      <nav translate="no" className="site-header-nav-bar" aria-label="Điều hướng chính">
         <div>
           {NAV.map(item => {
             const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);

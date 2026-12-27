@@ -125,8 +125,8 @@ button {
 /* ==========================================================================
    AUTHENTIC APPLE iOS 18 DARK MODE DESIGN SYSTEM
    ========================================================================== */
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme='dark'] {
+  & {
     /* Apple System Backgrounds */
     --color-beige: #121316;
     --background: #121316;
@@ -1241,8 +1241,7 @@ button {
   --fb-chip: #3A3B3C;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .fb {
+:root:not([data-theme="dark"]) .fb {
     --fb-bg: #F0F2F5;
     --fb-card: #FFFFFF;
     --fb-text: #050505;
@@ -1251,7 +1250,6 @@ button {
     --fb-hover: #F2F2F2;
     --fb-chip: #E4E6EB;
   }
-}
 
 :root[data-theme="dark"] .fb {
   --fb-bg: #18191A;
@@ -1595,20 +1593,6 @@ button {
   display: block;
 }
 
-/* App không đặt data-theme ở đâu cả, dark mode chạy bằng prefers-color-scheme,
-   nên chỉ dùng [data-theme] thì khối này không bao giờ khớp. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .skeleton {
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.05) 0%,
-      rgba(255, 255, 255, 0.12) 50%,
-      rgba(255, 255, 255, 0.05) 100%
-    );
-    background-size: 200% 100%;
-  }
-}
-
 :root[data-theme='dark'] .skeleton {
   background: linear-gradient(
     90deg,
@@ -1891,7 +1875,7 @@ body {
   background-color: rgba(27, 29, 34, 0.97);
 }
 
-@media (prefers-color-scheme: dark) {
+:root[data-theme='dark'] {
   .mobile-bottom-nav {
     background-color: rgba(27, 29, 34, 0.97);
   }
@@ -2535,8 +2519,8 @@ body {
   --tang-tntt:      #1D4ED8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme='dark'] {
+  & {
     --tang-hoan-vu:   #F0B429;
     --tang-giao-phan: #FF7B72;
     --tang-giao-xu:   #2DD4BF;

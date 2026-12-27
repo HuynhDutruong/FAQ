@@ -27,7 +27,7 @@ export interface FeedPost extends PostMediaInfo {
   sharesCount: number;
 }
 
-const bare = (s: string) =>
+export const bare = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/đ/g, 'd');
 
 /** Cụm từ chỉ đích danh một bản thông báo — cố ý hẹp để không nuốt bài chia sẻ. */
